@@ -22,6 +22,74 @@ const THERMOSTAT_DATA_POINTS = {
 }
 
 /**
+ * Per-identity behaviour. Every identity that is not listed here keeps the
+ * original BHT-002 handling: DP16 is written and read as a raw value, Tuya
+ * frames are decoded as a single datapoint and the device is never polled.
+ *
+ * The `_TZE204_wc2w9t1s` profile expects the setpoint in tenths of a degree
+ * (DP16 × 10), accepts several datapoints in one Tuya frame and asks the
+ * device for all datapoints every 5 minutes, because its measured temperature
+ * is not pushed reliably. Device evidence for this identity is tracked in #1479.
+ *
+ * The BHT-002 family scale (#1479) is intentionally left unchanged here.
+ */
+const LEGACY_PROFILE = Object.freeze({
+    id: 'bht002',
+    targetTemperatureScale: 1,
+    multiDatapointFrames: false,
+    dataQueryInterval: 0,
+});
+
+const PROFILES_BY_MANUFACTURER = Object.freeze({
+    _TZE204_wc2w9t1s: Object.freeze({
+        id: 'wc2w9t1s',
+        targetTemperatureScale: 10,
+        multiDatapointFrames: true,
+        dataQueryInterval: 5 * 60 * 1000,
+    }),
+});
+
+function resolveProfile(manufacturerName) {
+    return PROFILES_BY_MANUFACTURER[manufacturerName] || LEGACY_PROFILE;
+}
+
+/**
+ * The shared Tuya cluster parser decodes only the first datapoint of a frame
+ * and leaves the remaining bytes in `data`. Split such a frame into one entry
+ * per datapoint: dp (1 byte), datatype (1), length (2, big endian), data.
+ */
+function splitDataPoints(frame, log = () => {}) {
+    const length = Number(frame.length);
+    const buffer = Buffer.from(frame.data || []);
+
+    if (!Number.isInteger(length) || buffer.length <= length) {
+        return [frame];
+    }
+
+    const dataPoints = [{...frame, data: buffer.subarray(0, length)}];
+
+    let offset = length;
+    while (offset + 4 <= buffer.length) {
+        const dpLength = buffer.readUInt16BE(offset + 2);
+        if (offset + 4 + dpLength > buffer.length) {
+            log('Truncated Tuya datapoint ignored', buffer.subarray(offset));
+            break;
+        }
+        dataPoints.push({
+            status: frame.status,
+            transid: frame.transid,
+            dp: buffer[offset],
+            datatype: buffer[offset + 1],
+            length: dpLength,
+            data: buffer.subarray(offset + 4, offset + 4 + dpLength),
+        });
+        offset += 4 + dpLength;
+    }
+
+    return dataPoints;
+}
+
+/**
  * `WallThermostatDevice` makes the Tuya Wall Thermostat for Electric Floor heating (BHT-002-GCLZB) available in Homey.
  *  The device can be set to a target temperature, turned on and off, and will show current temperature.
  *
@@ -36,9 +104,11 @@ const THERMOSTAT_DATA_POINTS = {
  * - This code is using the Tuya cluster to receive and send Tuya data points back and forth between Homey and the Wall Thermostat.
  */
 class WallThermostatDevice extends TuyaSpecificClusterDevice {
-    async onNodeInit({zclNode}) {
+    async onNodeInit({zclNode, node}) {
 /*     debug(true);
     this.enableDebug(); */
+
+        this.profile = resolveProfile(this.resolveManufacturerName(node));
 
         // Preserve the first diagnostic for each unknown DP, but avoid flooding
         // logs when a device repeats the same value at a high frequency.
@@ -63,7 +133,7 @@ class WallThermostatDevice extends TuyaSpecificClusterDevice {
         });
 
         this.registerCapabilityListener('target_temperature', async (targetTemperature) => {
-            await this.writeData32(THERMOSTAT_DATA_POINTS.targetTemperature, targetTemperature);
+            await this.writeData32(THERMOSTAT_DATA_POINTS.targetTemperature, this.toDeviceTargetTemperature(targetTemperature));
             this.log('Target temperature set', targetTemperature)
         });
 
@@ -91,10 +161,77 @@ class WallThermostatDevice extends TuyaSpecificClusterDevice {
       }
     });
 
+        if (this.profile.dataQueryInterval > 0) {
+            this.queryAllDataPoints();
+            this.dataQueryInterval = this.homey.setInterval(() => this.queryAllDataPoints(), this.profile.dataQueryInterval);
+        }
+
         this.log("🚀 Wall Thermostat booted up!");
     }
 
-    async processResponse(data) {
+    resolveManufacturerName(node) {
+        let manufacturerName;
+        if (typeof this.getSetting === 'function') {
+            try {
+                manufacturerName = this.getSetting('zb_manufacturer_name');
+            } catch (e) {
+                this.log('Failed to read zb_manufacturer_name setting', e);
+            }
+        }
+        if (typeof manufacturerName !== 'string' || manufacturerName === '') {
+            manufacturerName = (node || this.node || {}).manufacturerName;
+        }
+        return manufacturerName;
+    }
+
+    toDeviceTargetTemperature(targetTemperature) {
+        const scale = this.profile.targetTemperatureScale;
+        return scale === 1 ? targetTemperature : Math.round(targetTemperature * scale);
+    }
+
+    fromDeviceTargetTemperature(rawValue) {
+        const scale = this.profile.targetTemperatureScale;
+        return scale === 1 ? rawValue : rawValue / scale;
+    }
+
+    async queryAllDataPoints() {
+        try {
+            await this.zclNode.endpoints[1].clusters.tuya.dataQuery({});
+        } catch (e) {
+            this.log('Failed to send Tuya dataQuery', e);
+        }
+    }
+
+    clearDataQueryInterval() {
+        if (this.dataQueryInterval) {
+            this.homey.clearInterval(this.dataQueryInterval);
+            this.dataQueryInterval = null;
+        }
+    }
+
+    async onUninit() {
+        this.clearDataQueryInterval();
+        if (typeof super.onUninit === 'function') {
+            await super.onUninit();
+        }
+    }
+
+    onDeleted() {
+        this.clearDataQueryInterval();
+        super.onDeleted();
+    }
+
+    async processResponse(frame) {
+        if (!this.profile.multiDatapointFrames) {
+            return this.processDataPoint(frame);
+        }
+
+        for (const dataPoint of splitDataPoints(frame, (...args) => this.log(...args))) {
+            await this.processDataPoint(dataPoint);
+        }
+    }
+
+    async processDataPoint(data) {
 
         const dp = data.dp;
         const parsedValue = getDataValue(data);
@@ -138,7 +275,7 @@ class WallThermostatDevice extends TuyaSpecificClusterDevice {
                 this.log('Target Temperature received', parsedValue);
 
                 try {
-                    await this.setCapabilityValue('target_temperature', parsedValue);
+                    await this.setCapabilityValue('target_temperature', this.fromDeviceTargetTemperature(parsedValue));
                 } catch (e) {
                     this.log("Failed to set target temperature", e);
                 }
@@ -163,6 +300,8 @@ class WallThermostatDevice extends TuyaSpecificClusterDevice {
 }
 
 module.exports = WallThermostatDevice;
+module.exports.resolveProfile = resolveProfile;
+module.exports.splitDataPoints = splitDataPoints;
 
 
 /*

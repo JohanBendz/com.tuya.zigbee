@@ -1,6 +1,11 @@
 {
   "note": "Intentional differences from the immutable 0.3.1 baseline must pin the exact changed release-manifest contract and reference a GitHub issue. Empty by default.",
-  "drivers": {},
+  "drivers": {
+    "wall_thermostat": {
+      "signature": "697:20fea7a21dd93e6b",
+      "reason": "#1479: only adds manufacturerName _TZE204_wc2w9t1s / TS0601. The three existing identities, capabilities, clusters and settings are unchanged."
+    }
+  },
   "flow": {},
   "capabilities": {}
 }
