@@ -16,6 +16,7 @@ CODE_OF_CONDUCT.md
 
 # Local/editor files
 .gitignore
+.gitattributes
 .editorconfig
 env.json
 .env

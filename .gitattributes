@@ -1,0 +1,7 @@
+# Keep repository text identical on Linux and Windows, regardless of core.autocrlf.
+* text=auto eol=lf
+
+# Never apply text conversion to raster artwork.
+*.png -text
+*.jpg -text
+*.jpeg -text
