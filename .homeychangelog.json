@@ -409,5 +409,8 @@
   },
   "0.4.3": {
     "en": "Includes the device support and fixes from 0.4.2. Added onboard temperature and sampling interval control for the Excellux NTCHT02, and fixed probe jumps caused by mixed-scale temperature reports. Added support for TH01 temperature and humidity sensors, TS000F and TS0011 single-channel switches, multi-channel relay modules with a shared input-type setting, and two AVATTO radiator valve variants. Added independent on/off control of both outputs on the MOES TS011F dual-output plug."
+  },
+  "0.4.4": {
+    "en": "Includes the device support and fixes from 0.4.2. Added onboard temperature and sampling interval control for the Excellux NTCHT02, and fixed probe jumps caused by mixed-scale temperature reports. Added support for TH01 temperature and humidity sensors, TS000F and TS0011 single-channel switches, multi-channel relay modules with a shared input-type setting, and two AVATTO radiator valve variants. Added independent on/off control of both outputs on the MOES TS011F dual-output plug."
   }
 }
