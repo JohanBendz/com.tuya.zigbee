@@ -348,6 +348,7 @@ test('manifest matches only _TZE204_cvub6xbb / TS0601 and leaves wall_thermostat
     '_TZE200_aoclfnxz',
     '_TZE204_aoclfnxz',
     '_TZE200_2ekuz3dz',
+    '_TZE204_wc2w9t1s',
   ]);
   assert.equal(wallThermostat.zigbee.manufacturerName.includes(EXACT_MANUFACTURER), false);
   assert.match(wallSource, /mode:\s*2/);
