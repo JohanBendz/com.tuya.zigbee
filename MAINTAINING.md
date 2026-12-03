@@ -59,6 +59,10 @@ npm run validate
 
 GitHub Actions deliberately generates `app.json` with Homey Compose **before** any repository test or manifest/index check consumes it. This prevents stale or hand-edited root manifests from becoming an accidental source of truth.
 
+CI runs the same validation on Linux and Windows (Node.js 22). `.gitattributes` pins text checkouts to LF even when Git is configured with `core.autocrlf=true`; PNG and JPEG assets are explicitly exempt from text conversion. The protected-runtime hashes remain byte-for-byte Git blob checks. Do not normalize these hashes or weaken tests to accommodate a local checkout.
+
+For an existing checkout, check `git status --short` and `git ls-files --eol` before changing anything. A fresh checkout of a branch containing `.gitattributes` is the reference; if an older working tree retains CRLF, preserve local changes before refreshing it. Never perform a repository-wide renormalization as part of a frozen release fix.
+
 CI order is:
 
 1. install dependencies
