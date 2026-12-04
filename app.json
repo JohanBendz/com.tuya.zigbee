@@ -2347,6 +2347,54 @@
   },
   "drivers": [
     {
+      "id": "air_monitor_dellx_5in1",
+      "name": {
+        "en": "Dellx Air Quality Monitor"
+      },
+      "class": "sensor",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "measure_co2",
+        "measure_temperature",
+        "measure_humidity",
+        "measure_formaldehyde"
+      ],
+      "images": {
+        "large": "/drivers/air_monitor_dellx_5in1/assets/images/large.png",
+        "small": "/drivers/air_monitor_dellx_5in1/assets/images/small.png"
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZE204_yvx5lh6k"
+        ],
+        "productId": [
+          "TS0601"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              4,
+              5,
+              61184
+            ],
+            "bindings": []
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/air_monitor_dellx_5in1/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the device instructions to enable Zigbee pairing mode."
+          }
+        }
+      }
+    },
+    {
       "id": "blind_motor_gm25teq",
       "name": {
         "en": "GM25TEQ Tubular Blind Motor"
