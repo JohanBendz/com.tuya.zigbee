@@ -5232,6 +5232,58 @@
       "settings": []
     },
     {
+      "id": "illuminance_cs101",
+      "name": {
+        "en": "CS101 Illuminance Sensor"
+      },
+      "class": "sensor",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "measure_luminance",
+        "measure_battery"
+      ],
+      "images": {
+        "large": "/drivers/illuminance_cs101/assets/images/large.png",
+        "small": "/drivers/illuminance_cs101/assets/images/small.png"
+      },
+      "energy": {
+        "batteries": [
+          "OTHER"
+        ]
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZE284_aaeasoll"
+        ],
+        "productId": [
+          "TS0601"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              4,
+              5,
+              61184,
+              60672
+            ],
+            "bindings": []
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/illuminance_cs101/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the device instructions to enable Zigbee pairing mode."
+          }
+        }
+      }
+    },
+    {
       "id": "illuminance_sensor",
       "name": {
         "en": "Illuminance Sensor"
