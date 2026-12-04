@@ -6990,6 +6990,60 @@
       "settings": []
     },
     {
+      "id": "presence_haozee_zy_m100_24gv3",
+      "name": {
+        "en": "Haozee ZY-M100-24GV3 Presence Sensor"
+      },
+      "class": "sensor",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "alarm_generic",
+        "measure_luminance"
+      ],
+      "capabilitiesOptions": {
+        "alarm_generic": {
+          "title": {
+            "en": "Presence detected",
+            "sv": "Närvaro upptäckt"
+          }
+        }
+      },
+      "images": {
+        "small": "/drivers/presence_haozee_zy_m100_24gv3/assets/images/small.png",
+        "large": "/drivers/presence_haozee_zy_m100_24gv3/assets/images/large.png"
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZE200_gkfbdvyx"
+        ],
+        "productId": [
+          "TS0601"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              4,
+              5,
+              61184
+            ],
+            "bindings": []
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/presence_haozee_zy_m100_24gv3/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the device instructions to enable Zigbee pairing mode."
+          }
+        }
+      }
+    },
+    {
       "id": "presence_neo_nas_ps09b2",
       "name": {
         "en": "NEO NAS-PS09B2 Presence Sensor"
