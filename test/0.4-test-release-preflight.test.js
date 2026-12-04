@@ -51,6 +51,7 @@ test('inherited 0.4.0 release instructions enumerate the actual 19 additions and
     'fingerbot_a04acm9s',
     'illuminance_cs101',
     'soilsensor_tze284_direct',
+    'dimmer_skydance_wz1',
     'rain_lux_hobeian_zg223z',
     'rain_lux_tuya_u6x1zyv2',
     'radiator_nedis_zbhtr20wt',
