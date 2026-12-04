@@ -12558,6 +12558,69 @@
       "settings": []
     },
     {
+      "id": "soilsensor_tze284_direct",
+      "name": {
+        "en": "Soil Moisture Sensor (TZE284)"
+      },
+      "class": "sensor",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "measure_temperature",
+        "measure_humidity",
+        "measure_battery",
+        "alarm_battery"
+      ],
+      "capabilitiesOptions": {
+        "measure_humidity": {
+          "title": {
+            "en": "Soil moisture",
+            "sv": "Jordfuktighet"
+          }
+        }
+      },
+      "images": {
+        "large": "/drivers/soilsensor_tze284_direct/assets/images/large.png",
+        "small": "/drivers/soilsensor_tze284_direct/assets/images/small.png"
+      },
+      "energy": {
+        "batteries": [
+          "OTHER"
+        ]
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZE284_oitavov2",
+          "_TZE284_myd45weu"
+        ],
+        "productId": [
+          "TS0601"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              4,
+              5,
+              61184,
+              60672
+            ],
+            "bindings": []
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/soilsensor_tze284_direct/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the device instructions to enable Zigbee pairing mode."
+          }
+        }
+      }
+    },
+    {
       "id": "switch_1_gang",
       "name": {
         "en": "1 Gang Switch Module"
