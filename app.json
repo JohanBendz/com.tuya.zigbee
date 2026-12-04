@@ -4875,6 +4875,58 @@
       ]
     },
     {
+      "id": "fingerbot_a04acm9s",
+      "name": {
+        "en": "FingerBot Plus (basic control)"
+      },
+      "class": "button",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "onoff",
+        "measure_battery"
+      ],
+      "images": {
+        "large": "/drivers/fingerbot_a04acm9s/assets/images/large.png",
+        "small": "/drivers/fingerbot_a04acm9s/assets/images/small.png"
+      },
+      "energy": {
+        "batteries": [
+          "OTHER"
+        ]
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZ3210_a04acm9s"
+        ],
+        "productId": [
+          "TS0001"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              6,
+              61184
+            ],
+            "bindings": [
+              6
+            ]
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/fingerbot_a04acm9s/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the device instructions to enable Zigbee pairing mode."
+          }
+        }
+      }
+    },
+    {
       "id": "flood_sensor",
       "name": {
         "en": "Flood sensor"

@@ -48,6 +48,7 @@ test('inherited 0.4.0 release instructions enumerate the actual 19 additions and
     'temperature_ts0201_e002',
     'presence_neo_nas_ps09b2',
     'presence_haozee_zy_m100_24gv3',
+    'fingerbot_a04acm9s',
     'rain_lux_hobeian_zg223z',
     'rain_lux_tuya_u6x1zyv2',
     'radiator_nedis_zbhtr20wt',
