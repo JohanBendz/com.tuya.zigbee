@@ -4137,6 +4137,63 @@
       }
     },
     {
+      "id": "dimmer_bseed_tze284",
+      "name": {
+        "en": "BSEED 1-Gang Touch Dimmer"
+      },
+      "class": "light",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "onoff",
+        "dim"
+      ],
+      "capabilitiesOptions": {
+        "onoff": {
+          "setOnDim": true
+        },
+        "dim": {
+          "opts": {
+            "duration": false
+          }
+        }
+      },
+      "images": {
+        "large": "/drivers/dimmer_bseed_tze284/assets/images/large.png",
+        "small": "/drivers/dimmer_bseed_tze284/assets/images/small.png"
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZE284_m1cvyneb"
+        ],
+        "productId": [
+          "TS0601"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              4,
+              5,
+              61184,
+              60672
+            ],
+            "bindings": []
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/dimmer_bseed_tze284/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the device instructions to enable Zigbee pairing mode."
+          }
+        }
+      }
+    },
+    {
       "id": "dimmer_skydance_wz1",
       "name": {
         "en": "Skydance WZ1 LED Controller (DIM)"
