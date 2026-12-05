@@ -23,6 +23,8 @@ async function pair(Device, tuya = new EventEmitter(), subDeviceId, sharedNode) 
   const values = new Map();
   const updates = [];
   const commands = {};
+  const logs = [];
+  device.log = (...args) => logs.push(args.join(' '));
   device.zclNode = sharedNode || { endpoints: { 1: { clusters: { tuya } } } };
   device.getData = () => ({ subDeviceId });
   device.getCapabilityValue = id => values.get(id);
@@ -30,7 +32,7 @@ async function pair(Device, tuya = new EventEmitter(), subDeviceId, sharedNode) 
   device.registerCapabilityListener = (id, fn) => { commands[id] = fn; };
   device.error = assert.fail;
   await device.onNodeInit({ zclNode: device.zclNode });
-  return { device, values, updates, commands, tuya };
+  return { device, values, updates, commands, tuya, logs };
 }
 
 function emit(tuya, records, event = 'reporting') {
@@ -169,4 +171,64 @@ test('AVATTO local and Flow changes route only to their channel and propagate ra
   await assert.rejects(second.commands.onoff(1));
   tuya.datapoint = async () => { throw new Error('radio offline'); };
   await assert.rejects(first.commands.dim(0.5), /radio offline/);
+});
+
+test('#1403 diagnostics observe accepted, ignored and malformed frames without changing DP decoding', async () => {
+  const { tuya, updates, commands, logs } = await pair(Bed);
+  assert.match(logs[0], /init: EP1 EF00 present=true/);
+  assert.match(logs[1], /ready: passive DP1\/DP4 decoder/);
+  emit(tuya, '01040001000402000400000064');
+  emit(tuya, '0101000100', 'response');
+  emit(tuya, '0102000400000001');
+  emit(tuya, '0104000102');
+  emit(tuya, '0c02000400000064');
+  emit(tuya, '01040001010402000400');
+  emit(tuya, '0104000101', 'response');
+  await new Promise(resolve => setImmediate(resolve));
+  const rows = logs.slice(2).map(line => JSON.parse(line.slice('[#1403 bed] '.length)));
+  assert.equal(rows[0].event, 'reporting');
+  assert.deepEqual(rows[0].records, [
+    { dp: 1, type: 4, length: 1, hex: '00', occupied: true },
+    { dp: 4, type: 2, length: 4, hex: '00000064', battery: 100 },
+  ]);
+  assert.equal(rows[1].event, 'response');
+  for (const row of rows.slice(1, 4)) assert.equal(row.records[0].ignored, 'unexpected type, width or value');
+  assert.equal(rows[4].records[0].ignored, 'unmapped DP');
+  assert.equal(rows[5].rejected, 'malformed frame');
+  assert.equal(rows[5].first.hex, '010402000400');
+  assert.equal(rows[6].records[0].occupied, false);
+  assert.deepEqual(updates, [['alarm_generic', true], ['measure_battery', 100], ['alarm_generic', false]]);
+  assert.deepEqual(commands, {});
+});
+
+test('#1403 diagnostic output is bounded without dropping actual capability transitions', async () => {
+  const { device, tuya, updates, logs } = await pair(Bed);
+  const bytes = 'aa'.repeat(48);
+  emit(tuya, '63000030' + bytes);
+  let rows = logs.slice(2).map(line => JSON.parse(line.slice('[#1403 bed] '.length)));
+  assert.equal(rows[0].records[0].hex.length, 64);
+  assert.equal(rows[0].records[0].truncated, true);
+  emit(tuya, '6304000100'.repeat(15));
+  rows = logs.slice(2).map(line => JSON.parse(line.slice('[#1403 bed] '.length)));
+  assert.equal(rows[1].records.length, 12);
+  assert.equal(rows[1].omittedRecords, 3);
+  for (let i = 0; i < 25; i++) emit(tuya, '01040001' + (i % 2 ? '01' : '00'));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(logs.length, 22);
+  assert.equal(updates.length, 25);
+  device._bedDiagnosticWindow.start -= 60_001;
+  emit(tuya, '0104000101', 'response');
+  await new Promise(resolve => setImmediate(resolve));
+  const resumed = JSON.parse(logs.at(-1).slice('[#1403 bed] '.length));
+  assert.equal(resumed.suppressedFrames, 7);
+  assert.equal(resumed.records[0].occupied, false);
+  assert.equal(updates.length, 26);
+});
+
+test('#1403 diagnostic listeners do not stack on repeated initialization', async () => {
+  const { device, tuya, logs } = await pair(Bed);
+  await device.onNodeInit({ zclNode: device.zclNode });
+  const start = logs.length;
+  emit(tuya, '0104000100');
+  assert.equal(logs.length, start + 1);
 });
