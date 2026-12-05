@@ -34,7 +34,9 @@ class BseedDimmer extends TuyaSpecificClusterDevice {
       return this._enqueueCommand(async () => {
         // Off is a separate datapoint; do not overwrite the retained level.
         if (value === 0) return this.writeBool(1, false);
-        if (this.getCapabilityValue('onoff') !== true) await this.writeBool(1, true);
+        // A report may lag behind the preceding Off command. Explicit On
+        // makes positive dim independent of stale cached power state.
+        await this.writeBool(1, true);
         return this.writeData32(2, Math.max(1, Math.round(value * 1000)));
       });
     });

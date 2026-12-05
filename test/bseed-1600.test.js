@@ -46,10 +46,11 @@ test('BSEED serializes DP1/2 commands, zero preserves level, failure aborts sequ
   u.values.set('onoff',true);
   await Promise.all([u.handlers.dim(1),u.handlers.dim(0)]);
   await u.handlers.onoff(false);
+  assert.equal(u.values.get('onoff'), true, 'cached report has not caught up to Off');
   await u.handlers.dim(0.0001);
-  assert.deepEqual(u.commands,['00000101000101','000102020004000001f4','000202020004000003e8','00030101000100','00040101000100','00050202000400000001']);
+  assert.deepEqual(u.commands,['00000101000101','000102020004000001f4','00020101000101','000302020004000003e8','00040101000100','00050101000100','00060101000101','00070202000400000001']);
   await assert.rejects(u.handlers.dim(NaN));await assert.rejects(u.handlers.dim(1.1));await assert.rejects(u.handlers.onoff('false'));
-  assert.equal(u.commands.length,6);
+  assert.equal(u.commands.length,8);
   u.values.set('onoff',false);
   let attempts=0;
   u.tuya.datapoint=async()=>{attempts++;throw new Error('offline');};
@@ -57,7 +58,7 @@ test('BSEED serializes DP1/2 commands, zero preserves level, failure aborts sequ
   assert.equal(attempts,1);
   u.tuya.datapoint=async frame=>u.commands.push(new Command(frame).toBuffer().toString('hex'));
   await u.handlers.onoff(false);
-  assert.equal(u.commands.length,7);
+  assert.equal(u.commands.length,9);
 });
 test('BSEED physical report edges use exact DP types, reject malformed bundles and avoid duplicate listeners',async()=>{
   const u=await start();
