@@ -1,6 +1,7 @@
 'use strict';
 
 const { ZigBeeDevice } = require('homey-zigbeedriver');
+const updateReportedValue = require('../../lib/updateReportedValue');
 
 const actions = ['oneClick', 'twoClicks', 'longPress'];
 
@@ -21,7 +22,7 @@ function getButtonAction(frame) {
 }
 
 class smart_remote_1b_2 extends ZigBeeDevice {
-  async onNodeInit() {
+  async onNodeInit({ zclNode }) {
     const node = await this.homey.zigbee.getNode(this);
     this._restoreFrameHandler();
     const originalHandleFrame = node.handleFrame;
@@ -40,6 +41,44 @@ class smart_remote_1b_2 extends ZigBeeDevice {
       }
     };
     node.handleFrame = this._frameHandler;
+    await this._initBattery(zclNode);
+  }
+
+  // #1026: standard Power Configuration reports are independent of gestures.
+  // Already-paired remotes need an explicit capability migration; no re-pair,
+  // startup read, reporting reconfiguration or polling of a sleeping device.
+  async _initBattery(zclNode) {
+    this._removeBatteryListener();
+    const generation = this._batteryGeneration;
+    try {
+      if (!this.hasCapability('measure_battery')) {
+        await this.addCapability('measure_battery');
+      }
+      if (generation !== this._batteryGeneration) return;
+      const power = zclNode.endpoints?.[1]?.clusters?.powerConfiguration;
+      if (!power) return;
+      const onBattery = raw => {
+        if (generation !== this._batteryGeneration) return;
+        if (Number.isInteger(raw) && raw >= 0 && raw <= 200) {
+          updateReportedValue(this, 'measure_battery', Math.round(raw / 2));
+        }
+      };
+      this._batteryCluster = power;
+      this._batteryListener = onBattery;
+      power.on('attr.batteryPercentageRemaining', onBattery);
+    } catch (error) {
+      // A failed optional migration must not disable the existing button Flow.
+      this.error('Unable to initialize remote battery reporting', error);
+    }
+  }
+
+  _removeBatteryListener() {
+    this._batteryGeneration = (this._batteryGeneration || 0) + 1;
+    if (this._batteryCluster && this._batteryListener) {
+      this._batteryCluster.removeListener('attr.batteryPercentageRemaining', this._batteryListener);
+    }
+    this._batteryCluster = null;
+    this._batteryListener = null;
   }
 
   buttonCommandParser(frame) {
@@ -60,6 +99,7 @@ class smart_remote_1b_2 extends ZigBeeDevice {
   }
 
   onDeleted() {
+    this._removeBatteryListener();
     this._restoreFrameHandler();
     this.log('1 button Smart Remote Controller has been removed');
     return super.onDeleted();

@@ -11037,7 +11037,9 @@
       "connectivity": [
         "zigbee"
       ],
-      "capabilities": [],
+      "capabilities": [
+        "measure_battery"
+      ],
       "images": {
         "large": "/drivers/smart_remote_1_button_2/assets/images/large.png",
         "small": "/drivers/smart_remote_1_button_2/assets/images/small.png"
