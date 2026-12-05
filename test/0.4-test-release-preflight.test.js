@@ -15,20 +15,20 @@ const read = file => fs.readFileSync(path.resolve(__dirname, '..', file), 'utf8'
 const matrixStart = '<!-- BEGIN EXACT-IDENTITY ACCEPTANCE MATRIX -->';
 const matrixEnd = '<!-- END EXACT-IDENTITY ACCEPTANCE MATRIX -->';
 
-test('0.4.4 development version agrees across source, lockfile and generated manifest', () => {
+test('0.4.5 development version agrees across source, lockfile and generated manifest', () => {
   for (const [source, value] of Object.entries({
     package: pkg.version,
     lockfile: lock.version,
     lockfileRoot: lock.packages[''].version,
     compose: compose.version,
     generatedManifest: app.version,
-  })) assert.equal(value, '0.4.4', source + ' drifted from release candidate');
+  })) assert.equal(value, '0.4.5', source + ' drifted from release candidate');
   assert.match(changelog['0.4.2']?.en || '', /pairing profiles/i,
     'Homey App Store notes must describe the user-visible additions');
   assert.doesNotMatch(changelog['0.4.2']?.en || '', /\b(?:Test|Live|beta) (?:release|version|candidate)\b/i,
     'release-channel status belongs in maintainer documentation');
-  assert.ok(changelog['0.4.4']?.en?.trim(), 'current version needs user-facing notes');
-  assert.doesNotMatch(changelog['0.4.4'].en, /\b(?:Test|Live|beta) (?:release|version|candidate)\b/i);
+  assert.ok(changelog['0.4.5']?.en?.trim(), 'current version needs user-facing notes');
+  assert.doesNotMatch(changelog['0.4.5'].en, /\b(?:Test|Live|beta) (?:release|version|candidate)\b/i);
   assert.equal(app.compatibility, '>=5.0.0',
     'New devices must not silently increase the legacy Homey firmware floor');
   assert.equal(compose.compatibility, app.compatibility);
@@ -117,8 +117,10 @@ test('current release policy distinguishes Live, published Test and frozen candi
   assert.match(branchPolicy, /\| `develop-0\.4\.3` \| Frozen candidate for Test 0\.4\.3 \|/);
   assert.match(maintaining, /main = 0\.4\.1 Live and dev = 0\.4\.2 Test/);
   assert.match(maintaining, /develop-0\.4\.3` is feature-frozen for Test/);
-  assert.match(branchPolicy, /\| `develop-0\.4\.4` \| Active development \|/);
+  assert.match(branchPolicy, /\| `develop-0\.4\.4` \| Frozen candidate for Test 0\.4\.4 \|/);
+  assert.match(branchPolicy, /\| `develop-0\.4\.5` \| Active development \|/);
   assert.match(read('.github/workflows/validate.yml'), /develop-0\.4\.3/);
   assert.match(read('.github/workflows/validate.yml'), /develop-0\.4\.4/);
+  assert.match(read('.github/workflows/validate.yml'), /develop-0\.4\.5/);
   assert.match(maintaining, /Physical checks take place through the published 0\.4 Test version/);
 });

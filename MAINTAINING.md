@@ -93,13 +93,13 @@ Homey's publish validation checks the generated manifest and publish assets. Sta
 - For a changed submission already published under another version, use a new monotonically higher version and keep package-lock.json (including its root package), package.json and Compose metadata aligned.
 - Regenerate/validate `app.json` through Homey Compose/CLI; do not hand-edit it.
 
-## Branches and release lanes (2026-12-03)
+## Branches and release lanes (2026-12-05)
 
 - `main` follows actual Live 0.4.1 at `67c25a6`; `dev` follows actual Test 0.4.2 at `6a720be`.
 - `develop-0.4.3` is feature-frozen for Test (#1579). Only necessary pre-Test fixes belong on this branch. The 0.4.2 published Test source is frozen at `6a720be` (#1562).
-- `develop-0.4.4` is active development, starting from the frozen 0.4.3 tree `f9dadbc` (#1591).
+- `develop-0.4.4` is feature-frozen at `a92b848` (#1591); `develop-0.4.5` is active development starting from that exact tree (#1612). Only necessary release fixes belong on frozen branches and must be carried forward.
 - `develop-0.4.1` and `develop-0.4` are frozen historical sources. SDK3 is retained for history.
-- See [current branch policy](docs/BRANCHES.md), [0.4.2 roadmap](docs/0.4.2_ROADMAP.md) and #1557 for physical acceptance. Prepare narrow fixes on dedicated branches. Do not edit published runtimes directly.
+- See [current branch policy](docs/BRANCHES.md), [0.4.5 roadmap](docs/0.4.5_ROADMAP.md) and #1557, #1562, #1579 and #1591 for release-specific physical acceptance. Prepare narrow fixes on dedicated branches. Do not edit published runtimes directly.
 
 ## Modernization rule
 
