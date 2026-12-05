@@ -199,6 +199,7 @@ This section is generated from the Homey manifest. It is the easiest place to ch
 | ZG-223Z Rain and Light Sensor (TS0601) (`rain_lux_tuya_u6x1zyv2`) | `TS0601` | `_TZE200_u6x1zyv2` |
 | Zigbee Repeater (`zigbee_repeater`) | `TS0207` | `_TZ3000_5k5vh43t`<br>`_TZ3000_gszjt2xx`<br>`_TZ3000_m0vaazab`<br>`_TZ3000_misw04hq`<br>`_TZ3000_nkkl7uzv`<br>`_TZ3000_nlsszmzl`<br>`_TZ3000_ufttklsz`<br>`_TZ3000_wlquqiiz` |
 | ZT01 Temperature and Humidity Sensor with Probe (`sensor_zt01_probe`) | `TS0601` | `_TZE284_8se38w3c` |
+| ZTH11 Temperature & Humidity Sensor (`temphumidsensor_zth11`) | `TS0601` | `_TZE284_1wnh8bqp` |
 <!-- END GENERATED DEVICE INDEX -->
 
 ## White-label brands seen in supported devices
