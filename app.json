@@ -265,6 +265,93 @@
         ]
       },
       {
+        "id": "hobeian_zg101zs_button",
+        "title": {
+          "en": "Button was pressed",
+          "sv": "Knapp trycktes"
+        },
+        "titleFormatted": {
+          "en": "[[button]] was pressed [[action]]",
+          "sv": "[[button]] trycktes [[action]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=hobeian_zg101zs"
+          },
+          {
+            "name": "button",
+            "type": "dropdown",
+            "title": {
+              "en": "Button",
+              "sv": "Knapp"
+            },
+            "values": [
+              {
+                "id": "button1",
+                "label": {
+                  "en": "Button 1",
+                  "sv": "Knapp 1"
+                }
+              },
+              {
+                "id": "button2",
+                "label": {
+                  "en": "Button 2",
+                  "sv": "Knapp 2"
+                }
+              },
+              {
+                "id": "button3",
+                "label": {
+                  "en": "Button 3",
+                  "sv": "Knapp 3"
+                }
+              },
+              {
+                "id": "button4",
+                "label": {
+                  "en": "Button 4",
+                  "sv": "Knapp 4"
+                }
+              }
+            ]
+          },
+          {
+            "name": "action",
+            "type": "dropdown",
+            "title": {
+              "en": "Action",
+              "sv": "Åtgärd"
+            },
+            "values": [
+              {
+                "id": "single",
+                "label": {
+                  "en": "once",
+                  "sv": "en gång"
+                }
+              },
+              {
+                "id": "double",
+                "label": {
+                  "en": "twice",
+                  "sv": "två gånger"
+                }
+              },
+              {
+                "id": "long",
+                "label": {
+                  "en": "and held",
+                  "sv": "och hölls ned"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "motion_scene_switch_button",
         "title": {
           "en": "Scene button was pressed"
@@ -5331,6 +5418,86 @@
           "image": "/drivers/handheld_remote_4_buttons/assets/icon.svg",
           "instruction": {
             "en": "Press the top button for aprox 10 seconds (Zigbee logo will start blinking)."
+          }
+        }
+      }
+    },
+    {
+      "id": "hobeian_zg101zs",
+      "name": {
+        "en": "HOBEIAN ZG-101ZS 4 Button Remote",
+        "sv": "HOBEIAN ZG-101ZS fjärrkontroll med 4 knappar"
+      },
+      "class": "remote",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "measure_battery"
+      ],
+      "images": {
+        "large": "/drivers/hobeian_zg101zs/assets/images/large.png",
+        "small": "/drivers/hobeian_zg101zs/assets/images/small.png"
+      },
+      "energy": {
+        "batteries": [
+          "OTHER"
+        ]
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZ3000_bgtzm4ny"
+        ],
+        "productId": [
+          "TS0044"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              1,
+              6
+            ],
+            "bindings": [
+              6
+            ]
+          },
+          "2": {
+            "clusters": [
+              1,
+              6
+            ],
+            "bindings": [
+              6
+            ]
+          },
+          "3": {
+            "clusters": [
+              1,
+              6
+            ],
+            "bindings": [
+              6
+            ]
+          },
+          "4": {
+            "clusters": [
+              1,
+              6
+            ],
+            "bindings": [
+              6
+            ]
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/hobeian_zg101zs/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the device instructions to enable Zigbee pairing mode.",
+            "sv": "Följ enhetens instruktioner för att aktivera Zigbee-parningsläge."
           }
         }
       }

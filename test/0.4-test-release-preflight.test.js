@@ -55,6 +55,7 @@ test('inherited 0.4.0 release instructions enumerate the actual 19 additions and
     'air_monitor_dellx_5in1',
     'dimmer_bseed_tze284',
     'temphumidsensor_zth11',
+    'hobeian_zg101zs',
     'rain_lux_hobeian_zg223z',
     'rain_lux_tuya_u6x1zyv2',
     'radiator_nedis_zbhtr20wt',
