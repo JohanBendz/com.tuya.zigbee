@@ -99,6 +99,7 @@ This section is generated from the Homey manifest. It is the easiest place to ch
 | HOBEIAN Water Leak Sensor (`hobeian_water_leak`) | `ZG-222Z` | `HOBEIAN` |
 | HOBEIAN ZG-101ZS 4 Button Remote (`hobeian_zg101zs`) | `TS0044` | `_TZ3000_bgtzm4ny` |
 | HOBEIAN ZG-223Z Rain and Light Sensor (`rain_lux_hobeian_zg223z`) | `ZG-223Z` | `HOBEIAN` |
+| HS208Z Motion and Climate Sensor (`motion_hysyiot_hs208z`) | `TS0202` | `_TZD200_sjjp9bti` |
 | Illuminance Sensor (`illuminance_sensor`) | `TS0222` | `_TZ3000_8uxxzz4b`<br>`_TZ3000_do6txrcw`<br>`_TZ3000_hy6ncvmw` |
 | LCD Temperature & Humidity Sensor (`lcdtemphumidsensor`) | `TS0201`<br>`TY0201` | `_TYZB01_a476raq2`<br>`_TYZB01_hjsgdkfl`<br>`_TYZB01_iuepbmpv`<br>`_TZ2000_a476raq2`<br>`_TZ2000_avdnvykf`<br>`_TZ2000_hjsgdkfl`<br>`_TZ2000_xogb73am`<br>`_TZ3000_bjawzodf`<br>`_TZ3000_itnrsufe`<br>`_TZ3000_rusu2vzb`<br>`_TZ3000_yd2e749y`<br>`_TZ3000_ywagc4rj`<br>`_TZ3210_ncw88jfq` |
 | LCD Temperature & Humidity Sensor (`lcdtemphumidsensor_2`) | `SM0201` | `_TYZB01_cbiezpds` |
@@ -183,6 +184,7 @@ This section is generated from the Homey manifest. It is the easiest place to ch
 | TS0011 Single-Channel Switch (`switch_1_gang_ts0011`) | `TS0011` | `_TYZB01_gr6rozze`<br>`_TZ3000_5ftkaulg`<br>`_TZ3000_aetquff4`<br>`_TZ3000_prd023wy` |
 | TS0201 Standard Temperature & Humidity (`temphumidsensor_tsgqxdb4`) | `TS0201` | `_TZ3000_tsgqxdb4` |
 | TS0201 Temperature Sensor (E002) (`temperature_ts0201_e002`) | `TS0201` | `_TZ3000_1o6x1bl0` |
+| TS0207 Rain Sensor (`rain_sensor_u9mio4qb`) | `TS0207` | `_TZ3000_u9mio4qb` |
 | TS0601 Contact & Illuminance Sensor (`contact_lux_pay2byax`) | `TS0601` | `_TZE200_pay2byax` |
 | TS0601 Standard Door & Window Sensor (`contact_sensor_n8dljorx`) | `TS0601` | `_TZE200_n8dljorx` |
 | Tunable Bulb E14 (`tunable_bulb_E14`) | `TS0502A` | `_TZ3000_oborybow` |
