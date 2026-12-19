@@ -4281,6 +4281,74 @@
       }
     },
     {
+      "id": "dimmer_moes_3_channel",
+      "name": {
+        "en": "MOES Three-Channel Dimmer"
+      },
+      "class": "light",
+      "capabilities": [
+        "onoff",
+        "dim"
+      ],
+      "zigbee": {
+        "manufacturerName": [
+          "_TZE204_1v1dxkck"
+        ],
+        "productId": [
+          "TS0601"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              4,
+              5,
+              61184
+            ],
+            "bindings": []
+          }
+        },
+        "devices": {
+          "secondGang": {
+            "name": {
+              "en": "MOES Dimmer - Channel 2"
+            },
+            "class": "light",
+            "capabilities": [
+              "onoff",
+              "dim"
+            ]
+          },
+          "thirdGang": {
+            "name": {
+              "en": "MOES Dimmer - Channel 3"
+            },
+            "class": "light",
+            "capabilities": [
+              "onoff",
+              "dim"
+            ]
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/dimmer_moes_3_channel/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the dimmer instructions to enable pairing. Each dimming channel gets a separate Homey tile."
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "images": {
+        "small": "/drivers/dimmer_moes_3_channel/assets/images/small.png",
+        "large": "/drivers/dimmer_moes_3_channel/assets/images/large.png"
+      }
+    },
+    {
       "id": "dimmer_skydance_wz1",
       "name": {
         "en": "Skydance WZ1 LED Controller (DIM)"
@@ -7469,6 +7537,68 @@
         },
         "learnmode": {
           "image": "/drivers/presence_haozee_zy_m100_24gv3/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the device instructions to enable Zigbee pairing mode."
+          }
+        }
+      }
+    },
+    {
+      "id": "presence_linptech_es1",
+      "name": {
+        "en": "Linptech / MOES TS0225 Presence Sensor"
+      },
+      "class": "sensor",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "alarm_generic",
+        "target_distance"
+      ],
+      "capabilitiesOptions": {
+        "alarm_generic": {
+          "title": {
+            "en": "Presence detected",
+            "sv": "Närvaro upptäckt"
+          }
+        }
+      },
+      "images": {
+        "small": "/drivers/presence_linptech_es1/assets/images/small.png",
+        "large": "/drivers/presence_linptech_es1/assets/images/large.png"
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZ3218_awarhusb",
+          "_TZ3218_t9ynfz4x"
+        ],
+        "productId": [
+          "TS0225"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              3,
+              4,
+              5,
+              57346,
+              16384,
+              61184,
+              1280
+            ],
+            "bindings": [
+              1280,
+              57346
+            ]
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/presence_linptech_es1/assets/icon.svg",
           "instruction": {
             "en": "Follow the device instructions to enable Zigbee pairing mode."
           }

@@ -104,10 +104,12 @@ This section is generated from the Homey manifest. It is the easiest place to ch
 | LCD Temperature & Humidity Sensor (`lcdtemphumidsensor_2`) | `SM0201` | `_TYZB01_cbiezpds` |
 | LCD Temperature & Humidity Sensor (`lcdtemphumidsensor_3`) | `TS0601` | `_TZE200_44af8vyi`<br>`_TZE200_bjawzodf`<br>`_TZE200_bq5c8xfe`<br>`_TZE200_locansqn`<br>`_TZE200_qyflbnbj`<br>`_TZE200_vs0skpuc`<br>`_TZE200_zl1kmjqx` |
 | LCD Temperature, Humidity and Luminance Sensor (`lcdtemphumidluxsensor`) | `TS0201`<br>`TS0222` | `_TYZB01_ftdkanlj`<br>`_TYZB01_kvwjujy9`<br>`_TZ3000_qaaysllp`<br>`_TZ3210_huzkzqyk` |
+| Linptech / MOES TS0225 Presence Sensor (`presence_linptech_es1`) | `TS0225` | `_TZ3218_awarhusb`<br>`_TZ3218_t9ynfz4x` |
 | Livarno Lux Atmosphere Floor LED Light (`rgb_floor_led_light`) | `TS0502A` | `_TZ3000_8uaoilu9` |
 | Livarno Lux Smart LED Wall Light (`rgb_wall_led_light`) | `TS0505A` | `_TZ3000_5bsf8vaj`<br>`_TZ3000_utagpnzs` |
 | MOES Dual Output Plug - Output 1 (`socket_moes_ts011f_dual`) | `TS011F` | `_TZ3000_2xlvlnez` |
 | MOES Star EU Three-Gang Switch (`wall_switch_moes_star_3`) | `TS0601` | `_TZE200_zo0cfekv` |
+| MOES Three-Channel Dimmer (`dimmer_moes_3_channel`) | `TS0601` | `_TZE204_1v1dxkck` |
 | Motion Sensor (`motion_sensor`) | `RH3040` | `TUYATEC-bd5faf9p`<br>`TUYATEC-zw6hxafz` |
 | Motion Sensor (`motion_sensor_2`) | `TS0601` | `_TZE200_1ibpyhdc`<br>`_TZE200_3towulqd`<br>`_TZE200_bh3n6gk8`<br>`_TZE200_ttcovulf` |
 | Motion Sensor (`motion_sensor_3`) | `TS0601` | `_TZE200_mgxy2d9f` |
