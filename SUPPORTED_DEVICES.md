@@ -119,6 +119,7 @@ This section is generated from the Homey manifest. It is the easiest place to ch
 | MTG075 Presence Sensor with Relay (`mtg075_radar_sensor`) | `TS0601` | `_TZE204_mtoaryre` |
 | Nedis ZBHTR20WT Radiator Valve (`radiator_nedis_zbhtr20wt`) | `TS0601` | `_TZE284_ne4pikwm` |
 | NEO NAS-PS09B2 Presence Sensor (`presence_neo_nas_ps09b2`) | `TS0601` | `_TZE204_kyhbrfyl` |
+| NovaDigital TPZ-3 Three-Gang Switch (`wall_switch_novadigital_tpz3`) | `TS0601` | `_TZE200_rd8cdssd` |
 | Outdoor Plug without metering (`outdoor_plug`) | `TS0101` | `_TZ3000_br3laukf`<br>`_TZ3000_pnzfdr9y` |
 | Outdoor Smart Socket (`outdoor_2_socket`) | `TS011F` | `_TZ3000_uwkja6z1` |
 | OWON THS317-ET Temperature Probe (`temperature_probe_owon_ths317`) | `THS317-ET` | `OWON` |

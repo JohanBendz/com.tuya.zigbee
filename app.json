@@ -19946,6 +19946,71 @@
       }
     },
     {
+      "id": "wall_switch_novadigital_tpz3",
+      "name": {
+        "en": "NovaDigital TPZ-3 Three-Gang Switch"
+      },
+      "class": "socket",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "images": {
+        "small": "/drivers/wall_switch_novadigital_tpz3/assets/images/small.png",
+        "large": "/drivers/wall_switch_novadigital_tpz3/assets/images/large.png"
+      },
+      "capabilities": [
+        "onoff"
+      ],
+      "zigbee": {
+        "manufacturerName": [
+          "_TZE200_rd8cdssd"
+        ],
+        "productId": [
+          "TS0601"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              4,
+              5,
+              61184
+            ],
+            "bindings": []
+          }
+        },
+        "devices": {
+          "secondGang": {
+            "class": "socket",
+            "capabilities": [
+              "onoff"
+            ],
+            "name": {
+              "en": "NovaDigital TPZ-3 - Channel 2"
+            }
+          },
+          "thirdGang": {
+            "class": "socket",
+            "capabilities": [
+              "onoff"
+            ],
+            "name": {
+              "en": "NovaDigital TPZ-3 - Channel 3"
+            }
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/wall_switch_novadigital_tpz3/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the switch instructions to enter pairing mode. Homey creates one tile per channel."
+          }
+        }
+      }
+    },
+    {
       "name": {
         "en": "Wall Thermostat"
       },
