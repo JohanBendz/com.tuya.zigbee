@@ -19895,7 +19895,8 @@
       ],
       "images": {
         "small": "/drivers/wall_switch_moes_star_2/assets/images/small.png",
-        "large": "/drivers/wall_switch_moes_star_2/assets/images/large.png"
+        "large": "/drivers/wall_switch_moes_star_2/assets/images/large.png",
+        "xlarge": "/drivers/wall_switch_moes_star_2/assets/images/xlarge.png"
       },
       "capabilities": [
         "onoff"
@@ -19951,7 +19952,8 @@
       ],
       "images": {
         "small": "/drivers/wall_switch_moes_star_3/assets/images/small.png",
-        "large": "/drivers/wall_switch_moes_star_3/assets/images/large.png"
+        "large": "/drivers/wall_switch_moes_star_3/assets/images/large.png",
+        "xlarge": "/drivers/wall_switch_moes_star_3/assets/images/xlarge.png"
       },
       "capabilities": [
         "onoff"
