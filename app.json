@@ -14999,7 +14999,53 @@
             "en": "Follow the monitor instructions to enter Zigbee pairing mode. This model can send around 200,000 Zigbee frames per day."
           }
         }
-      }
+      },
+      "settings": [
+        {
+          "id": "low_limit",
+          "type": "text",
+          "value": "",
+          "label": {
+            "en": "Low level alarm (%)"
+          },
+          "hint": {
+            "en": "Enter a whole number from 0 to 100. A blank field leaves the device unchanged. Homey checks the device before and after saving."
+          }
+        },
+        {
+          "id": "high_limit",
+          "type": "text",
+          "value": "",
+          "label": {
+            "en": "High level alarm (%)"
+          },
+          "hint": {
+            "en": "Enter a whole number from 0 to 100. A blank field leaves the device unchanged. Homey checks the device before and after saving."
+          }
+        },
+        {
+          "id": "height_mm",
+          "type": "text",
+          "value": "",
+          "label": {
+            "en": "Sensor to tank bottom (mm)"
+          },
+          "hint": {
+            "en": "Enter a whole number from 100 to 3000. A blank field leaves the device unchanged. Homey checks the device before and after saving."
+          }
+        },
+        {
+          "id": "full_mm",
+          "type": "text",
+          "value": "",
+          "label": {
+            "en": "Sensor to full level (mm)"
+          },
+          "hint": {
+            "en": "Enter a whole number from 100 to 2000. A blank field leaves the device unchanged. Homey checks the device before and after saving."
+          }
+        }
+      ]
     },
     {
       "id": "temperature_probe_owon_ths317",
