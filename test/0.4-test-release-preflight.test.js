@@ -59,6 +59,7 @@ test('inherited 0.4.0 release instructions enumerate the actual 19 additions and
     'motion_hysyiot_hs208z',
     'rain_sensor_u9mio4qb',
     'wall_switch_novadigital_tpz3',
+    'wall_switch_moes_star_2',
     'dimmer_moes_3_channel',
     'presence_linptech_es1',
     'rain_lux_hobeian_zg223z',

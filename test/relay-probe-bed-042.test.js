@@ -15,6 +15,7 @@ const { ZCLNode, ZCLStruct } = require('zigbee-clusters');
 const cluster = require('../lib/TuyaSpecificCluster');
 const Frame = ZCLStruct('test.tuya.report', cluster.COMMANDS.reporting.args);
 const Switch = require('../drivers/wall_switch_moes_star_3/device');
+const StarTwo = require('../drivers/wall_switch_moes_star_2/device');
 const Probe = require('../drivers/sensor_zt01_probe/device');
 const Bed = require('../drivers/sensor_bed_pressure/device');
 
@@ -111,6 +112,54 @@ test('MOES EU #1457 ignores scenes and routes Boolean relay changes through the 
   assert.deepEqual(tiles.map(tile => tile.updates), [
     [['onoff', true]], [['onoff', false]], [['onoff', true], ['onoff', false]],
   ]);
+});
+
+test('MOES #1441 pairs exactly two on/off tiles with no settings or metering', () => {
+  const matches = app.drivers.filter(d => [].concat(d.zigbee?.manufacturerName || []).includes('_TZE200_uenof8jd'));
+  assert.deepEqual(matches.map(d => d.id), ['wall_switch_moes_star_2']);
+  const [profile] = matches;
+  assert.deepEqual(profile.zigbee.manufacturerName, ['_TZE200_uenof8jd']);
+  assert.deepEqual(profile.zigbee.productId, ['TS0601']);
+  assert.deepEqual(profile.zigbee.endpoints, { 1: { clusters: [4, 5, 61184, 0], bindings: [] } });
+  assert.deepEqual(Object.keys(profile.zigbee.devices), ['secondGang']);
+  for (const tile of [profile, profile.zigbee.devices.secondGang]) {
+    assert.deepEqual(tile.capabilities, ['onoff']);
+    assert.equal(tile.settings, undefined);
+  }
+});
+
+test('MOES two-gang uses only DP24/25 and preserves the sibling on reinit and deletion', async () => {
+  const tuya = new EventEmitter();
+  const shared = { endpoints: { 1: { clusters: { tuya } } } };
+  const writes = [];
+  tuya.datapoint = async frame => writes.push(new Frame(frame).toBuffer().toString('hex'));
+  const first = await pair(StarTwo, tuya, undefined, shared);
+  const second = await pair(StarTwo, tuya, 'secondGang', shared);
+  await second.device.onNodeInit({ zclNode: shared });
+  assert.equal(tuya.listenerCount('reporting'), 2);
+  assert.deepEqual(writes, []);
+  await assert.rejects(pair(StarTwo, tuya, 'thirdGang', shared), /channel/);
+  await assert.rejects(first.commands.onoff(1), TypeError);
+  await Promise.all([first.commands.onoff(true), second.commands.onoff(false)]);
+  await Promise.all([second.commands.onoff(true), first.commands.onoff(false)]);
+  assert.deepEqual(writes, ['00001801000101', '00011901000100', '00021901000101', '00031801000100']);
+  emit(tuya, '010100010102010001011a01000101');
+  emit(tuya, '180100010119010001');
+  emit(tuya, '18040001011901000102');
+  assert.deepEqual([first.updates, second.updates], [[], []]);
+  emit(tuya, '18010001011901000100');
+  emit(tuya, '1901000101', 'response');
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(first.updates, [['onoff', true]]);
+  assert.deepEqual(second.updates, [['onoff', false], ['onoff', true]]);
+  second.device.onDeleted();
+  emit(tuya, '19010001001801000100');
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(first.updates, [['onoff', true], ['onoff', false]]);
+  assert.equal(second.updates.length, 2);
+  assert.equal(tuya.listenerCount('response'), 1);
+  tuya.datapoint = async () => { throw new Error('radio offline'); };
+  await assert.rejects(first.commands.onoff(true), /radio offline/);
 });
 
 test('ZT01 reports ambient and probe independently, including sub-zero and out-of-range samples', async () => {
