@@ -15,6 +15,7 @@ const { ZCLNode, ZCLStruct } = require('zigbee-clusters');
 const cluster = require('../lib/TuyaSpecificCluster');
 const Frame = ZCLStruct('test.tuya.report', cluster.COMMANDS.reporting.args);
 const Switch = require('../drivers/wall_switch_moes_star_3/device');
+const StarFour = require('../drivers/wall_switch_moes_star_4/device');
 const StarTwo = require('../drivers/wall_switch_moes_star_2/device');
 const Probe = require('../drivers/sensor_zt01_probe/device');
 const Bed = require('../drivers/sensor_bed_pressure/device');
@@ -40,8 +41,9 @@ function emit(tuya, records, event = 'reporting') {
   tuya.emit(event, Frame.fromBuffer(Buffer.from('0001' + records, 'hex')));
 }
 
-test('three uniquely matched TS0601 interviews have the expected tile and capability contracts', () => {
+test('four uniquely matched TS0601 interviews have the expected tile and capability contracts', () => {
   const expected = [
+    ['_TZE200_dq8bu0pt', 'wall_switch_moes_star_4', ['onoff'], 4],
     ['_TZE200_zo0cfekv', 'wall_switch_moes_star_3', ['onoff'], 3],
     ['_TZE284_8se38w3c', 'sensor_zt01_probe',
       ['measure_temperature', 'measure_temperature.probe', 'measure_humidity', 'battery_level_state'], 1],
@@ -305,4 +307,48 @@ test('#1403 diagnostic listeners do not stack on repeated initialization', async
   const start = logs.length;
   emit(tuya, '0104000100');
   assert.equal(logs.length, start + 1);
+});
+
+test('MOES four-gang sends only DP24–27 on EP1 and keeps each report on its own tile', async () => {
+  const profile = app.drivers.find(d => d.id === 'wall_switch_moes_star_4');
+  const { devices, endpoints } = profile.zigbee;
+  assert.deepEqual(endpoints, { 1: { clusters: [4, 5, 61184, 0], bindings: [] } });
+  assert.deepEqual(Object.keys(devices), ['secondGang', 'thirdGang', 'fourthGang']);
+  for (const tile of Object.values(devices)) assert.deepEqual(tile.capabilities, ['onoff']);
+  const tuya = new EventEmitter();
+  const shared = { endpoints: { 1: { clusters: { tuya } } } };
+  const writes = [];
+  tuya.datapoint = async frame => writes.push(new Frame(frame).toBuffer().toString('hex'));
+  const tiles = await Promise.all([undefined, ...Object.keys(devices)].map(id => pair(StarFour, tuya, id, shared)));
+  await tiles[3].device.onNodeInit({ zclNode: shared });
+  assert.equal(tuya.listenerCount('reporting'), 4);
+  await assert.rejects(pair(StarFour, tuya, 'fifthGang', shared), /channel/);
+  await assert.rejects(tiles[2].commands.onoff(1), TypeError);
+  assert.deepEqual(writes, []);
+  for (const value of [true, false]) await Promise.all(tiles.map(t => t.commands.onoff(value)));
+  assert.deepEqual(writes, [
+    '00001801000101', '00011901000101', '00021a01000101', '00031b01000101',
+    '00041801000100', '00051901000100', '00061a01000100', '00071b01000100',
+  ]);
+
+  emit(tuya, '0101000101020100010103010001010401000101');
+  emit(tuya, '1204000101130400010114040001011504000101');
+  emit(tuya, '180100010119010001');
+  emit(tuya, '180400010119010001021a01000200011b010001021c01000101');
+  const failed = Frame.fromBuffer(Buffer.from('01001b01000101', 'hex'));
+  assert.equal(failed.status, 1);
+  tuya.emit('response', failed);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(tiles.map(t => t.updates), [[], [], [], []]);
+  for (const [i, record] of ['1801000101', '1901000101', '1a01000101', '1b01000101'].entries()) {
+    emit(tuya, record, i % 2 ? 'response' : 'reporting');
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(tiles.map(t => t.updates.length), tiles.map((_, j) => Number(j <= i)));
+  }
+  tiles[1].device.onDeleted();
+  assert.equal(tuya.listenerCount('response'), 3);
+  emit(tuya, '1b0100010019010001001a010001001801000100');
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(tiles.map(t => t.values.get('onoff')), [false, true, false, false]);
+  assert.equal(writes.length, 8);
 });

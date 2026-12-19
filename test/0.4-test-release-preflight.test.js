@@ -72,6 +72,7 @@ test('inherited 0.4.0 release instructions enumerate the actual 19 additions and
     'temphumidsensor_avatto_eink',
     'dimmer_aipin_mc101z',
     'wall_switch_moes_star_3',
+    'wall_switch_moes_star_4',
     'sensor_zt01_probe',
     'sensor_bed_pressure',
     'tank_monitor_epttech_tlc2206',
