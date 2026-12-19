@@ -4,6 +4,18 @@
     "smart_remote_1_button_2": {
       "reason": "#1026: maintainer-approved optional standard battery capability; no pairing or Flow change.",
       "signature": "686:c6b6f5ae0e1f137c"
+    },
+    "siren": {
+      "reason": "#1046: add only _TZE204_q76rtoa9 / TS0601 to the existing profile.",
+      "signature": "4006:0dc884f16b0eedc9"
+    },
+    "wall_switch_4_gang_tuya": {
+      "reason": "#1492: add only _TZE284_shkxsgis / TS0601 to the existing profile.",
+      "signature": "1411:7a36d770f7021f17"
+    },
+    "wall_switch_6_gang_tuya": {
+      "reason": "#1492: add only _TZE284_r731zlxk / TS0601 to the existing profile.",
+      "signature": "1631:31970b3b80b22832"
     }
   },
   "flow": {},
