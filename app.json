@@ -19881,6 +19881,62 @@
       "settings": []
     },
     {
+      "id": "wall_switch_moes_star_2",
+      "name": {
+        "en": "MOES Star Two-Gang Switch"
+      },
+      "class": "socket",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "images": {
+        "small": "/drivers/wall_switch_moes_star_2/assets/images/small.png",
+        "large": "/drivers/wall_switch_moes_star_2/assets/images/large.png"
+      },
+      "capabilities": [
+        "onoff"
+      ],
+      "zigbee": {
+        "manufacturerName": [
+          "_TZE200_uenof8jd"
+        ],
+        "productId": [
+          "TS0601"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              4,
+              5,
+              61184,
+              0
+            ],
+            "bindings": []
+          }
+        },
+        "devices": {
+          "secondGang": {
+            "class": "socket",
+            "capabilities": [
+              "onoff"
+            ],
+            "name": {
+              "en": "MOES Star - Channel 2"
+            }
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/wall_switch_moes_star_2/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the switch instructions to enter pairing mode. Homey creates one tile per channel."
+          }
+        }
+      }
+    },
+    {
       "id": "wall_switch_moes_star_3",
       "name": {
         "en": "MOES Star EU Three-Gang Switch"
