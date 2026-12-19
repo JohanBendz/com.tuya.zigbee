@@ -8643,7 +8643,8 @@
       },
       "images": {
         "small": "/drivers/rain_lux_hobeian_zg223z/assets/images/small.png",
-        "large": "/drivers/rain_lux_hobeian_zg223z/assets/images/large.png"
+        "large": "/drivers/rain_lux_hobeian_zg223z/assets/images/large.png",
+        "xlarge": "/drivers/rain_lux_hobeian_zg223z/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -8697,7 +8698,8 @@
       },
       "images": {
         "small": "/drivers/rain_lux_tuya_u6x1zyv2/assets/images/small.png",
-        "large": "/drivers/rain_lux_tuya_u6x1zyv2/assets/images/large.png"
+        "large": "/drivers/rain_lux_tuya_u6x1zyv2/assets/images/large.png",
+        "xlarge": "/drivers/rain_lux_tuya_u6x1zyv2/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
