@@ -1,12 +1,14 @@
 'use strict';
 
 const { ZigBeeDevice } = require('homey-zigbeedriver');
-const { debug, CLUSTER } = require('zigbee-clusters');
+const { installWallButtons } = require('../../lib/tuyaButtonFrame');
 
 class wall_remote_4_gang_3 extends ZigBeeDevice {
 
     async onNodeInit({ zclNode }) {
-      let manufacturerName = zclNode.endpoints[1].clusters.basic?.attributes?.manufacturerName;
+      const node = await this.homey.zigbee.getNode(this);
+      this._removeButtons?.();
+      let manufacturerName = node.manufacturerName || zclNode.endpoints[1].clusters.basic?.attributes?.manufacturerName;
 
       if (!manufacturerName) {
         try {
@@ -19,21 +21,16 @@ class wall_remote_4_gang_3 extends ZigBeeDevice {
       let debounce = 0;
       const bypassAlternatingDebounce = manufacturerName === '_TZ3000_wkai4ga5';
 
-      const node = await this.homey.zigbee.getNode(this);
+      // #457: this model can emit a single usable frame per press.
+      if (bypassAlternatingDebounce) {
+        this._removeButtons = installWallButtons(node, 4, (endpointId, parsedFrame) =>
+          this.buttonCommandParser(endpointId, parsedFrame));
+        return;
+      }
+
       node.handleFrame = (endpointId, clusterId, frame) => {
         if (clusterId !== 6) return;
-
         const parsedFrame = frame.toJSON();
-
-        // Physical Homey testing in historical PR #323 showed that
-        // _TZ3000_wkai4ga5 emits one usable frame per action on newer
-        // Homey hardware. The old every-other-frame debounce drops valid
-        // button actions for this exact fingerprint.
-        if (bypassAlternatingDebounce) {
-          this.buttonCommandParser(endpointId, parsedFrame);
-          return;
-        }
-
         debounce += 1;
         if (debounce === 1) {
           this.buttonCommandParser(endpointId, parsedFrame);
@@ -52,7 +49,9 @@ class wall_remote_4_gang_3 extends ZigBeeDevice {
     }
 
     onDeleted() {
+      this._removeButtons?.();
       this.log("4 Gang Wall Remote removed");
+      return super.onDeleted();
     }
 
 }

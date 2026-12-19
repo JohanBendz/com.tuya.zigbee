@@ -1,7 +1,7 @@
 'use strict';
 
 const { ZigBeeDevice } = require('homey-zigbeedriver');
-const { debug, CLUSTER } = require('zigbee-clusters');
+const { installWallButtons } = require('../../lib/tuyaButtonFrame');
 
 class wall_remote_2_gang extends ZigBeeDevice {
 
@@ -10,6 +10,13 @@ class wall_remote_2_gang extends ZigBeeDevice {
         var debounce = 0;
         // debug(true);
         const node = await this.homey.zigbee.getNode(this);
+        this._removeButtons?.();
+        if (node.manufacturerName === '_TZ3000_tzvbimpq') {
+          this._removeButtons = installWallButtons(node, 2, (ep, parsed) =>
+            this.buttonCommandParser(ep, parsed));
+          return;
+        }
+        // Keep the other eight identities on their original event policy.
         node.handleFrame = (endpointId, clusterId, frame, meta) => {
           if (clusterId === 6) {
             frame = frame.toJSON();
@@ -32,9 +39,11 @@ class wall_remote_2_gang extends ZigBeeDevice {
       .catch(err => this.error('Error triggering 2 Gang Smart Switch', err));
     }
 
-    onDeleted(){
-		this.log("2 Gang Wall Remote removed")
-	}
+    onDeleted() {
+      this._removeButtons?.();
+      this.log("2 Gang Wall Remote removed");
+      return super.onDeleted();
+    }
 
 }
 
