@@ -1,0 +1,62 @@
+{
+  "id": "presence_linptech_es1",
+  "name": {
+    "en": "Linptech / MOES TS0225 Presence Sensor"
+  },
+  "class": "sensor",
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "zigbee"
+  ],
+  "capabilities": [
+    "alarm_generic",
+    "target_distance"
+  ],
+  "capabilitiesOptions": {
+    "alarm_generic": {
+      "title": {
+        "en": "Presence detected",
+        "sv": "Närvaro upptäckt"
+      }
+    }
+  },
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png"
+  },
+  "zigbee": {
+    "manufacturerName": [
+      "_TZ3218_awarhusb",
+      "_TZ3218_t9ynfz4x"
+    ],
+    "productId": [
+      "TS0225"
+    ],
+    "endpoints": {
+      "1": {
+        "clusters": [
+          0,
+          3,
+          4,
+          5,
+          57346,
+          16384,
+          61184,
+          1280
+        ],
+        "bindings": [
+          1280,
+          57346
+        ]
+      }
+    },
+    "learnmode": {
+      "image": "{{driverAssetsPath}}/icon.svg",
+      "instruction": {
+        "en": "Follow the device instructions to enable Zigbee pairing mode."
+      }
+    }
+  }
+}

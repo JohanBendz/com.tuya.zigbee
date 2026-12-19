@@ -1,0 +1,68 @@
+{
+  "id": "dimmer_moes_3_channel",
+  "name": {
+    "en": "MOES Three-Channel Dimmer"
+  },
+  "class": "light",
+  "capabilities": [
+    "onoff",
+    "dim"
+  ],
+  "zigbee": {
+    "manufacturerName": [
+      "_TZE204_1v1dxkck"
+    ],
+    "productId": [
+      "TS0601"
+    ],
+    "endpoints": {
+      "1": {
+        "clusters": [
+          0,
+          4,
+          5,
+          61184
+        ],
+        "bindings": []
+      }
+    },
+    "devices": {
+      "secondGang": {
+        "name": {
+          "en": "MOES Dimmer - Channel 2"
+        },
+        "class": "light",
+        "capabilities": [
+          "onoff",
+          "dim"
+        ]
+      },
+      "thirdGang": {
+        "name": {
+          "en": "MOES Dimmer - Channel 3"
+        },
+        "class": "light",
+        "capabilities": [
+          "onoff",
+          "dim"
+        ]
+      }
+    },
+    "learnmode": {
+      "image": "{{driverAssetsPath}}/icon.svg",
+      "instruction": {
+        "en": "Follow the dimmer instructions to enable pairing. Each dimming channel gets a separate Homey tile."
+      }
+    }
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "zigbee"
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png"
+  }
+}
