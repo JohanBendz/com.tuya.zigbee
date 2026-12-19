@@ -4133,7 +4133,8 @@
       ],
       "images": {
         "small": "/drivers/dimmer_avatto_zdms16_2/assets/images/small.png",
-        "large": "/drivers/dimmer_avatto_zdms16_2/assets/images/large.png"
+        "large": "/drivers/dimmer_avatto_zdms16_2/assets/images/large.png",
+        "xlarge": "/drivers/dimmer_avatto_zdms16_2/assets/images/xlarge.png"
       }
     },
     {
