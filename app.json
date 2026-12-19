@@ -13535,7 +13535,12 @@
           "_TZ3000_skueekg3",
           "_TZ3000_bzzgvet0",
           "Zbeacon",
-          "_TZ3000_gbshwgag"
+          "_TZ3000_gbshwgag",
+          "_TZ3000_ovyaisip",
+          "_TZ3000_pk8tgtdb",
+          "_TZ3000_5ng23zjs",
+          "_TZ3000_v7gnj3ad",
+          "_TZ3000_qsp2pwtf"
         ],
         "productId": [
           "TS0001"
@@ -13956,7 +13961,10 @@
           "_TZ3000_rmiew70n",
           "_TZ3000_pgcclddi",
           "_TZ3000_l9brjwau",
-          "_TZ3000_i9w5mehz"
+          "_TZ3000_i9w5mehz",
+          "_TZ3000_kgxej1dv",
+          "_TZ3000_jjdkhueq",
+          "_TZ3000_hznzbl0x"
         ],
         "productId": [
           "TS0002"
@@ -14148,7 +14156,14 @@
           "_TZ3000_lmcp6b0a",
           "_TZ3000_v4l4b0lp",
           "_TZ3000_qkixdnon",
-          "_TZ3000_iol4bl2y"
+          "_TZ3000_iol4bl2y",
+          "_TZ3000_yervjnlj",
+          "_TZ3000_vjhcenzo",
+          "_TZ3000_qxcnwv26",
+          "_TZ3000_eqsair32",
+          "_TZ3000_f09j9qjb",
+          "_TZ3000_fawk5xjv",
+          "_TZ3000_ok0ggpk7"
         ],
         "productId": [
           "TS0003"
@@ -14585,7 +14600,8 @@
       "zigbee": {
         "manufacturerName": [
           "_TZ3000_s6ma1nh4",
-          "_TZ3000_enmfaave"
+          "_TZ3000_enmfaave",
+          "_TZ3000_lwthnp7j"
         ],
         "productId": [
           "TS0004"

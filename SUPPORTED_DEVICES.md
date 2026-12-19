@@ -175,10 +175,10 @@ This section is generated from the Homey manifest. It is the easiest place to ch
 | TH01 Temperature & Humidity Sensor (`temphumid_th01`) | `TH01` | `Zbeacon`<br>`zbeacon` |
 | Thermostatic Radiator Valve (`thermostatic_radiator_valve`) | `TS0601` | `_TZE200_7yoranx2`<br>`_TZE200_e9ba97vf`<br>`_TZE200_hue3yfsn`<br>`_TZE200_husqqvux`<br>`_TZE200_kds0pmmv`<br>`_TZE200_kly8gjlz`<br>`_TZE200_lllliz3p`<br>`_TZE200_lnbfnyxd`<br>`_TZE200_mudxchsu`<br>`_TZE200_py4cm3he`<br>`_TZE200_sur6q7ko` |
 | TRV602Z Radiator Valve (`radiator_trv602z`) | `TS0601` | `_TZE204_ltwbm23f` |
-| TS0001 Single-Channel On/Off Switch (`switch_1_gang_ts0001`) | `TS0001` | `Zbeacon`<br>`_TZ3000_0t4zjtia`<br>`_TZ3000_bzzgvet0`<br>`_TZ3000_gbshwgag`<br>`_TZ3000_hyarhbyx`<br>`_TZ3000_p26flek3`<br>`_TZ3000_skueekg3`<br>`_TZ3000_y4che4dc` |
-| TS0002 Two-Channel On/Off Switch (`switch_2_gang_ts0002`) | `TS0002` | `_TZ3000_i9w5mehz`<br>`_TZ3000_l9brjwau`<br>`_TZ3000_lugaswf8`<br>`_TZ3000_pgcclddi`<br>`_TZ3000_ptjcjise`<br>`_TZ3000_rmiew70n`<br>`_TZ3000_zxrfobzw` |
-| TS0003 Three-Channel Wall Switch (`switch_3_gang_ts0003`) | `TS0003` | `_TZ3000_iol4bl2y`<br>`_TZ3000_lmcp6b0a`<br>`_TZ3000_qkixdnon`<br>`_TZ3000_v4l4b0lp` |
-| TS0004 Four-Channel On/Off Switch (`switch_4_gang_ts0004`) | `TS0004` | `_TZ3000_enmfaave`<br>`_TZ3000_s6ma1nh4` |
+| TS0001 Single-Channel On/Off Switch (`switch_1_gang_ts0001`) | `TS0001` | `Zbeacon`<br>`_TZ3000_0t4zjtia`<br>`_TZ3000_5ng23zjs`<br>`_TZ3000_bzzgvet0`<br>`_TZ3000_gbshwgag`<br>`_TZ3000_hyarhbyx`<br>`_TZ3000_ovyaisip`<br>`_TZ3000_p26flek3`<br>`_TZ3000_pk8tgtdb`<br>`_TZ3000_qsp2pwtf`<br>`_TZ3000_skueekg3`<br>`_TZ3000_v7gnj3ad`<br>`_TZ3000_y4che4dc` |
+| TS0002 Two-Channel On/Off Switch (`switch_2_gang_ts0002`) | `TS0002` | `_TZ3000_hznzbl0x`<br>`_TZ3000_i9w5mehz`<br>`_TZ3000_jjdkhueq`<br>`_TZ3000_kgxej1dv`<br>`_TZ3000_l9brjwau`<br>`_TZ3000_lugaswf8`<br>`_TZ3000_pgcclddi`<br>`_TZ3000_ptjcjise`<br>`_TZ3000_rmiew70n`<br>`_TZ3000_zxrfobzw` |
+| TS0003 Three-Channel Wall Switch (`switch_3_gang_ts0003`) | `TS0003` | `_TZ3000_eqsair32`<br>`_TZ3000_f09j9qjb`<br>`_TZ3000_fawk5xjv`<br>`_TZ3000_iol4bl2y`<br>`_TZ3000_lmcp6b0a`<br>`_TZ3000_ok0ggpk7`<br>`_TZ3000_qkixdnon`<br>`_TZ3000_qxcnwv26`<br>`_TZ3000_v4l4b0lp`<br>`_TZ3000_vjhcenzo`<br>`_TZ3000_yervjnlj` |
+| TS0004 Four-Channel On/Off Switch (`switch_4_gang_ts0004`) | `TS0004` | `_TZ3000_enmfaave`<br>`_TZ3000_lwthnp7j`<br>`_TZ3000_s6ma1nh4` |
 | TS000F Single-Channel Switch (`switch_1_gang_ts000f`) | `TS000F` | `_TZ3000_hdc8bbha`<br>`_TZ3000_skueekg3` |
 | TS0011 Single-Channel Switch (`switch_1_gang_ts0011`) | `TS0011` | `_TYZB01_gr6rozze`<br>`_TZ3000_5ftkaulg`<br>`_TZ3000_aetquff4`<br>`_TZ3000_prd023wy` |
 | TS0201 Standard Temperature & Humidity (`temphumidsensor_tsgqxdb4`) | `TS0201` | `_TZ3000_tsgqxdb4` |
