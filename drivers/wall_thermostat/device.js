@@ -3,6 +3,7 @@
 const TuyaSpecificCluster = require("../../lib/TuyaSpecificCluster");
 const TuyaOnOffCluster = require("../../lib/TuyaOnOffCluster");
 const TuyaSpecificClusterDevice = require("../../lib/TuyaSpecificClusterDevice");
+const v9bz = require('./v9bz');
 const {getDataValue} = require("./helpers");
 const UnmappedDpLogLimiter = require('./unmapped-dp-log');
 const {Cluster} = require("zigbee-clusters");
@@ -36,7 +37,11 @@ const THERMOSTAT_DATA_POINTS = {
  * - This code is using the Tuya cluster to receive and send Tuya data points back and forth between Homey and the Wall Thermostat.
  */
 class WallThermostatDevice extends TuyaSpecificClusterDevice {
-    async onNodeInit({zclNode}) {
+    async onNodeInit({zclNode, node}) {
+        this._detachThermostat?.();
+        const generation = Symbol();
+        this._thermostatGeneration = generation;
+        const scaled = v9bz.matches(this, node);
 /*     debug(true);
     this.enableDebug(); */
 
@@ -52,6 +57,7 @@ class WallThermostatDevice extends TuyaSpecificClusterDevice {
           await this.addCapability('child_lock');
         }
 
+        if (this._thermostatGeneration !== generation) return;
         this.registerCapabilityListener('onoff', async (onOff) => {
             await this.writeBool(THERMOSTAT_DATA_POINTS.onOff, onOff);
             this.log('Device on/off set', onOff)
@@ -63,7 +69,8 @@ class WallThermostatDevice extends TuyaSpecificClusterDevice {
         });
 
         this.registerCapabilityListener('target_temperature', async (targetTemperature) => {
-            await this.writeData32(THERMOSTAT_DATA_POINTS.targetTemperature, targetTemperature);
+            await this.writeData32(THERMOSTAT_DATA_POINTS.targetTemperature,
+                scaled ? v9bz.encodeTarget(targetTemperature) : targetTemperature);
             this.log('Target temperature set', targetTemperature)
         });
 
@@ -76,25 +83,56 @@ class WallThermostatDevice extends TuyaSpecificClusterDevice {
             this.log('Childlock set', childlock)
         });
 
-        zclNode.endpoints[1].clusters.tuya.on("reporting", async value => {
-      try {
-        await this.processResponse(value);
-      } catch (err) {
-        this.error('Failed to process Tuya reporting', err);
-      }
-    });
-        zclNode.endpoints[1].clusters.tuya.on("response", async value => {
-      try {
-        await this.processResponse(value);
-      } catch (err) {
-        this.error('Failed to process Tuya response', err);
-      }
-    });
+        const tuya = zclNode.endpoints[1].clusters.tuya;
+        const active = () => this._thermostatGeneration === generation;
+        let queue = Promise.resolve();
+        const receive = frame => {
+            if (!active()) return;
+            if (!scaled) return this.processResponse(frame).catch(err => this.error('Tuya report failed', err));
+
+            // Preserve report order while Homey saves a previous bundled frame.
+            queue = queue.then(async () => {
+                if (!active()) return;
+                for (const record of v9bz.records(frame)) {
+                    if (!active()) return;
+                    await this.processResponse(record, 10);
+                }
+            }).catch(err => this.error('V9BZ report failed', err));
+            return queue;
+        };
+        tuya.on('reporting', receive);
+        tuya.on('response', receive);
+        this._detachThermostat = () => {
+            this._thermostatGeneration = null;
+            tuya.removeListener('reporting', receive);
+            tuya.removeListener('response', receive);
+            this._detachThermostat = null;
+        };
+
+        // One non-blocking startup snapshot. No interval or automatic retries.
+        if (scaled && !this._v9Query) {
+            this._v9Query = Promise.resolve()
+                .then(() => active() ? tuya.dataQuery({}) : undefined)
+                .catch(err => { if (active()) this.error('V9BZ startup query failed', err); })
+                .finally(() => { this._v9Query = null; });
+        }
 
         this.log("🚀 Wall Thermostat booted up!");
     }
 
-    async processResponse(data) {
+    onUninit() {
+        this._thermostatGeneration = null;
+        this._detachThermostat?.();
+        return super.onUninit?.();
+    }
+
+    onDeleted() {
+        this._thermostatGeneration = null;
+        this._detachThermostat?.();
+        return super.onDeleted();
+    }
+
+    async processResponse(data, scale = 1) {
 
         const dp = data.dp;
         const parsedValue = getDataValue(data);
@@ -138,7 +176,7 @@ class WallThermostatDevice extends TuyaSpecificClusterDevice {
                 this.log('Target Temperature received', parsedValue);
 
                 try {
-                    await this.setCapabilityValue('target_temperature', parsedValue);
+                    await this.setCapabilityValue('target_temperature', scale === 1 ? parsedValue : parsedValue / scale);
                 } catch (e) {
                     this.log("Failed to set target temperature", e);
                 }
