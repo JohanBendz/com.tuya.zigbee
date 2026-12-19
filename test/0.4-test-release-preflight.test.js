@@ -56,6 +56,8 @@ test('inherited 0.4.0 release instructions enumerate the actual 19 additions and
     'dimmer_bseed_tze284',
     'temphumidsensor_zth11',
     'hobeian_zg101zs',
+    'motion_hysyiot_hs208z',
+    'rain_sensor_u9mio4qb',
     'dimmer_moes_3_channel',
     'presence_linptech_es1',
     'rain_lux_hobeian_zg223z',
