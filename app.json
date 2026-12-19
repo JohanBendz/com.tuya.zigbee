@@ -20005,6 +20005,81 @@
       }
     },
     {
+      "id": "wall_switch_moes_star_4",
+      "name": {
+        "en": "MOES Star Four-Gang Switch"
+      },
+      "class": "socket",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "images": {
+        "small": "/drivers/wall_switch_moes_star_4/assets/images/small.png",
+        "large": "/drivers/wall_switch_moes_star_4/assets/images/large.png",
+        "xlarge": "/drivers/wall_switch_moes_star_4/assets/images/xlarge.png"
+      },
+      "capabilities": [
+        "onoff"
+      ],
+      "zigbee": {
+        "manufacturerName": [
+          "_TZE200_dq8bu0pt"
+        ],
+        "productId": [
+          "TS0601"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              4,
+              5,
+              61184,
+              0
+            ],
+            "bindings": []
+          }
+        },
+        "devices": {
+          "secondGang": {
+            "class": "socket",
+            "capabilities": [
+              "onoff"
+            ],
+            "name": {
+              "en": "MOES Star - Channel 2"
+            }
+          },
+          "thirdGang": {
+            "class": "socket",
+            "capabilities": [
+              "onoff"
+            ],
+            "name": {
+              "en": "MOES Star - Channel 3"
+            }
+          },
+          "fourthGang": {
+            "class": "socket",
+            "capabilities": [
+              "onoff"
+            ],
+            "name": {
+              "en": "MOES Star - Channel 4"
+            }
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/wall_switch_moes_star_4/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the switch instructions to enter pairing mode. Homey creates one tile per channel."
+          }
+        }
+      }
+    },
+    {
       "id": "wall_switch_novadigital_tpz3",
       "name": {
         "en": "NovaDigital TPZ-3 Three-Gang Switch"
