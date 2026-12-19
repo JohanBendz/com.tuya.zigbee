@@ -11,7 +11,7 @@ Module._resolveFilename = function resolveHomey(request, ...args) {
 require.cache.homey = { id: 'homey', loaded: true, exports: { Device: class {}, Driver: class {} } };
 
 const app = require('../app.json');
-const { ZCLStruct } = require('zigbee-clusters');
+const { ZCLNode, ZCLStruct } = require('zigbee-clusters');
 const cluster = require('../lib/TuyaSpecificCluster');
 const Frame = ZCLStruct('test.tuya.report', cluster.COMMANDS.reporting.args);
 const Switch = require('../drivers/wall_switch_moes_star_3/device');
@@ -68,24 +68,49 @@ test('MOES routes three Flow writes and local reports independently on a shared 
   const writes = [];
   tuya.datapoint = async frame => writes.push(new Frame(frame).toBuffer().toString('hex'));
   await Promise.all([third.commands.onoff(false), parent.commands.onoff(true), second.commands.onoff(true)]);
-  assert.deepEqual(writes, ['00000301000100', '00010101000101', '00020201000101']);
-  emit(tuya, '02010001010301000100');
+  assert.deepEqual(writes, ['00001a01000100', '00011801000101', '00021901000101']);
+  await Promise.all([parent.commands.onoff(false), second.commands.onoff(false), third.commands.onoff(true)]);
+  assert.deepEqual(writes.slice(3), ['00031801000100', '00041901000100', '00051a01000101']);
+  emit(tuya, '19010001011a01000100');
   assert.deepEqual(parent.updates, []);
   assert.deepEqual(second.updates, [['onoff', true]]);
   assert.deepEqual(third.updates, [['onoff', false]]);
-  emit(tuya, '0101000101', 'response');
+  emit(tuya, '1801000101', 'response');
   assert.deepEqual(parent.updates, [['onoff', true]]);
   second.device.onDeleted();
-  emit(tuya, '02010001000301000101');
-  emit(tuya, '0301000102');
-  emit(tuya, '0304000100');
+  emit(tuya, '19010001001a01000101');
+  emit(tuya, '1a01000102');
+  emit(tuya, '1a04000100');
   assert.equal(second.updates.length, 1);
   assert.deepEqual(third.updates, [['onoff', false], ['onoff', true]]);
-  assert.equal(writes.length, 3);
+  assert.equal(writes.length, 6);
   await assert.rejects(pair(Switch, tuya, 'unknown', sharedNode));
   await assert.rejects(parent.commands.onoff(1));
   tuya.datapoint = async () => { throw new Error('radio offline'); };
   await assert.rejects(third.commands.onoff(true), /radio offline/);
+});
+
+test('MOES EU #1457 ignores scenes and routes Boolean relay changes through the EF00 dispatcher', async () => {
+  const node = new EventEmitter();
+  node.endpointDescriptors = [{ endpointId: 1, inputClusters: [4, 5, 61184, 0], outputClusters: [25, 10] }];
+  const sent = [];
+  node.sendFrame = async (...args) => { sent.push(args); };
+  const shared = new ZCLNode(node);
+  const tuya = shared.endpoints[1].clusters.tuya;
+  const tiles = await Promise.all([undefined, 'secondGang', 'thirdGang'].map(id => pair(Switch, tuya, id, shared)));
+  const report = async hex => {
+    await node.handleFrame(1, 61184, Buffer.from(hex, 'hex'), {});
+  };
+  assert.deepEqual(sent, []);
+  // Synthetic frames deliberately include scene IDs with Boolean payloads.
+  await report('1901020001010100010102010001000301000101');
+  await report('1902020002180100010119010001'); // truncated second record
+  assert.deepEqual(tiles.map(tile => tile.updates), [[], [], []]);
+  await report('19030100031801000101020100010119010001001a01000101');
+  await report('190402000403010001001a01000100');
+  assert.deepEqual(tiles.map(tile => tile.updates), [
+    [['onoff', true]], [['onoff', false]], [['onoff', true], ['onoff', false]],
+  ]);
 });
 
 test('ZT01 reports ambient and probe independently, including sub-zero and out-of-range samples', async () => {
