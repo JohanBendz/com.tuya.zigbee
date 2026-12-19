@@ -3,7 +3,8 @@
 const TuyaSharedEndpointDevice = require('../../lib/TuyaSharedEndpointDevice');
 const reportedDatapoints = require('../../lib/tuyaReportedDatapoints');
 
-const channels = new Map([[undefined, 1], ['secondGang', 2], ['thirdGang', 3]]);
+// #1457, _TZE200_zo0cfekv: DP1–3 are scene actions. Only DP24–26 drive relays.
+const channels = new Map([[undefined, 24], ['secondGang', 25], ['thirdGang', 26]]);
 
 class MoesStarSwitch extends TuyaSharedEndpointDevice {
   async onNodeInit({ zclNode }) {
