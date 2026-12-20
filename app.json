@@ -4044,7 +4044,8 @@
       ],
       "images": {
         "small": "/drivers/dimmer_aipin_mc101z/assets/images/small.png",
-        "large": "/drivers/dimmer_aipin_mc101z/assets/images/large.png"
+        "large": "/drivers/dimmer_aipin_mc101z/assets/images/large.png",
+        "xlarge": "/drivers/dimmer_aipin_mc101z/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
