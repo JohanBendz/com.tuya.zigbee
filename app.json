@@ -13333,7 +13333,8 @@
       ],
       "images": {
         "large": "/drivers/switch_1_gang_ts0011/assets/images/large.png",
-        "small": "/drivers/switch_1_gang_ts0011/assets/images/small.png"
+        "small": "/drivers/switch_1_gang_ts0011/assets/images/small.png",
+        "xlarge": "/drivers/switch_1_gang_ts0011/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -16891,8 +16892,9 @@
         ]
       },
       "images": {
-        "small": "/drivers/thermostatic_radiator_valve_avatto/assets/images/moes_zigbee_3_small.png",
-        "large": "/drivers/thermostatic_radiator_valve_avatto/assets/images/moes_zigbee_3_large.png"
+        "small": "/drivers/thermostatic_radiator_valve_avatto/assets/images/small.png",
+        "large": "/drivers/thermostatic_radiator_valve_avatto/assets/images/large.png",
+        "xlarge": "/drivers/thermostatic_radiator_valve_avatto/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -16920,11 +16922,12 @@
           }
         },
         "learnmode": {
-          "image": "/drivers/thermostatic_radiator_valve_avatto/assets/images/moes_zigbee_3_pair.png",
+          "image": "/drivers/thermostatic_radiator_valve_avatto/assets/learn.svg",
           "instruction": {
-            "en": "Turn the valve down to 5°C so it switches off, then hold the large rotary knob pressed for 5 seconds.",
-            "nl": "Draai de kraan naar 5°C tot hij uitschakelt, en houd de grote draaiknop 5 seconden ingedrukt.",
-            "de": "Drehe das Ventil auf 5°C, bis es ausschaltet, und halte den großen Drehknopf 5 Sekunden gedrückt."
+            "en": "Select manual mode (clock off) with a short press. Turn left to OF and hold the large rotary knob until the network symbol flashes. If the valve switches off at 5°C instead, hold the knob there for 5 seconds.",
+            "sv": "Tryck kort på vredet för manuellt läge (klockan släcks). Vrid åt vänster till OF och håll vredet intryckt tills nätverkssymbolen blinkar. Om ventilen stängs av vid 5°C i stället, håll vredet intryckt där i 5 sekunder.",
+            "de": "Mit kurzem Druck den manuellen Modus wählen (Uhr aus). Nach links bis OF drehen und den Drehknopf gedrückt halten, bis das Netzwerksymbol blinkt. Schaltet das Ventil schon bei 5°C ab, dort 5 Sekunden gedrückt halten.",
+            "nl": "Druk kort op de draaiknop voor handmatige bediening (klok uit). Draai naar links tot OF en houd de knop ingedrukt tot het netwerksymbool knippert. Schakelt de kraan al bij 5°C uit, houd de knop daar dan 5 seconden ingedrukt."
           }
         }
       },
