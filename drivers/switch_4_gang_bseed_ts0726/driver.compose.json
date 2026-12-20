@@ -15,7 +15,8 @@
   ],
   "images": {
     "large": "{{driverAssetsPath}}/images/large.png",
-    "small": "{{driverAssetsPath}}/images/small.png"
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
   },
   "energy": {
     "approximation": {
