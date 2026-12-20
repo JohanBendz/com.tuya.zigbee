@@ -42,8 +42,9 @@
     ]
   },
   "images": {
-    "small": "{{driverAssetsPath}}/images/moes_zigbee_3_small.png",
-    "large": "{{driverAssetsPath}}/images/moes_zigbee_3_large.png"
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
   },
   "zigbee": {
     "manufacturerName": [
@@ -71,11 +72,12 @@
       }
     },
     "learnmode": {
-      "image": "{{driverAssetsPath}}/images/moes_zigbee_3_pair.png",
+      "image": "{{driverAssetsPath}}/learn.svg",
       "instruction": {
-        "en": "Turn the valve down to 5°C so it switches off, then hold the large rotary knob pressed for 5 seconds.",
-        "nl": "Draai de kraan naar 5°C tot hij uitschakelt, en houd de grote draaiknop 5 seconden ingedrukt.",
-        "de": "Drehe das Ventil auf 5°C, bis es ausschaltet, und halte den großen Drehknopf 5 Sekunden gedrückt."
+        "en": "Briefly press the dial to select manual mode (clock symbol off). Turn it left until OF appears. Press and hold the dial until the network symbol flashes.",
+        "nl": "Druk kort op de draaiknop om de handmatige modus te kiezen (kloksymbool uit). Draai naar links tot OF verschijnt. Houd de knop ingedrukt tot het netwerksymbool knippert.",
+        "de": "Drücke kurz auf den Drehknopf, um den manuellen Modus zu wählen (Uhrsymbol aus). Drehe nach links, bis OF erscheint. Halte den Drehknopf gedrückt, bis das Netzwerksymbol blinkt.",
+        "sv": "Tryck kort på vredet för att välja manuellt läge (klocksymbolen släcks). Vrid åt vänster tills OF visas. Håll vredet intryckt tills nätverkssymbolen blinkar."
       }
     }
   }
