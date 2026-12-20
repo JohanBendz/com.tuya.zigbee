@@ -13333,7 +13333,8 @@
       ],
       "images": {
         "large": "/drivers/switch_1_gang_ts0011/assets/images/large.png",
-        "small": "/drivers/switch_1_gang_ts0011/assets/images/small.png"
+        "small": "/drivers/switch_1_gang_ts0011/assets/images/small.png",
+        "xlarge": "/drivers/switch_1_gang_ts0011/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -16891,8 +16892,9 @@
         ]
       },
       "images": {
-        "small": "/drivers/thermostatic_radiator_valve_avatto/assets/images/moes_zigbee_3_small.png",
-        "large": "/drivers/thermostatic_radiator_valve_avatto/assets/images/moes_zigbee_3_large.png"
+        "small": "/drivers/thermostatic_radiator_valve_avatto/assets/images/small.png",
+        "large": "/drivers/thermostatic_radiator_valve_avatto/assets/images/large.png",
+        "xlarge": "/drivers/thermostatic_radiator_valve_avatto/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -16920,11 +16922,12 @@
           }
         },
         "learnmode": {
-          "image": "/drivers/thermostatic_radiator_valve_avatto/assets/images/moes_zigbee_3_pair.png",
+          "image": "/drivers/thermostatic_radiator_valve_avatto/assets/learn.svg",
           "instruction": {
-            "en": "Turn the valve down to 5°C so it switches off, then hold the large rotary knob pressed for 5 seconds.",
-            "nl": "Draai de kraan naar 5°C tot hij uitschakelt, en houd de grote draaiknop 5 seconden ingedrukt.",
-            "de": "Drehe das Ventil auf 5°C, bis es ausschaltet, und halte den großen Drehknopf 5 Sekunden gedrückt."
+            "en": "Briefly press the dial to select manual mode (clock symbol off). Turn it left until OF appears. Press and hold the dial until the network symbol flashes.",
+            "nl": "Druk kort op de draaiknop om de handmatige modus te kiezen (kloksymbool uit). Draai naar links tot OF verschijnt. Houd de knop ingedrukt tot het netwerksymbool knippert.",
+            "de": "Drücke kurz auf den Drehknopf, um den manuellen Modus zu wählen (Uhrsymbol aus). Drehe nach links, bis OF erscheint. Halte den Drehknopf gedrückt, bis das Netzwerksymbol blinkt.",
+            "sv": "Tryck kort på vredet för att välja manuellt läge (klocksymbolen släcks). Vrid åt vänster tills OF visas. Håll vredet intryckt tills nätverkssymbolen blinkar."
           }
         }
       },
