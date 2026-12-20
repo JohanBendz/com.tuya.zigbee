@@ -4,6 +4,10 @@
     "smart_remote_1_button_2": {
       "reason": "#1026: maintainer-approved optional standard battery capability; no pairing or Flow change.",
       "signature": "686:c6b6f5ae0e1f137c"
+    },
+    "switch_4_gang_metering": {
+      "reason": "#1615 / #395: add only images.xlarge for the approved MINI-Z1-4CH artwork.",
+      "signature": "2662:eb862e521a99ef4e"
     }
   },
   "flow": {},
