@@ -13714,7 +13714,8 @@
       ],
       "images": {
         "large": "/drivers/switch_1_gang_ts000f/assets/images/large.png",
-        "small": "/drivers/switch_1_gang_ts000f/assets/images/small.png"
+        "small": "/drivers/switch_1_gang_ts000f/assets/images/small.png",
+        "xlarge": "/drivers/switch_1_gang_ts000f/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -15456,7 +15457,8 @@
       ],
       "images": {
         "large": "/drivers/temphumid_th01/assets/images/large.png",
-        "small": "/drivers/temphumid_th01/assets/images/small.png"
+        "small": "/drivers/temphumid_th01/assets/images/small.png",
+        "xlarge": "/drivers/temphumid_th01/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -15484,7 +15486,7 @@
           }
         },
         "learnmode": {
-          "image": "/drivers/temphumid_th01/assets/learn.svg",
+          "image": "/drivers/temphumid_th01/assets/icon.svg",
           "instruction": {
             "en": "Follow the device instructions to enable Zigbee pairing mode."
           }
