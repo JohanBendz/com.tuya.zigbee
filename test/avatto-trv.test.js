@@ -382,9 +382,20 @@ test('_TZE284_vjpaih9f is an exact AVATTO TRV identity on its own', () => {
   assertManufacturer('_TZE284_vjpaih9f');
 });
 
-test('pair instructions describe the 5°C knob hold in every locale', () => {
+test('pair instructions cover manual OF pairing and the Homey-tested 5°C knob hold in every locale', () => {
   const instruction = driverCompose.zigbee.learnmode.instruction;
-  assert.deepEqual(Object.keys(instruction).sort(), ['de', 'en', 'nl']);
+  assert.deepEqual(Object.keys(instruction).sort(), ['de', 'en', 'nl', 'sv']);
+  assert.equal(driverCompose.zigbee.learnmode.image, '{{driverAssetsPath}}/learn.svg');
+  const steps = {
+    en: /manual mode.*OF.*network symbol flashes.*5°C.*5 seconds/i,
+    nl: /handmatige.*OF.*netwerksymbool knippert.*5°C.*5 seconden/i,
+    de: /manuellen Modus.*OF.*Netzwerksymbol blinkt.*5°C.*5 Sekunden/i,
+    sv: /manuellt läge.*OF.*nätverkssymbolen blinkar.*5°C.*5 sekunder/i,
+  };
+  for (const [locale, pattern] of Object.entries(steps)) {
+    assert.match(instruction[locale], /\bOF\b/);
+    assert.match(instruction[locale], pattern);
+  }
   assert.match(instruction.en, /5°C/);
   assert.match(instruction.en, /large rotary knob/);
   assert.match(instruction.en, /5 seconds/);
@@ -737,3 +748,4 @@ test('a late time response from a previous initialization leaves the active requ
   assert.equal(device._timeSyncInFlight, false);
   assert.ok(device._lastTimeAnswerAt);
 });
+
