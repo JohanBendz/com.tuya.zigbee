@@ -13703,7 +13703,8 @@
       },
       "images": {
         "large": "/drivers/switch_4_gang_metering/assets/images/large.png",
-        "small": "/drivers/switch_4_gang_metering/assets/images/small.png"
+        "small": "/drivers/switch_4_gang_metering/assets/images/small.png",
+        "xlarge": "/drivers/switch_4_gang_metering/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
