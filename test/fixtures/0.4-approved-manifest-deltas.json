@@ -16,6 +16,10 @@
     "wall_switch_6_gang_tuya": {
       "reason": "#1492: add only _TZE284_r731zlxk / TS0601 to the existing profile.",
       "signature": "1631:31970b3b80b22832"
+    },
+    "switch_4_gang_metering": {
+      "reason": "#1615 / #395: add only images.xlarge for the approved MINI-Z1-4CH artwork.",
+      "signature": "2662:eb862e521a99ef4e"
     }
   },
   "flow": {},
