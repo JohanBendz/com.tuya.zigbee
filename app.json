@@ -11692,7 +11692,8 @@
       ],
       "images": {
         "large": "/drivers/socket_moes_ts011f_dual/assets/images/large.png",
-        "small": "/drivers/socket_moes_ts011f_dual/assets/images/small.png"
+        "small": "/drivers/socket_moes_ts011f_dual/assets/images/small.png",
+        "xlarge": "/drivers/socket_moes_ts011f_dual/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
