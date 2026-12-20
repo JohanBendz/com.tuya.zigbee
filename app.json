@@ -8491,7 +8491,8 @@
       },
       "images": {
         "large": "/drivers/rain_sensor_mowe/assets/images/large.png",
-        "small": "/drivers/rain_sensor_mowe/assets/images/small.png"
+        "small": "/drivers/rain_sensor_mowe/assets/images/small.png",
+        "xlarge": "/drivers/rain_sensor_mowe/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
