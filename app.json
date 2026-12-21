@@ -15365,7 +15365,7 @@
           }
         },
         "learnmode": {
-          "image": "/drivers/temphumidsensor_aubess_qoy0ekbd/assets/learn.svg",
+          "image": "/drivers/temphumidsensor_aubess_qoy0ekbd/assets/icon.svg",
           "instruction": {
             "en": "Follow your sensor's instructions to put it into Zigbee pairing mode."
           }
@@ -15559,7 +15559,7 @@
           }
         },
         "learnmode": {
-          "image": "/drivers/temphumidsensor_ewelink/assets/learn.svg",
+          "image": "/drivers/temphumidsensor_ewelink/assets/icon.svg",
           "instruction": {
             "en": "Follow the device's instructions to enable Zigbee pairing mode."
           }
@@ -16020,7 +16020,7 @@
           }
         },
         "learnmode": {
-          "image": "/drivers/temphumidsensor_tsgqxdb4/assets/learn.svg",
+          "image": "/drivers/temphumidsensor_tsgqxdb4/assets/icon.svg",
           "instruction": {
             "en": "Follow your sensor's instructions to put it into Zigbee pairing mode."
           }
