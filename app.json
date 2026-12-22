@@ -2437,7 +2437,8 @@
       ],
       "images": {
         "small": "/drivers/blind_motor_gm25teq/assets/images/small.png",
-        "large": "/drivers/blind_motor_gm25teq/assets/images/large.png"
+        "large": "/drivers/blind_motor_gm25teq/assets/images/large.png",
+        "xlarge": "/drivers/blind_motor_gm25teq/assets/images/xlarge.png"
       }
     },
     {
@@ -6082,7 +6083,8 @@
       },
       "images": {
         "small": "/drivers/motion_conecto_cozigpms/assets/images/small.png",
-        "large": "/drivers/motion_conecto_cozigpms/assets/images/large.png"
+        "large": "/drivers/motion_conecto_cozigpms/assets/images/large.png",
+        "xlarge": "/drivers/motion_conecto_cozigpms/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -7335,7 +7337,8 @@
       },
       "images": {
         "small": "/drivers/presence_neo_nas_ps09b2/assets/images/small.png",
-        "large": "/drivers/presence_neo_nas_ps09b2/assets/images/large.png"
+        "large": "/drivers/presence_neo_nas_ps09b2/assets/images/large.png",
+        "xlarge": "/drivers/presence_neo_nas_ps09b2/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -7388,7 +7391,8 @@
       },
       "images": {
         "small": "/drivers/presence_wenzhi_ts0225/assets/images/small.png",
-        "large": "/drivers/presence_wenzhi_ts0225/assets/images/large.png"
+        "large": "/drivers/presence_wenzhi_ts0225/assets/images/large.png",
+        "xlarge": "/drivers/presence_wenzhi_ts0225/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -8194,7 +8198,8 @@
       ],
       "images": {
         "small": "/drivers/radiator_nedis_zbhtr20wt/assets/images/small.png",
-        "large": "/drivers/radiator_nedis_zbhtr20wt/assets/images/large.png"
+        "large": "/drivers/radiator_nedis_zbhtr20wt/assets/images/large.png",
+        "xlarge": "/drivers/radiator_nedis_zbhtr20wt/assets/images/xlarge.png"
       }
     },
     {
@@ -8255,7 +8260,8 @@
       ],
       "images": {
         "small": "/drivers/radiator_trv602z/assets/images/small.png",
-        "large": "/drivers/radiator_trv602z/assets/images/large.png"
+        "large": "/drivers/radiator_trv602z/assets/images/large.png",
+        "xlarge": "/drivers/radiator_trv602z/assets/images/xlarge.png"
       }
     },
     {
@@ -9648,7 +9654,8 @@
       ],
       "images": {
         "small": "/drivers/sensor_zt01_probe/assets/images/small.png",
-        "large": "/drivers/sensor_zt01_probe/assets/images/large.png"
+        "large": "/drivers/sensor_zt01_probe/assets/images/large.png",
+        "xlarge": "/drivers/sensor_zt01_probe/assets/images/xlarge.png"
       },
       "capabilities": [
         "measure_temperature",
@@ -14286,7 +14293,8 @@
       ],
       "images": {
         "large": "/drivers/switch_4_gang_ts0004/assets/images/large.png",
-        "small": "/drivers/switch_4_gang_ts0004/assets/images/small.png"
+        "small": "/drivers/switch_4_gang_ts0004/assets/images/small.png",
+        "xlarge": "/drivers/switch_4_gang_ts0004/assets/images/xlarge.png"
       },
       "energy": {
         "approximation": {
@@ -14866,7 +14874,8 @@
       },
       "images": {
         "small": "/drivers/temperature_probe_owon_ths317/assets/images/small.png",
-        "large": "/drivers/temperature_probe_owon_ths317/assets/images/large.png"
+        "large": "/drivers/temperature_probe_owon_ths317/assets/images/large.png",
+        "xlarge": "/drivers/temperature_probe_owon_ths317/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -15740,7 +15749,7 @@
           }
         },
         "learnmode": {
-          "image": "/drivers/temphumidsensor_aubess_qoy0ekbd/assets/learn.svg",
+          "image": "/drivers/temphumidsensor_aubess_qoy0ekbd/assets/icon.svg",
           "instruction": {
             "en": "Follow your sensor's instructions to put it into Zigbee pairing mode."
           }
@@ -15860,7 +15869,8 @@
       },
       "images": {
         "small": "/drivers/temphumidsensor_avatto_eink/assets/images/small.png",
-        "large": "/drivers/temphumidsensor_avatto_eink/assets/images/large.png"
+        "large": "/drivers/temphumidsensor_avatto_eink/assets/images/large.png",
+        "xlarge": "/drivers/temphumidsensor_avatto_eink/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -15933,7 +15943,7 @@
           }
         },
         "learnmode": {
-          "image": "/drivers/temphumidsensor_ewelink/assets/learn.svg",
+          "image": "/drivers/temphumidsensor_ewelink/assets/icon.svg",
           "instruction": {
             "en": "Follow the device's instructions to enable Zigbee pairing mode."
           }
@@ -16394,7 +16404,7 @@
           }
         },
         "learnmode": {
-          "image": "/drivers/temphumidsensor_tsgqxdb4/assets/learn.svg",
+          "image": "/drivers/temphumidsensor_tsgqxdb4/assets/icon.svg",
           "instruction": {
             "en": "Follow your sensor's instructions to put it into Zigbee pairing mode."
           }
