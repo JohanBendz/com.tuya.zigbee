@@ -4219,7 +4219,8 @@
       },
       "images": {
         "large": "/drivers/dimmer_skydance_wz1/assets/images/large.png",
-        "small": "/drivers/dimmer_skydance_wz1/assets/images/small.png"
+        "small": "/drivers/dimmer_skydance_wz1/assets/images/small.png",
+        "xlarge": "/drivers/dimmer_skydance_wz1/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -5413,7 +5414,8 @@
       ],
       "images": {
         "large": "/drivers/illuminance_cs101/assets/images/large.png",
-        "small": "/drivers/illuminance_cs101/assets/images/small.png"
+        "small": "/drivers/illuminance_cs101/assets/images/small.png",
+        "xlarge": "/drivers/illuminance_cs101/assets/images/xlarge.png"
       },
       "energy": {
         "batteries": [
@@ -7284,7 +7286,8 @@
       },
       "images": {
         "small": "/drivers/presence_haozee_zy_m100_24gv3/assets/images/small.png",
-        "large": "/drivers/presence_haozee_zy_m100_24gv3/assets/images/large.png"
+        "large": "/drivers/presence_haozee_zy_m100_24gv3/assets/images/large.png",
+        "xlarge": "/drivers/presence_haozee_zy_m100_24gv3/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
