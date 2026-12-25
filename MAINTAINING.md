@@ -82,6 +82,8 @@ Homey's publish validation checks the generated manifest and publish assets. Sta
 
 ## Releases
 
+Route every release-bound change through public Test. For Live, review the exact candidate against field reports, regressions and stability on the affected devices. Record the version, fingerprint, checks performed and outstanding risks in the release tracker. A passing build or a quiet issue queue alone does not establish stability. Keep the current Live version when evidence is insufficient. A later Test build may supersede an earlier one without an intervening Live release.
+
 - Keep `package.json`, `.homeycompose/app.json` and generated `app.json` on the same version.
 - Add the new version to `.homeychangelog.json`.
 - Keep Homey release notes short and user-facing.
@@ -93,11 +95,11 @@ Homey's publish validation checks the generated manifest and publish assets. Sta
 - For a changed submission already published under another version, use a new monotonically higher version and keep package-lock.json (including its root package), package.json and Compose metadata aligned.
 - Regenerate/validate `app.json` through Homey Compose/CLI; do not hand-edit it.
 
-## Branches and release lanes (2026-12-21)
+## Branches and release lanes (2026-12-25)
 
 - `main` follows actual Live 0.4.1 at `67c25a6`; `dev` follows actual Test 0.4.3 at `66cdb24`.
 - `develop-0.4.3` is frozen at published Test 0.4.3 (#1579). The 0.4.2 published Test source is frozen at `6a720be` (#1562).
-- `develop-0.4.4` is feature-frozen at `e0b62a4` (#1591). `develop-0.4.5` is active development (#1612). Only necessary release fixes belong on frozen branches and must be carried forward.
+- `develop-0.4.4` is feature-frozen at `594118b7` (#1591). `develop-0.4.5` is active development (#1612). Only necessary release fixes belong on frozen branches and must be carried forward.
 - `develop-0.4.1` and `develop-0.4` are frozen historical sources. SDK3 is retained for history.
 - See [current branch policy](docs/BRANCHES.md), [0.4.5 roadmap](docs/0.4.5_ROADMAP.md) and #1557, #1562, #1579 and #1591 for release-specific physical acceptance. Prepare narrow fixes on dedicated branches. Do not edit published runtimes directly.
 
