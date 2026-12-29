@@ -4348,7 +4348,8 @@
       ],
       "images": {
         "small": "/drivers/dimmer_moes_3_channel/assets/images/small.png",
-        "large": "/drivers/dimmer_moes_3_channel/assets/images/large.png"
+        "large": "/drivers/dimmer_moes_3_channel/assets/images/large.png",
+        "xlarge": "/drivers/dimmer_moes_3_channel/assets/images/xlarge.png"
       }
     },
     {
@@ -7641,7 +7642,8 @@
       },
       "images": {
         "small": "/drivers/presence_linptech_es1/assets/images/small.png",
-        "large": "/drivers/presence_linptech_es1/assets/images/large.png"
+        "large": "/drivers/presence_linptech_es1/assets/images/large.png",
+        "xlarge": "/drivers/presence_linptech_es1/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -8918,7 +8920,8 @@
       },
       "images": {
         "large": "/drivers/rain_sensor_u9mio4qb/assets/images/large.png",
-        "small": "/drivers/rain_sensor_u9mio4qb/assets/images/small.png"
+        "small": "/drivers/rain_sensor_u9mio4qb/assets/images/small.png",
+        "xlarge": "/drivers/rain_sensor_u9mio4qb/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -20178,7 +20181,8 @@
       ],
       "images": {
         "small": "/drivers/wall_switch_novadigital_tpz3/assets/images/small.png",
-        "large": "/drivers/wall_switch_novadigital_tpz3/assets/images/large.png"
+        "large": "/drivers/wall_switch_novadigital_tpz3/assets/images/large.png",
+        "xlarge": "/drivers/wall_switch_novadigital_tpz3/assets/images/xlarge.png"
       },
       "capabilities": [
         "onoff"
