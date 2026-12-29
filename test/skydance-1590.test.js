@@ -32,7 +32,8 @@ test('Skydance registers only standard SDK OnOff and Level Control, never Color 
   await d.onNodeInit({zclNode:{endpoints:{1:{clusters:{}}}}});
   assert.ok(d instanceof ZigBeeDevice);
   assert.deepEqual(calls.map(x=>[x[0],x[1],x[2].endpoint]),[['onoff',CLUSTER.ON_OFF,1],['dim',CLUSTER.LEVEL_CONTROL,1]]);
-  assert.ok(calls.every(x=>x[2].set===undefined&&x[2].setParser===undefined));
+  assert.ok(calls.every(x => x[2].set === undefined));
+  assert.equal(calls[0][2].setParser, undefined);
   const on=calls[0][2].reportParser,dim=calls[1][2].reportParser;
   assert.equal(on(true),true);assert.equal(on(false),false);assert.equal(on(1),null);
   assert.equal(dim(0),0);assert.equal(dim(124),124/254);assert.equal(dim(254),1);
@@ -47,4 +48,24 @@ test('pinned Homey SDK maps WZ1 commands to standard setOn/setOff and moveToLeve
     assert.equal(args.level,level);
   }
   assert.deepEqual(state,[['onoff',false],['onoff',true],['onoff',true]]);
+});
+
+test('#1590: WZ1 DIM avoids the device-default transition and preserves explicit fades', async () => {
+  const device = Object.create(Device.prototype);
+  const state = [];
+  let parse;
+  device.registerCapability = (id, cluster, options) => {
+    if (id === 'dim') parse = options.setParser;
+  };
+  device.setCapabilityValue = async (key, value) => state.push([key, value]);
+  await device.onNodeInit();
+  for (const [value, opts, level, transitionTime] of [
+    [0, undefined, 0, 0], [0.2, {}, 51, 0], [0.5, {}, 127, 0], [1, {}, 254, 0],
+    [0, { duration: 1500 }, 0, 15], [1, { duration: 250 }, 254, 3],
+    [1, { duration: -100 }, 254, 0], [1, { duration: 9999999 }, 254, 65534],
+    [1, { duration: NaN }, 254, 0],
+  ]) {
+    assert.deepEqual(await parse.call(device, value, opts), { level, transitionTime });
+    assert.deepEqual(state.pop(), ['onoff', value > 0]);
+  }
 });

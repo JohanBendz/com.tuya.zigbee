@@ -325,6 +325,7 @@ class sensortemphumidsensor extends TuyaSpecificClusterDevice {
     await tuyaCluster.dataQuery({});
   }
 
+  // #1668: only startup and explicit on/off changes should schedule a data query.
   async onTuyaTimeSync(data) {
     this.log('[Tuya timeSync request] raw=', data);
 
@@ -346,10 +347,6 @@ class sensortemphumidsensor extends TuyaSpecificClusterDevice {
       );
 
       await this.zclNode.endpoints[1].clusters.tuya.timeSync({ payload });
-
-      this.homey.setTimeout(() => {
-        this.queryAll().catch(this.error);
-      }, 500);
     } catch (error) {
       this.error('Failed to respond to Tuya timeSync request', error);
     }
@@ -363,10 +360,6 @@ class sensortemphumidsensor extends TuyaSpecificClusterDevice {
       const versionByte = payload[payload.length - 1];
       this.log('[Tuya mcuVersionResponse 0x11] versionByte=', versionByte);
     }
-
-    this.homey.setTimeout(() => {
-      this.queryAll().catch(this.error);
-    }, 500);
   }
 
   async processTuyaMessage(source, data) {

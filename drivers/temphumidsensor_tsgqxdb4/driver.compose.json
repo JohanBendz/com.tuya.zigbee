@@ -43,7 +43,7 @@
       }
     },
     "learnmode": {
-      "image": "{{driverAssetsPath}}/learn.svg",
+      "image": "{{driverAssetsPath}}/icon.svg",
       "instruction": {
         "en": "Follow your sensor's instructions to put it into Zigbee pairing mode."
       }

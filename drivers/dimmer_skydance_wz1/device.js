@@ -13,6 +13,14 @@ class SkydanceWZ1 extends ZigBeeDevice {
     });
     this.registerCapability('dim', CLUSTER.LEVEL_CONTROL, {
       endpoint: 1,
+      // WZ1 ignores the SDK default transition (0xffff) in DIM mode.
+      async setParser(value, opts = {}) {
+        await this.setCapabilityValue('onoff', value > 0);
+        const transitionTime = Number.isFinite(opts.duration)
+          ? Math.max(0, Math.min(65534, Math.round(opts.duration / 100)))
+          : 0;
+        return { level: Math.round(value * 254), transitionTime };
+      },
       reportParser: value => Number.isInteger(value) && value >= 0 && value <= 254 ? value / 254 : null,
     });
   }

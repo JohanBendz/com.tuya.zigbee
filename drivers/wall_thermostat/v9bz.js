@@ -14,12 +14,15 @@ function matches(device, node) {
   }
 }
 
-// Constrain the candidate to Homey's existing target_temperature bounds.
-// The V9BZ's own configurable min/max and actual step still need field checks.
+// #1587: DP18/19 = 50/350 and the physical control advances by half a degree.
+const targetOptions = { min: 5, max: 35, step: 0.5 };
+function validTarget(value) {
+  return Number.isFinite(value) && value >= targetOptions.min && value <= targetOptions.max
+    && Number.isInteger(value / targetOptions.step);
+}
+
 function encodeTarget(value) {
-  if (!Number.isFinite(value) || value < 4 || value > 35 || !Number.isInteger(value * 10)) {
-    throw new RangeError('Invalid V9BZ target temperature');
-  }
+  if (!validTarget(value)) throw new RangeError('Invalid V9BZ target temperature');
   return value * 10;
 }
 
@@ -29,16 +32,17 @@ function valid({ dp, datatype, data }) {
   if (dp === 16 || dp === 24) {
     if (datatype !== 2 || data.length !== 4) return false;
     const raw = data.readInt32BE();
-    if (dp === 16) return raw >= 40 && raw <= 350;
+    if (dp === 16) return validTarget(raw / 10);
     return raw >= -2731 && raw < 0x7fff;
   }
   return true; // No capability mapping. Preserve the existing log limiter.
 }
 
 function records(frame) {
-  if (frame?.status != null && frame.status !== 0) return [];
+  // V9BZ uses both prefix bytes as a sequence number. The shared cluster
+  // calls the high byte "status" (68, 79 and 82 observed on real devices).
   const all = reportedDatapoints(frame);
   return all.every(valid) ? all : [];
 }
 
-module.exports = { matches, encodeTarget, records };
+module.exports = { matches, targetOptions, encodeTarget, records };

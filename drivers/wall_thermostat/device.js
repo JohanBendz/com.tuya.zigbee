@@ -58,6 +58,13 @@ class WallThermostatDevice extends TuyaSpecificClusterDevice {
         }
 
         if (this._thermostatGeneration !== generation) return;
+        if (scaled) {
+            const options = this.getCapabilityOptions('target_temperature') || {};
+            if (Object.entries(v9bz.targetOptions).some(([key, value]) => options[key] !== value)) {
+                await this.setCapabilityOptions('target_temperature', { ...options, ...v9bz.targetOptions });
+                if (this._thermostatGeneration !== generation) return;
+            }
+        }
         this.registerCapabilityListener('onoff', async (onOff) => {
             await this.writeBool(THERMOSTAT_DATA_POINTS.onOff, onOff);
             this.log('Device on/off set', onOff)
@@ -102,19 +109,27 @@ class WallThermostatDevice extends TuyaSpecificClusterDevice {
         };
         tuya.on('reporting', receive);
         tuya.on('response', receive);
+        let pollTimer;
         this._detachThermostat = () => {
+            if (pollTimer != null) this.homey.clearInterval(pollTimer);
             this._thermostatGeneration = null;
             tuya.removeListener('reporting', receive);
             tuya.removeListener('response', receive);
             this._detachThermostat = null;
         };
 
-        // One non-blocking startup snapshot. No interval or automatic retries.
-        if (scaled && !this._v9Query) {
-            this._v9Query = Promise.resolve()
-                .then(() => active() ? tuya.dataQuery({}) : undefined)
-                .catch(err => { if (active()) this.error('V9BZ startup query failed', err); })
-                .finally(() => { this._v9Query = null; });
+        // Three of four V9BZ units sent no reports in an hour (#1587).
+        // Query on startup and on a fixed schedule, never in response to traffic.
+        if (scaled) {
+            const query = () => {
+                if (!active() || this._v9Query) return;
+                this._v9Query = Promise.resolve()
+                    .then(() => active() ? tuya.dataQuery({}) : undefined)
+                    .catch(err => { if (active()) this.error('V9BZ query failed', err); })
+                    .finally(() => { this._v9Query = null; });
+            };
+            query();
+            pollTimer = this.homey.setInterval(query, 5 * 60 * 1000);
         }
 
         this.log("🚀 Wall Thermostat booted up!");

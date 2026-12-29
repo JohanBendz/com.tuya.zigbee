@@ -2524,7 +2524,8 @@
       ],
       "images": {
         "small": "/drivers/blind_motor_gm25teq/assets/images/small.png",
-        "large": "/drivers/blind_motor_gm25teq/assets/images/large.png"
+        "large": "/drivers/blind_motor_gm25teq/assets/images/large.png",
+        "xlarge": "/drivers/blind_motor_gm25teq/assets/images/xlarge.png"
       }
     },
     {
@@ -4131,7 +4132,8 @@
       ],
       "images": {
         "small": "/drivers/dimmer_aipin_mc101z/assets/images/small.png",
-        "large": "/drivers/dimmer_aipin_mc101z/assets/images/large.png"
+        "large": "/drivers/dimmer_aipin_mc101z/assets/images/large.png",
+        "xlarge": "/drivers/dimmer_aipin_mc101z/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -4220,7 +4222,8 @@
       ],
       "images": {
         "small": "/drivers/dimmer_avatto_zdms16_2/assets/images/small.png",
-        "large": "/drivers/dimmer_avatto_zdms16_2/assets/images/large.png"
+        "large": "/drivers/dimmer_avatto_zdms16_2/assets/images/large.png",
+        "xlarge": "/drivers/dimmer_avatto_zdms16_2/assets/images/xlarge.png"
       }
     },
     {
@@ -4371,7 +4374,8 @@
       },
       "images": {
         "large": "/drivers/dimmer_skydance_wz1/assets/images/large.png",
-        "small": "/drivers/dimmer_skydance_wz1/assets/images/small.png"
+        "small": "/drivers/dimmer_skydance_wz1/assets/images/small.png",
+        "xlarge": "/drivers/dimmer_skydance_wz1/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -5645,7 +5649,8 @@
       ],
       "images": {
         "large": "/drivers/illuminance_cs101/assets/images/large.png",
-        "small": "/drivers/illuminance_cs101/assets/images/small.png"
+        "small": "/drivers/illuminance_cs101/assets/images/small.png",
+        "xlarge": "/drivers/illuminance_cs101/assets/images/xlarge.png"
       },
       "energy": {
         "batteries": [
@@ -6315,7 +6320,8 @@
       },
       "images": {
         "small": "/drivers/motion_conecto_cozigpms/assets/images/small.png",
-        "large": "/drivers/motion_conecto_cozigpms/assets/images/large.png"
+        "large": "/drivers/motion_conecto_cozigpms/assets/images/large.png",
+        "xlarge": "/drivers/motion_conecto_cozigpms/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -7580,7 +7586,8 @@
       },
       "images": {
         "small": "/drivers/presence_haozee_zy_m100_24gv3/assets/images/small.png",
-        "large": "/drivers/presence_haozee_zy_m100_24gv3/assets/images/large.png"
+        "large": "/drivers/presence_haozee_zy_m100_24gv3/assets/images/large.png",
+        "xlarge": "/drivers/presence_haozee_zy_m100_24gv3/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -7695,7 +7702,8 @@
       },
       "images": {
         "small": "/drivers/presence_neo_nas_ps09b2/assets/images/small.png",
-        "large": "/drivers/presence_neo_nas_ps09b2/assets/images/large.png"
+        "large": "/drivers/presence_neo_nas_ps09b2/assets/images/large.png",
+        "xlarge": "/drivers/presence_neo_nas_ps09b2/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -7748,7 +7756,8 @@
       },
       "images": {
         "small": "/drivers/presence_wenzhi_ts0225/assets/images/small.png",
-        "large": "/drivers/presence_wenzhi_ts0225/assets/images/large.png"
+        "large": "/drivers/presence_wenzhi_ts0225/assets/images/large.png",
+        "xlarge": "/drivers/presence_wenzhi_ts0225/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -8554,7 +8563,8 @@
       ],
       "images": {
         "small": "/drivers/radiator_nedis_zbhtr20wt/assets/images/small.png",
-        "large": "/drivers/radiator_nedis_zbhtr20wt/assets/images/large.png"
+        "large": "/drivers/radiator_nedis_zbhtr20wt/assets/images/large.png",
+        "xlarge": "/drivers/radiator_nedis_zbhtr20wt/assets/images/xlarge.png"
       }
     },
     {
@@ -8615,7 +8625,8 @@
       ],
       "images": {
         "small": "/drivers/radiator_trv602z/assets/images/small.png",
-        "large": "/drivers/radiator_trv602z/assets/images/large.png"
+        "large": "/drivers/radiator_trv602z/assets/images/large.png",
+        "xlarge": "/drivers/radiator_trv602z/assets/images/xlarge.png"
       }
     },
     {
@@ -8642,7 +8653,8 @@
       },
       "images": {
         "small": "/drivers/rain_lux_hobeian_zg223z/assets/images/small.png",
-        "large": "/drivers/rain_lux_hobeian_zg223z/assets/images/large.png"
+        "large": "/drivers/rain_lux_hobeian_zg223z/assets/images/large.png",
+        "xlarge": "/drivers/rain_lux_hobeian_zg223z/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -8696,7 +8708,8 @@
       },
       "images": {
         "small": "/drivers/rain_lux_tuya_u6x1zyv2/assets/images/small.png",
-        "large": "/drivers/rain_lux_tuya_u6x1zyv2/assets/images/large.png"
+        "large": "/drivers/rain_lux_tuya_u6x1zyv2/assets/images/large.png",
+        "xlarge": "/drivers/rain_lux_tuya_u6x1zyv2/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -8850,7 +8863,8 @@
       },
       "images": {
         "large": "/drivers/rain_sensor_mowe/assets/images/large.png",
-        "small": "/drivers/rain_sensor_mowe/assets/images/small.png"
+        "small": "/drivers/rain_sensor_mowe/assets/images/small.png",
+        "xlarge": "/drivers/rain_sensor_mowe/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -10066,7 +10080,8 @@
       ],
       "images": {
         "small": "/drivers/sensor_zt01_probe/assets/images/small.png",
-        "large": "/drivers/sensor_zt01_probe/assets/images/large.png"
+        "large": "/drivers/sensor_zt01_probe/assets/images/large.png",
+        "xlarge": "/drivers/sensor_zt01_probe/assets/images/xlarge.png"
       },
       "capabilities": [
         "measure_temperature",
@@ -12433,7 +12448,8 @@
       ],
       "images": {
         "large": "/drivers/socket_moes_ts011f_dual/assets/images/large.png",
-        "small": "/drivers/socket_moes_ts011f_dual/assets/images/small.png"
+        "small": "/drivers/socket_moes_ts011f_dual/assets/images/small.png",
+        "xlarge": "/drivers/socket_moes_ts011f_dual/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -13709,7 +13725,8 @@
       ],
       "images": {
         "large": "/drivers/switch_1_gang_ts000f/assets/images/large.png",
-        "small": "/drivers/switch_1_gang_ts000f/assets/images/small.png"
+        "small": "/drivers/switch_1_gang_ts000f/assets/images/small.png",
+        "xlarge": "/drivers/switch_1_gang_ts000f/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -13757,7 +13774,8 @@
       ],
       "images": {
         "large": "/drivers/switch_1_gang_ts0011/assets/images/large.png",
-        "small": "/drivers/switch_1_gang_ts0011/assets/images/small.png"
+        "small": "/drivers/switch_1_gang_ts0011/assets/images/small.png",
+        "xlarge": "/drivers/switch_1_gang_ts0011/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -14384,7 +14402,8 @@
       ],
       "images": {
         "large": "/drivers/switch_4_gang_bseed_ts0726/assets/images/large.png",
-        "small": "/drivers/switch_4_gang_bseed_ts0726/assets/images/small.png"
+        "small": "/drivers/switch_4_gang_bseed_ts0726/assets/images/small.png",
+        "xlarge": "/drivers/switch_4_gang_bseed_ts0726/assets/images/xlarge.png"
       },
       "energy": {
         "approximation": {
@@ -14523,7 +14542,8 @@
       },
       "images": {
         "large": "/drivers/switch_4_gang_metering/assets/images/large.png",
-        "small": "/drivers/switch_4_gang_metering/assets/images/small.png"
+        "small": "/drivers/switch_4_gang_metering/assets/images/small.png",
+        "xlarge": "/drivers/switch_4_gang_metering/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -14715,7 +14735,8 @@
       ],
       "images": {
         "large": "/drivers/switch_4_gang_ts0004/assets/images/large.png",
-        "small": "/drivers/switch_4_gang_ts0004/assets/images/small.png"
+        "small": "/drivers/switch_4_gang_ts0004/assets/images/small.png",
+        "xlarge": "/drivers/switch_4_gang_ts0004/assets/images/xlarge.png"
       },
       "energy": {
         "approximation": {
@@ -15342,7 +15363,8 @@
       },
       "images": {
         "small": "/drivers/temperature_probe_owon_ths317/assets/images/small.png",
-        "large": "/drivers/temperature_probe_owon_ths317/assets/images/large.png"
+        "large": "/drivers/temperature_probe_owon_ths317/assets/images/large.png",
+        "xlarge": "/drivers/temperature_probe_owon_ths317/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -15448,7 +15470,8 @@
       ],
       "images": {
         "large": "/drivers/temphumid_th01/assets/images/large.png",
-        "small": "/drivers/temphumid_th01/assets/images/small.png"
+        "small": "/drivers/temphumid_th01/assets/images/small.png",
+        "xlarge": "/drivers/temphumid_th01/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -15476,7 +15499,7 @@
           }
         },
         "learnmode": {
-          "image": "/drivers/temphumid_th01/assets/learn.svg",
+          "image": "/drivers/temphumid_th01/assets/icon.svg",
           "instruction": {
             "en": "Follow the device instructions to enable Zigbee pairing mode."
           }
@@ -16215,7 +16238,7 @@
           }
         },
         "learnmode": {
-          "image": "/drivers/temphumidsensor_aubess_qoy0ekbd/assets/learn.svg",
+          "image": "/drivers/temphumidsensor_aubess_qoy0ekbd/assets/icon.svg",
           "instruction": {
             "en": "Follow your sensor's instructions to put it into Zigbee pairing mode."
           }
@@ -16335,7 +16358,8 @@
       },
       "images": {
         "small": "/drivers/temphumidsensor_avatto_eink/assets/images/small.png",
-        "large": "/drivers/temphumidsensor_avatto_eink/assets/images/large.png"
+        "large": "/drivers/temphumidsensor_avatto_eink/assets/images/large.png",
+        "xlarge": "/drivers/temphumidsensor_avatto_eink/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -16408,7 +16432,7 @@
           }
         },
         "learnmode": {
-          "image": "/drivers/temphumidsensor_ewelink/assets/learn.svg",
+          "image": "/drivers/temphumidsensor_ewelink/assets/icon.svg",
           "instruction": {
             "en": "Follow the device's instructions to enable Zigbee pairing mode."
           }
@@ -16869,7 +16893,7 @@
           }
         },
         "learnmode": {
-          "image": "/drivers/temphumidsensor_tsgqxdb4/assets/learn.svg",
+          "image": "/drivers/temphumidsensor_tsgqxdb4/assets/icon.svg",
           "instruction": {
             "en": "Follow your sensor's instructions to put it into Zigbee pairing mode."
           }
@@ -17425,8 +17449,9 @@
         ]
       },
       "images": {
-        "small": "/drivers/thermostatic_radiator_valve_avatto/assets/images/moes_zigbee_3_small.png",
-        "large": "/drivers/thermostatic_radiator_valve_avatto/assets/images/moes_zigbee_3_large.png"
+        "small": "/drivers/thermostatic_radiator_valve_avatto/assets/images/small.png",
+        "large": "/drivers/thermostatic_radiator_valve_avatto/assets/images/large.png",
+        "xlarge": "/drivers/thermostatic_radiator_valve_avatto/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
@@ -17454,11 +17479,12 @@
           }
         },
         "learnmode": {
-          "image": "/drivers/thermostatic_radiator_valve_avatto/assets/images/moes_zigbee_3_pair.png",
+          "image": "/drivers/thermostatic_radiator_valve_avatto/assets/learn.svg",
           "instruction": {
-            "en": "Turn the valve down to 5°C so it switches off, then hold the large rotary knob pressed for 5 seconds.",
-            "nl": "Draai de kraan naar 5°C tot hij uitschakelt, en houd de grote draaiknop 5 seconden ingedrukt.",
-            "de": "Drehe das Ventil auf 5°C, bis es ausschaltet, und halte den großen Drehknopf 5 Sekunden gedrückt."
+            "en": "Select manual mode (clock off) with a short press. Turn left to OF and hold the large rotary knob until the network symbol flashes. If the valve switches off at 5°C instead, hold the knob there for 5 seconds.",
+            "sv": "Tryck kort på vredet för manuellt läge (klockan släcks). Vrid åt vänster till OF och håll vredet intryckt tills nätverkssymbolen blinkar. Om ventilen stängs av vid 5°C i stället, håll vredet intryckt där i 5 sekunder.",
+            "de": "Mit kurzem Druck den manuellen Modus wählen (Uhr aus). Nach links bis OF drehen und den Drehknopf gedrückt halten, bis das Netzwerksymbol blinkt. Schaltet das Ventil schon bei 5°C ab, dort 5 Sekunden gedrückt halten.",
+            "nl": "Druk kort op de draaiknop voor handmatige bediening (klok uit). Draai naar links tot OF en houd de knop ingedrukt tot het netwerksymbool knippert. Schakelt de kraan al bij 5°C uit, houd de knop daar dan 5 seconden ingedrukt."
           }
         }
       },
@@ -19894,7 +19920,8 @@
       ],
       "images": {
         "small": "/drivers/wall_switch_moes_star_2/assets/images/small.png",
-        "large": "/drivers/wall_switch_moes_star_2/assets/images/large.png"
+        "large": "/drivers/wall_switch_moes_star_2/assets/images/large.png",
+        "xlarge": "/drivers/wall_switch_moes_star_2/assets/images/xlarge.png"
       },
       "capabilities": [
         "onoff"
@@ -19950,7 +19977,8 @@
       ],
       "images": {
         "small": "/drivers/wall_switch_moes_star_3/assets/images/small.png",
-        "large": "/drivers/wall_switch_moes_star_3/assets/images/large.png"
+        "large": "/drivers/wall_switch_moes_star_3/assets/images/large.png",
+        "xlarge": "/drivers/wall_switch_moes_star_3/assets/images/xlarge.png"
       },
       "capabilities": [
         "onoff"
@@ -19995,6 +20023,81 @@
         },
         "learnmode": {
           "image": "/drivers/wall_switch_moes_star_3/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the switch instructions to enter pairing mode. Homey creates one tile per channel."
+          }
+        }
+      }
+    },
+    {
+      "id": "wall_switch_moes_star_4",
+      "name": {
+        "en": "MOES Star Four-Gang Switch"
+      },
+      "class": "socket",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "images": {
+        "small": "/drivers/wall_switch_moes_star_4/assets/images/small.png",
+        "large": "/drivers/wall_switch_moes_star_4/assets/images/large.png",
+        "xlarge": "/drivers/wall_switch_moes_star_4/assets/images/xlarge.png"
+      },
+      "capabilities": [
+        "onoff"
+      ],
+      "zigbee": {
+        "manufacturerName": [
+          "_TZE200_dq8bu0pt"
+        ],
+        "productId": [
+          "TS0601"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              4,
+              5,
+              61184,
+              0
+            ],
+            "bindings": []
+          }
+        },
+        "devices": {
+          "secondGang": {
+            "class": "socket",
+            "capabilities": [
+              "onoff"
+            ],
+            "name": {
+              "en": "MOES Star - Channel 2"
+            }
+          },
+          "thirdGang": {
+            "class": "socket",
+            "capabilities": [
+              "onoff"
+            ],
+            "name": {
+              "en": "MOES Star - Channel 3"
+            }
+          },
+          "fourthGang": {
+            "class": "socket",
+            "capabilities": [
+              "onoff"
+            ],
+            "name": {
+              "en": "MOES Star - Channel 4"
+            }
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/wall_switch_moes_star_4/assets/icon.svg",
           "instruction": {
             "en": "Follow the switch instructions to enter pairing mode. Homey creates one tile per channel."
           }

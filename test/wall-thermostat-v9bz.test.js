@@ -38,6 +38,20 @@ async function setup({ identity, setting, query, real } = {}) {
   tuya.datapoint = async data => writes.push(new Frame(data).toBuffer().toString('hex'));
   tuya.dataQuery = async () => { queries.push(1); await query?.(); };
   const device = Object.create(Thermostat.prototype);
+  const intervals = new Map(), options = {}, optionWrites = [];
+  device.homey = {
+    setInterval(callback, ms) {
+      const id = Symbol();
+      intervals.set(id, { callback, ms });
+      return id;
+    },
+    clearInterval(id) { intervals.delete(id); },
+  };
+  device.getCapabilityOptions = id => options[id];
+  device.setCapabilityOptions = async (id, value) => {
+    optionWrites.push(id);
+    options[id] = value;
+  };
   device.transactionID = 0; // Object.create skips the SDK constructor and field initializers.
   device.zclNode = stubNode;
   device.hasCapability = () => true;
@@ -50,7 +64,7 @@ async function setup({ identity, setting, query, real } = {}) {
   const init = () => device.onNodeInit({ node, zclNode: stubNode });
   await init();
   await flush();
-  return { device, node, init, tuya, handlers, values, writes, queries, errors };
+  return { device, node, init, tuya, handlers, values, writes, queries, errors, intervals, options, optionWrites };
 }
 
 test('V9BZ has one exact pairing and no other installed thermostat profile gains a scale', async () => {
@@ -59,7 +73,7 @@ test('V9BZ has one exact pairing and no other installed thermostat profile gains
   assert.deepEqual(matches[0].zigbee.manufacturerName, [...legacy, v9]);
   assert.deepEqual(matches[0].zigbee.productId, ['TS0601']);
   for (const identity of [...legacy, 'unknown', undefined]) {
-    const { queries, handlers, writes, tuya, values } = await setup({ identity, setting: identity ? v9 : undefined });
+    const { queries, handlers, writes, tuya, values, intervals, optionWrites } = await setup({ identity, setting: identity ? v9 : undefined });
     await handlers.target_temperature(21);
     assert.deepEqual(writes, ['00001002000400000015']);
     tuya.emit('response', frame('1002000400000015'));
@@ -68,6 +82,8 @@ test('V9BZ has one exact pairing and no other installed thermostat profile gains
     await flush();
     assert.deepEqual(values, { target_temperature: 21, measure_temperature: 20.8, onoff: false });
     assert.equal(queries.length, 0);
+    assert.equal(intervals.size, 0);
+    assert.deepEqual(optionWrites, []);
   }
 });
 
@@ -103,7 +119,8 @@ test('V9BZ rejects malformed bundles before any mapped update', async () => {
     '01010001011001000101', '01010001011802000200d0', '010100010102040001ff',
     '0101000102', '0104000101', '02040000', '2801000103',
   ]) tuya.emit('reporting', frame(bad));
-  tuya.emit('response', { ...frame('0101000101'), status: 1 });
+  // A nonzero sequence byte must not bypass validation of a bad tail.
+  tuya.emit('response', Frame.fromBuffer(Buffer.from('44010101000101100200040000', 'hex')));
   await flush();
   assert.deepEqual(values, {});
   tuya.emit('response', frame('10020004000000cd'));
@@ -143,4 +160,95 @@ test('failed V9BZ startup query does not disable passive updates', async () => {
   tuya.emit('reporting', frame('0101000101'));
   await flush();
   assert.deepEqual(values, { onoff: true });
+});
+
+test('V9BZ accepts sequence high bytes 68, 79 and 82 on EP1 responses and reports (#1587)', async () => {
+  const { node, values, queries } = await setup({ identity: v9, real: true });
+  const send = async hex => {
+    await node.handleFrame(1, 61184, Buffer.from(hex, 'hex'), {});
+    await flush();
+  };
+  // Reconstructed packets with the observed sequence bytes and DP values.
+  await send('1901024401010100010110020004000000cd');
+  assert.deepEqual(values, { onoff: true, target_temperature: 20.5 });
+  await send('1902014f02240100010018020004000000e6');
+  assert.equal(values.measure_temperature, 23);
+  await send('190302520310020004000000d218020004000000eb');
+  assert.deepEqual(values, { onoff: true, target_temperature: 21, measure_temperature: 23.5 });
+  assert.equal(queries.length, 1);
+});
+
+test('V9BZ enforces 5 to 35 in half degrees in Homey, writes and bundled reports', async () => {
+  const { options, optionWrites, init, handlers, writes, tuya, values } = await setup({ setting: v9 });
+  assert.deepEqual(options.target_temperature, { min: 5, max: 35, step: 0.5 });
+  await init();
+  assert.deepEqual(optionWrites, ['target_temperature']);
+  for (const bad of [4, 4.5, 5.1, 20.1, 20.25, 35.5]) {
+    await assert.rejects(handlers.target_temperature(bad), RangeError);
+  }
+  for (const good of [5, 5.5, 35]) await handlers.target_temperature(good);
+  assert.deepEqual(writes, ['00001002000400000032', '00011002000400000037', '0002100200040000015e']);
+  for (const raw of ['002d', '00c9', '0163']) {
+    tuya.emit('reporting', frame('0101000101100200040000' + raw));
+  }
+  await flush();
+  assert.deepEqual(values, {});
+  for (const [raw, value] of [['0032', 5], ['0037', 5.5], ['015e', 35]]) {
+    tuya.emit('response', frame('100200040000' + raw));
+    await flush();
+    assert.equal(values.target_temperature, value);
+  }
+});
+
+test('V9BZ polls every five minutes without overlap, leaked timers or stale callbacks', async () => {
+  let finish;
+  const query = () => new Promise(resolve => { finish = resolve; });
+  const { queries, intervals, init, device } = await setup({ identity: v9, query });
+  assert.equal(intervals.size, 1);
+  const old = [...intervals.values()][0];
+  assert.equal(old.ms, 300000);
+  old.callback();
+  await flush();
+  assert.equal(queries.length, 1);
+  await init();
+  assert.equal(intervals.size, 1);
+  finish();
+  await flush();
+  old.callback();
+  await flush();
+  assert.equal(queries.length, 1);
+  const current = [...intervals.values()][0];
+  current.callback();
+  current.callback();
+  await flush();
+  assert.equal(queries.length, 2);
+  finish();
+  await flush();
+  await device.onUninit();
+  assert.equal(intervals.size, 0);
+  current.callback();
+  await flush();
+  assert.equal(queries.length, 2);
+  await init();
+  await flush();
+  assert.equal(queries.length, 3);
+  assert.equal(intervals.size, 1);
+  finish();
+  await device.onDeleted();
+  assert.equal(intervals.size, 0);
+});
+
+test('V9BZ resumes on the next scheduled tick after failure without immediate retries', async () => {
+  let attempts = 0;
+  const { intervals, queries, errors } = await setup({ identity: v9, query: async () => {
+    if (++attempts === 2) throw new Error('offline');
+  } });
+  const tick = [...intervals.values()][0].callback;
+  tick();
+  await flush();
+  assert.equal(errors.length, 1);
+  assert.equal(queries.length, 2);
+  tick();
+  await flush();
+  assert.equal(queries.length, 3);
 });
