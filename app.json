@@ -7642,7 +7642,8 @@
       },
       "images": {
         "small": "/drivers/presence_linptech_es1/assets/images/small.png",
-        "large": "/drivers/presence_linptech_es1/assets/images/large.png"
+        "large": "/drivers/presence_linptech_es1/assets/images/large.png",
+        "xlarge": "/drivers/presence_linptech_es1/assets/images/xlarge.png"
       },
       "zigbee": {
         "manufacturerName": [
