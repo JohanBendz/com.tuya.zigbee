@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.tuya.zigbee",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "compatibility": ">=5.0.0",
   "platforms": [
     "local"
@@ -2347,6 +2347,54 @@
   },
   "drivers": [
     {
+      "id": "air_monitor_dellx_5in1",
+      "name": {
+        "en": "Dellx Air Quality Monitor"
+      },
+      "class": "sensor",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "measure_co2",
+        "measure_temperature",
+        "measure_humidity",
+        "measure_formaldehyde"
+      ],
+      "images": {
+        "large": "/drivers/air_monitor_dellx_5in1/assets/images/large.png",
+        "small": "/drivers/air_monitor_dellx_5in1/assets/images/small.png"
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZE204_yvx5lh6k"
+        ],
+        "productId": [
+          "TS0601"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              4,
+              5,
+              61184
+            ],
+            "bindings": []
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/air_monitor_dellx_5in1/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the device instructions to enable Zigbee pairing mode."
+          }
+        }
+      }
+    },
+    {
       "id": "blind_motor_gm25teq",
       "name": {
         "en": "GM25TEQ Tubular Blind Motor"
@@ -4092,6 +4140,120 @@
       }
     },
     {
+      "id": "dimmer_bseed_tze284",
+      "name": {
+        "en": "BSEED 1-Gang Touch Dimmer"
+      },
+      "class": "light",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "onoff",
+        "dim"
+      ],
+      "capabilitiesOptions": {
+        "onoff": {
+          "setOnDim": true
+        },
+        "dim": {
+          "opts": {
+            "duration": false
+          }
+        }
+      },
+      "images": {
+        "large": "/drivers/dimmer_bseed_tze284/assets/images/large.png",
+        "small": "/drivers/dimmer_bseed_tze284/assets/images/small.png"
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZE284_m1cvyneb"
+        ],
+        "productId": [
+          "TS0601"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              4,
+              5,
+              61184,
+              60672
+            ],
+            "bindings": []
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/dimmer_bseed_tze284/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the device instructions to enable Zigbee pairing mode."
+          }
+        }
+      }
+    },
+    {
+      "id": "dimmer_skydance_wz1",
+      "name": {
+        "en": "Skydance WZ1 LED Controller (DIM)"
+      },
+      "class": "light",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "onoff",
+        "dim"
+      ],
+      "capabilitiesOptions": {
+        "onoff": {
+          "setOnDim": true
+        }
+      },
+      "images": {
+        "large": "/drivers/dimmer_skydance_wz1/assets/images/large.png",
+        "small": "/drivers/dimmer_skydance_wz1/assets/images/small.png",
+        "xlarge": "/drivers/dimmer_skydance_wz1/assets/images/xlarge.png"
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZB210_rkgngb5o"
+        ],
+        "productId": [
+          "TS0501B"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              3,
+              4,
+              5,
+              6,
+              8
+            ],
+            "bindings": [
+              6,
+              8
+            ]
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/dimmer_skydance_wz1/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the device instructions to enable Zigbee pairing mode in DIM mode."
+          }
+        }
+      }
+    },
+    {
       "id": "doorbell_button",
       "name": {
         "en": "Doorbell Button"
@@ -4878,6 +5040,58 @@
       ]
     },
     {
+      "id": "fingerbot_a04acm9s",
+      "name": {
+        "en": "FingerBot Plus (basic control)"
+      },
+      "class": "button",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "onoff",
+        "measure_battery"
+      ],
+      "images": {
+        "large": "/drivers/fingerbot_a04acm9s/assets/images/large.png",
+        "small": "/drivers/fingerbot_a04acm9s/assets/images/small.png"
+      },
+      "energy": {
+        "batteries": [
+          "OTHER"
+        ]
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZ3210_a04acm9s"
+        ],
+        "productId": [
+          "TS0001"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              6,
+              61184
+            ],
+            "bindings": [
+              6
+            ]
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/fingerbot_a04acm9s/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the device instructions to enable Zigbee pairing mode."
+          }
+        }
+      }
+    },
+    {
       "id": "flood_sensor",
       "name": {
         "en": "Flood sensor"
@@ -5181,6 +5395,59 @@
         }
       },
       "settings": []
+    },
+    {
+      "id": "illuminance_cs101",
+      "name": {
+        "en": "CS101 Illuminance Sensor"
+      },
+      "class": "sensor",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "measure_luminance",
+        "measure_battery"
+      ],
+      "images": {
+        "large": "/drivers/illuminance_cs101/assets/images/large.png",
+        "small": "/drivers/illuminance_cs101/assets/images/small.png",
+        "xlarge": "/drivers/illuminance_cs101/assets/images/xlarge.png"
+      },
+      "energy": {
+        "batteries": [
+          "OTHER"
+        ]
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZE284_aaeasoll"
+        ],
+        "productId": [
+          "TS0601"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              4,
+              5,
+              61184,
+              60672
+            ],
+            "bindings": []
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/illuminance_cs101/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the device instructions to enable Zigbee pairing mode."
+          }
+        }
+      }
     },
     {
       "id": "illuminance_sensor",
@@ -6992,6 +7259,61 @@
         }
       },
       "settings": []
+    },
+    {
+      "id": "presence_haozee_zy_m100_24gv3",
+      "name": {
+        "en": "Haozee ZY-M100-24GV3 Presence Sensor"
+      },
+      "class": "sensor",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "alarm_generic",
+        "measure_luminance"
+      ],
+      "capabilitiesOptions": {
+        "alarm_generic": {
+          "title": {
+            "en": "Presence detected",
+            "sv": "Närvaro upptäckt"
+          }
+        }
+      },
+      "images": {
+        "small": "/drivers/presence_haozee_zy_m100_24gv3/assets/images/small.png",
+        "large": "/drivers/presence_haozee_zy_m100_24gv3/assets/images/large.png",
+        "xlarge": "/drivers/presence_haozee_zy_m100_24gv3/assets/images/xlarge.png"
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZE200_gkfbdvyx"
+        ],
+        "productId": [
+          "TS0601"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              4,
+              5,
+              61184
+            ],
+            "bindings": []
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/presence_haozee_zy_m100_24gv3/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the device instructions to enable Zigbee pairing mode."
+          }
+        }
+      }
     },
     {
       "id": "presence_neo_nas_ps09b2",
@@ -10787,7 +11109,9 @@
       "connectivity": [
         "zigbee"
       ],
-      "capabilities": [],
+      "capabilities": [
+        "measure_battery"
+      ],
       "images": {
         "large": "/drivers/smart_remote_1_button_2/assets/images/large.png",
         "small": "/drivers/smart_remote_1_button_2/assets/images/small.png"
@@ -12411,6 +12735,69 @@
         }
       },
       "settings": []
+    },
+    {
+      "id": "soilsensor_tze284_direct",
+      "name": {
+        "en": "Soil Moisture Sensor (TZE284)"
+      },
+      "class": "sensor",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "measure_temperature",
+        "measure_humidity",
+        "measure_battery",
+        "alarm_battery"
+      ],
+      "capabilitiesOptions": {
+        "measure_humidity": {
+          "title": {
+            "en": "Soil moisture",
+            "sv": "Jordfuktighet"
+          }
+        }
+      },
+      "images": {
+        "large": "/drivers/soilsensor_tze284_direct/assets/images/large.png",
+        "small": "/drivers/soilsensor_tze284_direct/assets/images/small.png"
+      },
+      "energy": {
+        "batteries": [
+          "OTHER"
+        ]
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZE284_oitavov2",
+          "_TZE284_myd45weu"
+        ],
+        "productId": [
+          "TS0601"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              4,
+              5,
+              61184,
+              60672
+            ],
+            "bindings": []
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/soilsensor_tze284_direct/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the device instructions to enable Zigbee pairing mode."
+          }
+        }
+      }
     },
     {
       "id": "switch_1_gang",

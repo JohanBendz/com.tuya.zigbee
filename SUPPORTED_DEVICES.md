@@ -61,12 +61,15 @@ This section is generated from the Homey manifest. It is the easiest place to ch
 | AVATTO ZDMS16 Two-Channel Dimmer (`dimmer_avatto_zdms16_2`) | `TS0601` | `_TZE204_jtbgusdc`<br>`_TZE204_o9gyszw2`<br>`_TZE28C1000000_jtbgusdc` |
 | Bed Occupancy Sensor (`sensor_bed_pressure`) | `TS0601` | `_TZE200_seq9cm6u` |
 | BEOK TGM50 Floor Heating Thermostat (`wall_thermostat_beok_tgm50`) | `TS0601` | `_TZE204_cvub6xbb` |
+| BSEED 1-Gang Touch Dimmer (`dimmer_bseed_tze284`) | `TS0601` | `_TZE284_m1cvyneb` |
 | BSEED TS0001 Single-Channel Wall Switch (`switch_1_gang_bseed_ts0001`) | `TS0001` | `_TZ3000_blhvsaqf` |
 | BSEED TS0726 Four-Channel Wall Switch (`switch_4_gang_bseed_ts0726`) | `TS0726` | `_TZ3002_pzao9ls1` |
 | Christmas Lights (`christmas_lights`) | `TS0601` | `_TZE200_s8gkrkxk` |
 | Conecto COZIGPMS PIR Motion Sensor (`motion_conecto_cozigpms`) | `TS0601` | `_TZE200_ghynnvos` |
+| CS101 Illuminance Sensor (`illuminance_cs101`) | `TS0601` | `_TZE284_aaeasoll` |
 | Curtain Module (`curtain_module`) | `TS130F` | `_TZ3000_1dd0d5yi`<br>`_TZ3000_4uuaja4a`<br>`_TZ3000_e3vhyirx`<br>`_TZ3000_eafaa66e`<br>`_TZ3000_eg7awg6a`<br>`_TZ3000_fccpjz5z`<br>`_TZ3000_femsaaua`<br>`_TZ3000_jwv3cwak`<br>`_TZ3000_ke7pzj5d`<br>`_TZ3000_vd43bbfq`<br>`_TZ3000_zirycpws`<br>`_TZ3210_dwytrmda`<br>`_TZ3210_ol1uhvza` |
 | Curtain Motor (`curtain_motor`) | `TS0601` | `_TZE200_3i3exuay`<br>`_TZE200_4vobcgd3`<br>`_TZE200_5zbp6j0u`<br>`_TZE200_68nvbio9`<br>`_TZE200_9p5xmj5r`<br>`_TZE200_axgvo9jh`<br>`_TZE200_bjzrowv2`<br>`_TZE200_cf1sl3tj`<br>`_TZE200_cowvfni3`<br>`_TZE200_fdtjuw7u`<br>`_TZE200_gaj531w3`<br>`_TZE200_hsgrhjpf`<br>`_TZE200_nkoabg8w`<br>`_TZE200_nogaemzt`<br>`_TZE200_nueqqe6k`<br>`_TZE200_nw1r9hp6`<br>`_TZE200_pk0sfzvr`<br>`_TZE200_pw7mji0l`<br>`_TZE200_r0jdjrvi`<br>`_TZE200_rddyvrci`<br>`_TZE200_rmymn92d`<br>`_TZE200_uj3f4wr5`<br>`_TZE200_wmcdj3aq`<br>`_TZE200_xaabybja`<br>`_TZE200_xuzcvlku`<br>`_TZE200_yia0p3tr`<br>`_TZE200_zah67ekd`<br>`_TZE200_zpzndjez`<br>`_TZE204_1fuxihti`<br>`_TZE204_xu4a5rhj` |
+| Dellx Air Quality Monitor (`air_monitor_dellx_5in1`) | `TS0601` | `_TZE204_yvx5lh6k` |
 | Dimmable LED Strip (`dimmable_led_strip`) | `TS0502B` | `_TZ3210_invesber` |
 | Dimmable Recessed LED (`dimmable_recessed_led`) | `TS0502B` | `_TZ3210_zdrhqmo0` |
 | Door & Window Sensor (`doorwindowsensor`) | `RH3001`<br>`SNZB-04`<br>`TS0203` | `TUYATEC-7qunn4gq`<br>`TUYATEC-Bfq2i2Sy`<br>`TUYATEC-abkehqus`<br>`TUYATEC-crr8qb0p`<br>`TUYATEC-g3gl6cgy`<br>`TUYATEC-ip9ganvw`<br>`TUYATEC-kbqf60nt`<br>`TUYATEC-r9hgssol`<br>`TUYATEC-rkqiqvcs`<br>`TUYATEC-sb6t7ett`<br>`TUYATEC-trhrga6p`<br>`Wing`<br>`_TYZB01_xph99wvr`<br>`_TZ3000_1bwpjvlz`<br>`_TZ3000_26fmupbb`<br>`_TZ3000_2mbfxlzr`<br>`_TZ3000_402jjyro`<br>`_TZ3000_4ugnzsli`<br>`_TZ3000_6jeesvrt`<br>`_TZ3000_6zvw8ham`<br>`_TZ3000_7d8yme6f`<br>`_TZ3000_996rpfy6`<br>`_TZ3000_9eeavbk5`<br>`_TZ3000_a33rw7ou`<br>`_TZ3000_au1rjicn`<br>`_TZ3000_au2o5e6q`<br>`_TZ3000_bmg14ax2`<br>`_TZ3000_bzxloft`<br>`_TZ3000_bzxlofth`<br>`_TZ3000_c8zfad4a`<br>`_TZ3000_cea5xugq`<br>`_TZ3000_decxrtwa`<br>`_TZ3000_ebar6ljy`<br>`_TZ3000_gntwytxo`<br>`_TZ3000_n2egfsli`<br>`_TZ3000_oxslv1c9`<br>`_TZ3000_qrldbmfn`<br>`_TZ3000_rgchmad8`<br>`_TZ3000_v7chgqso`<br>`_TZ3000_wut53hfm`<br>`_TZ3000_yfekcy3n`<br>`_TZ3000_yxqnffam` |
@@ -85,9 +88,11 @@ This section is generated from the Homey manifest. It is the easiest place to ch
 | Excellux External Probe Temperature & Humidity Sensor (`temphumidsensor_excellux`) | `Excellux` | `NTCHT02` |
 | Fantem 4-in-1 Multi Sensor (`fantem_zb003x`) | `TS0202` | `_TZ3210_zmy9hjay` |
 | Finger Bot (`fingerbot`) | `TS0001`<br>`TS0001_fingerbot` | `_TZ3210_232nryqh`<br>`_TZ3210_dse8ogfy`<br>`_TZ3210_j4pdtz9v`<br>`_TZ3210_okbss9dy` |
+| FingerBot Plus (basic control) (`fingerbot_a04acm9s`) | `TS0001` | `_TZ3210_a04acm9s` |
 | Flood sensor (`flood_sensor`) | `RH3001`<br>`TS0207` | `TUYATEC-3tipnsrx`<br>`_TZ3000_3dfewsk1`<br>`_TZ3000_4uvovz4r`<br>`_TZ3000_bfopm9ga`<br>`_TZ3000_wuep9zng`<br>`_TZ3000_ww9i3e0y` |
 | Flood sensor (`flood_sensor_2`) | `TS0207` | `_TZ3000_baeiitad` |
 | GM25TEQ Tubular Blind Motor (`blind_motor_gm25teq`) | `TS0601` | `_TZE204_xtrnjaoz` |
+| Haozee ZY-M100-24GV3 Presence Sensor (`presence_haozee_zy_m100_24gv3`) | `TS0601` | `_TZE200_gkfbdvyx` |
 | HOBEIAN Contact & Illuminance Sensor (`contact_lux_hobeian`) | `ZG-102ZL` | `HOBEIAN` |
 | HOBEIAN Motion & Illuminance Sensor (`motion_lux_hobeian_zg204zl`) | `ZG-204ZL` | `HOBEIAN` |
 | HOBEIAN Temperature & Humidity Sensor (`temphumidsensor_hobeian`) | `ZG-227Z` | `HOBEIAN` |
@@ -134,6 +139,7 @@ This section is generated from the Homey manifest. It is the easiest place to ch
 | RGB Spot GU10 (`rgb_spot_GU10`) | `TS0505A` | `_TZ3000_kdpxju99` |
 | Siren (`siren`) | `TS0601` | `_TZE200_t1blo2bj`<br>`_TZE204_t1blo2bj` |
 | Siren, Temperature & Humidity Sensor (`sirentemphumidsensor`) | `TS0601` | `_TYST11_d0yu2xgi`<br>`_TZE200_d0yu2xgi` |
+| Skydance WZ1 LED Controller (DIM) (`dimmer_skydance_wz1`) | `TS0501B` | `_TZB210_rkgngb5o` |
 | Slim motion sensor (`slim_motion_sensor`) | `TS0202` | `_TZ3000_lf56vpxj` |
 | Smart Air Detection Box (`smart_air_detection_box`) | `TS0601` | `_TZE200_8ygsuhe1`<br>`_TZE200_c2fmom5z`<br>`_TZE200_mja3fuja`<br>`_TZE200_ryfmq5rl`<br>`_TZE200_yvx5lh6k` |
 | Smart Button Switch (`smart_button_switch`) | `TS0041` | `_TZ3000_fa9mlvja`<br>`_TZ3000_qgwcxxws`<br>`_TZ3000_yj6k7vfo` |
@@ -152,6 +158,7 @@ This section is generated from the Homey manifest. It is the easiest place to ch
 | Smoke Sensor (`smoke_sensor_smoke_only`) | `TS0601` | `_TZE200_m9skfctm`<br>`_TZE200_rccxox8p`<br>`_TZE200_vzekyi4c` |
 | Smoke Sensor (`smoke_sensor2`) | `TS0601` | `_TZE200_ntcy3xu1`<br>`_TZE200_t5p1vj8r`<br>`_TZE200_uebojraa`<br>`_TZE200_yh7aoahi`<br>`_TZE204_ntcy3xu1` |
 | Smoke Sensor (`smoke_sensor3`) | `TS0205` | `_TZ3210_up3pngle` |
+| Soil Moisture Sensor (TZE284) (`soilsensor_tze284_direct`) | `TS0601` | `_TZE284_myd45weu`<br>`_TZE284_oitavov2` |
 | Soil Sensor (`soilsensor`) | `TS0601` | `_TZE200_2se8efxh`<br>`_TZE200_9cqcpkgb`<br>`_TZE200_ga1maeof`<br>`_TZE200_myd45weu`<br>`_TZE204_myd45weu` |
 | Soil Sensor (`soilsensor_2`) | `TS0601` | `_TZE284_aao3yzhs`<br>`_TZE284_g2e6cpnw`<br>`_TZE284_sgabhwa6` |
 | Standard Motion & Illuminance Sensor (`motion_lux_kb5noeto`) | `TS0601` | `_TZE200_kb5noeto` |

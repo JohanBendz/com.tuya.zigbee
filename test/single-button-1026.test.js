@@ -5,13 +5,20 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const { EventEmitter } = require('node:events');
+const updateReportedValue = require('../lib/updateReportedValue');
 
 const source = fs.readFileSync(
   path.join(__dirname, '..', 'drivers', 'smart_remote_1_button_2', 'device.js'),
   'utf8'
 );
 
-async function setup({ failTrigger = false } = {}) {
+async function setup({ failTrigger = false, existingBattery = true, failMigration = false } = {}) {
+  const power = new EventEmitter();
+  const zclNode = { endpoints: { 1: { clusters: { powerConfiguration: power } } } };
+  const battery = [];
+  let added = 0;
+  let hasBattery = existingBattery;
   const events = [];
   const forwarded = [];
   const errors = [];
@@ -36,6 +43,15 @@ async function setup({ failTrigger = false } = {}) {
         },
       };
     }
+    hasCapability(id) { return id === 'measure_battery' && hasBattery; }
+    async addCapability(id) {
+      assert.equal(id, 'measure_battery');
+      added += 1;
+      if (failMigration) throw new Error('migration rejected');
+      hasBattery = true;
+    }
+    getCapabilityValue() { return battery.at(-1) ?? null; }
+    async setCapabilityValue(id, value) { assert.equal(id, 'measure_battery'); battery.push(value); }
     log() {}
     error(...args) { errors.push(args); }
     onDeleted() { deletions += 1; }
@@ -45,11 +61,12 @@ async function setup({ failTrigger = false } = {}) {
   factory(name => {
     if (name === 'homey-zigbeedriver') return { ZigBeeDevice: DeviceStub };
     if (name === 'zigbee-clusters') return {};
+    if (name === '../../lib/updateReportedValue') return updateReportedValue;
     throw new Error('Unexpected dependency: ' + name);
   }, module);
   const device = new module.exports();
-  await device.onNodeInit({ zclNode: {} });
-  return { device, node, original, events, forwarded, errors, deletions: () => deletions };
+  await device.onNodeInit({ zclNode });
+  return { device, node, original, events, forwarded, errors, power, zclNode, battery, added: () => added, deletions: () => deletions };
 }
 
 // Actual #1026 captures: one gesture command and a standard OnOff follow-up.
@@ -166,4 +183,36 @@ test('original dispatcher failures are propagated without being replaced by Flow
   await device.onNodeInit({ zclNode: {} });
   await assert.rejects(node.handleFrame(1, 1, Buffer.from([0x18, 1, 0x0a])), /ZCL failure/);
   assert.deepEqual(events, []);
+});
+
+const flush = () => new Promise(resolve => setImmediate(resolve));
+
+test('battery capability migrates once and new devices need no migration', async () => {
+  const old = await setup({ existingBattery: false });
+  assert.equal(old.added(), 1);
+  await old.device.onNodeInit({ zclNode: old.zclNode });
+  assert.equal(old.added(), 1);
+  assert.equal(old.power.listenerCount('attr.batteryPercentageRemaining'), 1);
+  assert.equal((await setup()).added(), 0);
+});
+
+test('battery reports use standard half-percent units and reject invalid/sentinel data', async () => {
+  const u = await setup();
+  for (const raw of [200, 200, 151, 0, 255, 201, -1, null, 2.5, '100']) u.power.emit('attr.batteryPercentageRemaining', raw);
+  await flush();
+  assert.deepEqual(u.battery, [100, 76, 0]);
+  assert.deepEqual(u.events, []);
+  u.device.onDeleted();
+  assert.equal(u.power.listenerCount('attr.batteryPercentageRemaining'), 0);
+  u.power.emit('attr.batteryPercentageRemaining', 100);
+  await flush();
+  assert.deepEqual(u.battery, [100, 76, 0]);
+});
+
+test('failed battery migration cannot disable verified gesture handling', async () => {
+  const u = await setup({ existingBattery: false, failMigration: true });
+  assert.equal(u.errors.length, 1);
+  assert.equal(u.power.listenerCount('attr.batteryPercentageRemaining'), 0);
+  await u.node.handleFrame(1, 6, Buffer.from([0x11, 1, 0xfd, 0]));
+  assert.deepEqual(u.events, ['oneClick']);
 });
