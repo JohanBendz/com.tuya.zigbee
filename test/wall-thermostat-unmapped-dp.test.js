@@ -91,6 +91,7 @@ test('actual wall thermostat routes unknown DPs through limiter without changing
     if (name === '../../lib/TuyaSpecificCluster') return class TuyaSpecificCluster {};
     if (name === '../../lib/TuyaOnOffCluster') return class TuyaOnOffCluster {};
     if (name === '../../lib/TuyaSpecificClusterDevice') return BaseDevice;
+    if (name === './v9bz') return require('../drivers/wall_thermostat/v9bz');
     if (name === './helpers') return { getDataValue: data => data.data };
     if (name === './unmapped-dp-log') return UnmappedDpLogLimiter;
     if (name === 'zigbee-clusters') return { Cluster: { addCluster() {} } };
