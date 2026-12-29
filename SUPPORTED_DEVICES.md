@@ -177,6 +177,7 @@ This section is generated from the Homey manifest. It is the easiest place to ch
 | Temperature & Humidity Sensor (`temphumidsensor5`) | `TS0601` | `_TZE200_9yapgbuv` |
 | Temperature & Humidity Sensor (TH05Z) (`temphumidsensor_vvmbj46n`) | `TS0601` | `_TZE200_vvmbj46n` |
 | TH01 Temperature & Humidity Sensor (`temphumid_th01`) | `TH01` | `Zbeacon`<br>`zbeacon` |
+| TH09Z Outdoor Temperature & Humidity Sensor (`temphumid_th09z`) | `TS0201` | `_TZ3000_yupc0pb7` |
 | Thermostatic Radiator Valve (`thermostatic_radiator_valve`) | `TS0601` | `_TZE200_7yoranx2`<br>`_TZE200_e9ba97vf`<br>`_TZE200_hue3yfsn`<br>`_TZE200_husqqvux`<br>`_TZE200_kds0pmmv`<br>`_TZE200_kly8gjlz`<br>`_TZE200_lllliz3p`<br>`_TZE200_lnbfnyxd`<br>`_TZE200_mudxchsu`<br>`_TZE200_py4cm3he`<br>`_TZE200_sur6q7ko` |
 | TRV602Z Radiator Valve (`radiator_trv602z`) | `TS0601` | `_TZE204_ltwbm23f` |
 | TS0001 Single-Channel On/Off Switch (`switch_1_gang_ts0001`) | `TS0001` | `Zbeacon`<br>`_TZ3000_0t4zjtia`<br>`_TZ3000_5ng23zjs`<br>`_TZ3000_bzzgvet0`<br>`_TZ3000_gbshwgag`<br>`_TZ3000_hyarhbyx`<br>`_TZ3000_ovyaisip`<br>`_TZ3000_p26flek3`<br>`_TZ3000_pk8tgtdb`<br>`_TZ3000_qsp2pwtf`<br>`_TZ3000_skueekg3`<br>`_TZ3000_v7gnj3ad`<br>`_TZ3000_y4che4dc` |
