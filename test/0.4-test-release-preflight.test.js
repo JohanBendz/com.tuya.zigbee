@@ -123,12 +123,12 @@ test('current release policy distinguishes Live, published Test and frozen candi
   assert.match(branchPolicy, /130854f4c6d1b5a3537e956d941eb2e3caec9a9a/);
   assert.match(branchPolicy, /21b60ce07d91421aeba08357960c8fc910d87593/);
   assert.match(branchPolicy, /\| `main` \| Live 0\.4\.1 \|/);
-  assert.match(branchPolicy, /\| `dev` \| Test 0\.4\.3 \| `66cdb242a905fefaefcb8312db9784bc27dc84e7`/);
+  assert.match(branchPolicy, /\| `dev` \| Test 0\.4\.4 \| `d0268e7eeff9b863b57a7bad8b1da0540db444af`/);
   assert.match(branchPolicy, /\| `develop-0\.4\.3` \| Frozen published Test 0\.4\.3 \| `66cdb242a905fefaefcb8312db9784bc27dc84e7`/);
-  assert.match(maintaining, /main = 0\.4\.1 Live and dev = 0\.4\.3 Test/);
+  assert.match(maintaining, /main = 0\.4\.1 Live and dev = 0\.4\.4 Test/);
   assert.match(maintaining, /develop-0\.4\.3` is frozen at published Test 0\.4\.3/);
-  assert.match(branchPolicy, /\| `develop-0\.4\.4` \| Frozen candidate for Test 0\.4\.4 \|/);
-  assert.match(branchPolicy, /\| `develop-0\.4\.5` \| Active development \|/);
+  assert.match(branchPolicy, /\| `develop-0\.4\.4` \| Frozen published Test 0\.4\.4 \|/);
+  assert.match(branchPolicy, /\| `develop-0\.4\.5` \| Feature-frozen candidate \|/);
   assert.match(read('.github/workflows/validate.yml'), /develop-0\.4\.3/);
   assert.match(read('.github/workflows/validate.yml'), /develop-0\.4\.4/);
   assert.match(read('.github/workflows/validate.yml'), /develop-0\.4\.5/);
