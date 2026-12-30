@@ -15,6 +15,9 @@ const expectedManufacturers = [
   '_TZ3000_pgcclddi',
   '_TZ3000_l9brjwau',
   '_TZ3000_i9w5mehz',
+  '_TZ3000_kgxej1dv',
+  '_TZ3000_jjdkhueq',
+  '_TZ3000_hznzbl0x',
 ];
 const profile = require('../drivers/switch_2_gang_ts0002/driver.compose.json');
 const manifest = require('../app.json');

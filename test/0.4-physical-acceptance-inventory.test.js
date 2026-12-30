@@ -85,6 +85,33 @@ test('the physical gate enumerates exactly all 33 pairing identities from ninete
     assert.ok(!seen.has(later));
     seen.add(later);
   }
+  // 0.4.5 switch additions have individual rows outside the frozen matrix.
+  const roadmap = fs.readFileSync(path.resolve(__dirname, '..', 'docs', '0.4.5_ROADMAP.md'), 'utf8');
+  for (const later of [
+    '_TZ3000_ovyaisip/TS0001',
+    '_TZ3000_pk8tgtdb/TS0001',
+    '_TZ3000_5ng23zjs/TS0001',
+    '_TZ3000_v7gnj3ad/TS0001',
+    '_TZ3000_qsp2pwtf/TS0001',
+    '_TZ3000_kgxej1dv/TS0002',
+    '_TZ3000_jjdkhueq/TS0002',
+    '_TZ3000_hznzbl0x/TS0002',
+    '_TZ3000_yervjnlj/TS0003',
+    '_TZ3000_vjhcenzo/TS0003',
+    '_TZ3000_qxcnwv26/TS0003',
+    '_TZ3000_eqsair32/TS0003',
+    '_TZ3000_f09j9qjb/TS0003',
+    '_TZ3000_fawk5xjv/TS0003',
+    '_TZ3000_ok0ggpk7/TS0003',
+    '_TZ3000_lwthnp7j/TS0004',
+  ]) {
+    const [manufacturer, model] = later.split('/');
+    assert.ok(!seen.has(later));
+    assert.ok(roadmap.includes('| `' + manufacturer + '` | ' + model + ' |'), later);
+    const matches = app.drivers.filter(d => [].concat(d.zigbee?.manufacturerName || []).includes(manufacturer));
+    assert.deepEqual(matches.map(d => d.zigbee.productId), [[model]], later);
+    seen.add(later);
+  }
   assert.deepEqual([...seen].sort(), generated.sort(),
     'An addition or removal of a 0.4 manufacturer/model pairing REQUIRES acceptance inventory update');
 });

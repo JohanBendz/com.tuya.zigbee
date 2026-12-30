@@ -7,11 +7,20 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const id = 'switch_3_gang_ts0003';
-const manufacturers = ['_TZ3000_lmcp6b0a', '_TZ3000_v4l4b0lp', '_TZ3000_qkixdnon', '_TZ3000_iol4bl2y'];
+const manufacturers = [
+  '_TZ3000_lmcp6b0a', '_TZ3000_v4l4b0lp', '_TZ3000_qkixdnon', '_TZ3000_iol4bl2y',
+  '_TZ3000_yervjnlj',
+  '_TZ3000_vjhcenzo',
+  '_TZ3000_qxcnwv26',
+  '_TZ3000_eqsair32',
+  '_TZ3000_f09j9qjb',
+  '_TZ3000_fawk5xjv',
+  '_TZ3000_ok0ggpk7',
+];
 const manifest = require('../app.json');
 const profile = require('../drivers/switch_3_gang_ts0003/driver.compose.json');
 
-test('exact #795/#1353 non-metering three-gang TS0003 pairing without cross-product manufacturer matches', () => {
+test('exact non-metering three-gang TS0003 pairing without cross-product manufacturer matches', () => {
   assert.equal(profile.id, id);
   assert.deepEqual(profile.zigbee.manufacturerName, manufacturers);
   assert.deepEqual(profile.zigbee.productId, ['TS0003']);

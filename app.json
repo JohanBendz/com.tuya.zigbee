@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.tuya.zigbee",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "compatibility": ">=5.0.0",
   "platforms": [
     "local"
@@ -258,6 +258,93 @@
                 "id": "long",
                 "label": {
                   "en": "long"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hobeian_zg101zs_button",
+        "title": {
+          "en": "Button was pressed",
+          "sv": "Knapp trycktes"
+        },
+        "titleFormatted": {
+          "en": "[[button]] was pressed [[action]]",
+          "sv": "[[button]] trycktes [[action]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=hobeian_zg101zs"
+          },
+          {
+            "name": "button",
+            "type": "dropdown",
+            "title": {
+              "en": "Button",
+              "sv": "Knapp"
+            },
+            "values": [
+              {
+                "id": "button1",
+                "label": {
+                  "en": "Button 1",
+                  "sv": "Knapp 1"
+                }
+              },
+              {
+                "id": "button2",
+                "label": {
+                  "en": "Button 2",
+                  "sv": "Knapp 2"
+                }
+              },
+              {
+                "id": "button3",
+                "label": {
+                  "en": "Button 3",
+                  "sv": "Knapp 3"
+                }
+              },
+              {
+                "id": "button4",
+                "label": {
+                  "en": "Button 4",
+                  "sv": "Knapp 4"
+                }
+              }
+            ]
+          },
+          {
+            "name": "action",
+            "type": "dropdown",
+            "title": {
+              "en": "Action",
+              "sv": "Åtgärd"
+            },
+            "values": [
+              {
+                "id": "single",
+                "label": {
+                  "en": "once",
+                  "sv": "en gång"
+                }
+              },
+              {
+                "id": "double",
+                "label": {
+                  "en": "twice",
+                  "sv": "två gånger"
+                }
+              },
+              {
+                "id": "long",
+                "label": {
+                  "en": "and held",
+                  "sv": "och hölls ned"
                 }
               }
             ]
@@ -4197,6 +4284,75 @@
       }
     },
     {
+      "id": "dimmer_moes_3_channel",
+      "name": {
+        "en": "MOES Three-Channel Dimmer"
+      },
+      "class": "light",
+      "capabilities": [
+        "onoff",
+        "dim"
+      ],
+      "zigbee": {
+        "manufacturerName": [
+          "_TZE204_1v1dxkck"
+        ],
+        "productId": [
+          "TS0601"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              4,
+              5,
+              61184
+            ],
+            "bindings": []
+          }
+        },
+        "devices": {
+          "secondGang": {
+            "name": {
+              "en": "MOES Dimmer - Channel 2"
+            },
+            "class": "light",
+            "capabilities": [
+              "onoff",
+              "dim"
+            ]
+          },
+          "thirdGang": {
+            "name": {
+              "en": "MOES Dimmer - Channel 3"
+            },
+            "class": "light",
+            "capabilities": [
+              "onoff",
+              "dim"
+            ]
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/dimmer_moes_3_channel/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the dimmer instructions to enable pairing. Each dimming channel gets a separate Homey tile."
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "images": {
+        "small": "/drivers/dimmer_moes_3_channel/assets/images/small.png",
+        "large": "/drivers/dimmer_moes_3_channel/assets/images/large.png",
+        "xlarge": "/drivers/dimmer_moes_3_channel/assets/images/xlarge.png"
+      }
+    },
+    {
       "id": "dimmer_skydance_wz1",
       "name": {
         "en": "Skydance WZ1 LED Controller (DIM)"
@@ -5397,6 +5553,86 @@
       "settings": []
     },
     {
+      "id": "hobeian_zg101zs",
+      "name": {
+        "en": "HOBEIAN ZG-101ZS 4 Button Remote",
+        "sv": "HOBEIAN ZG-101ZS fjärrkontroll med 4 knappar"
+      },
+      "class": "remote",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "measure_battery"
+      ],
+      "images": {
+        "large": "/drivers/hobeian_zg101zs/assets/images/large.png",
+        "small": "/drivers/hobeian_zg101zs/assets/images/small.png"
+      },
+      "energy": {
+        "batteries": [
+          "OTHER"
+        ]
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZ3000_bgtzm4ny"
+        ],
+        "productId": [
+          "TS0044"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              1,
+              6
+            ],
+            "bindings": [
+              6
+            ]
+          },
+          "2": {
+            "clusters": [
+              1,
+              6
+            ],
+            "bindings": [
+              6
+            ]
+          },
+          "3": {
+            "clusters": [
+              1,
+              6
+            ],
+            "bindings": [
+              6
+            ]
+          },
+          "4": {
+            "clusters": [
+              1,
+              6
+            ],
+            "bindings": [
+              6
+            ]
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/hobeian_zg101zs/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the device instructions to enable Zigbee pairing mode.",
+            "sv": "Följ enhetens instruktioner för att aktivera Zigbee-parningsläge."
+          }
+        }
+      }
+    },
+    {
       "id": "illuminance_cs101",
       "name": {
         "en": "CS101 Illuminance Sensor"
@@ -6110,6 +6346,71 @@
           "image": "/drivers/motion_conecto_cozigpms/assets/icon.svg",
           "instruction": {
             "en": "Follow the device instructions to enable Zigbee pairing mode."
+          }
+        }
+      }
+    },
+    {
+      "id": "motion_hysyiot_hs208z",
+      "name": {
+        "en": "HS208Z Motion and Climate Sensor"
+      },
+      "class": "sensor",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "alarm_motion",
+        "measure_temperature",
+        "measure_humidity",
+        "measure_luminance",
+        "measure_battery"
+      ],
+      "energy": {
+        "batteries": [
+          "OTHER"
+        ]
+      },
+      "images": {
+        "large": "/drivers/motion_hysyiot_hs208z/assets/images/large.png",
+        "small": "/drivers/motion_hysyiot_hs208z/assets/images/small.png"
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZD200_sjjp9bti"
+        ],
+        "productId": [
+          "TS0202"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              3,
+              1,
+              1280,
+              1026,
+              1029,
+              1024,
+              57346,
+              61184
+            ],
+            "bindings": [
+              1,
+              1280,
+              1026,
+              1029,
+              1024
+            ]
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/motion_hysyiot_hs208z/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the sensor's instructions to enter Zigbee pairing mode."
           }
         }
       }
@@ -7309,6 +7610,69 @@
         },
         "learnmode": {
           "image": "/drivers/presence_haozee_zy_m100_24gv3/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the device instructions to enable Zigbee pairing mode."
+          }
+        }
+      }
+    },
+    {
+      "id": "presence_linptech_es1",
+      "name": {
+        "en": "Linptech / MOES TS0225 Presence Sensor"
+      },
+      "class": "sensor",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "alarm_generic",
+        "target_distance"
+      ],
+      "capabilitiesOptions": {
+        "alarm_generic": {
+          "title": {
+            "en": "Presence detected",
+            "sv": "Närvaro upptäckt"
+          }
+        }
+      },
+      "images": {
+        "small": "/drivers/presence_linptech_es1/assets/images/small.png",
+        "large": "/drivers/presence_linptech_es1/assets/images/large.png",
+        "xlarge": "/drivers/presence_linptech_es1/assets/images/xlarge.png"
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZ3218_awarhusb",
+          "_TZ3218_t9ynfz4x"
+        ],
+        "productId": [
+          "TS0225"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              3,
+              4,
+              5,
+              57346,
+              16384,
+              61184,
+              1280
+            ],
+            "bindings": [
+              1280,
+              57346
+            ]
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/presence_linptech_es1/assets/icon.svg",
           "instruction": {
             "en": "Follow the device instructions to enable Zigbee pairing mode."
           }
@@ -8534,6 +8898,68 @@
       }
     },
     {
+      "id": "rain_sensor_u9mio4qb",
+      "name": {
+        "en": "TS0207 Rain Sensor"
+      },
+      "class": "sensor",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "alarm_water",
+        "measure_battery"
+      ],
+      "energy": {
+        "batteries": [
+          "OTHER"
+        ]
+      },
+      "images": {
+        "large": "/drivers/rain_sensor_u9mio4qb/assets/images/large.png",
+        "small": "/drivers/rain_sensor_u9mio4qb/assets/images/small.png",
+        "xlarge": "/drivers/rain_sensor_u9mio4qb/assets/images/xlarge.png"
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZ3000_u9mio4qb"
+        ],
+        "productId": [
+          "TS0207"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              1,
+              3,
+              1280
+            ],
+            "bindings": [
+              1,
+              1280
+            ]
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/rain_sensor_u9mio4qb/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the sensor's instructions to enter Zigbee pairing mode."
+          }
+        }
+      },
+      "capabilitiesOptions": {
+        "alarm_water": {
+          "title": {
+            "en": "Rain detected"
+          }
+        }
+      }
+    },
+    {
       "id": "relay_board_1_channel",
       "name": {
         "en": "1 Channel Relay Board"
@@ -9741,7 +10167,8 @@
       "zigbee": {
         "manufacturerName": [
           "_TZE204_t1blo2bj",
-          "_TZE200_t1blo2bj"
+          "_TZE200_t1blo2bj",
+          "_TZE204_q76rtoa9"
         ],
         "productId": [
           "TS0601"
@@ -13253,7 +13680,12 @@
           "_TZ3000_skueekg3",
           "_TZ3000_bzzgvet0",
           "Zbeacon",
-          "_TZ3000_gbshwgag"
+          "_TZ3000_gbshwgag",
+          "_TZ3000_ovyaisip",
+          "_TZ3000_pk8tgtdb",
+          "_TZ3000_5ng23zjs",
+          "_TZ3000_v7gnj3ad",
+          "_TZ3000_qsp2pwtf"
         ],
         "productId": [
           "TS0001"
@@ -13676,7 +14108,10 @@
           "_TZ3000_rmiew70n",
           "_TZ3000_pgcclddi",
           "_TZ3000_l9brjwau",
-          "_TZ3000_i9w5mehz"
+          "_TZ3000_i9w5mehz",
+          "_TZ3000_kgxej1dv",
+          "_TZ3000_jjdkhueq",
+          "_TZ3000_hznzbl0x"
         ],
         "productId": [
           "TS0002"
@@ -13868,7 +14303,14 @@
           "_TZ3000_lmcp6b0a",
           "_TZ3000_v4l4b0lp",
           "_TZ3000_qkixdnon",
-          "_TZ3000_iol4bl2y"
+          "_TZ3000_iol4bl2y",
+          "_TZ3000_yervjnlj",
+          "_TZ3000_vjhcenzo",
+          "_TZ3000_qxcnwv26",
+          "_TZ3000_eqsair32",
+          "_TZ3000_f09j9qjb",
+          "_TZ3000_fawk5xjv",
+          "_TZ3000_ok0ggpk7"
         ],
         "productId": [
           "TS0003"
@@ -14308,7 +14750,8 @@
       "zigbee": {
         "manufacturerName": [
           "_TZ3000_s6ma1nh4",
-          "_TZ3000_enmfaave"
+          "_TZ3000_enmfaave",
+          "_TZ3000_lwthnp7j"
         ],
         "productId": [
           "TS0004"
@@ -14852,7 +15295,53 @@
             "en": "Follow the monitor instructions to enter Zigbee pairing mode. This model can send around 200,000 Zigbee frames per day."
           }
         }
-      }
+      },
+      "settings": [
+        {
+          "id": "low_limit",
+          "type": "text",
+          "value": "",
+          "label": {
+            "en": "Low level alarm (%)"
+          },
+          "hint": {
+            "en": "Enter a whole number from 0 to 100. A blank field leaves the device unchanged. Homey checks the device before and after saving."
+          }
+        },
+        {
+          "id": "high_limit",
+          "type": "text",
+          "value": "",
+          "label": {
+            "en": "High level alarm (%)"
+          },
+          "hint": {
+            "en": "Enter a whole number from 0 to 100. A blank field leaves the device unchanged. Homey checks the device before and after saving."
+          }
+        },
+        {
+          "id": "height_mm",
+          "type": "text",
+          "value": "",
+          "label": {
+            "en": "Sensor to tank bottom (mm)"
+          },
+          "hint": {
+            "en": "Enter a whole number from 100 to 3000. A blank field leaves the device unchanged. Homey checks the device before and after saving."
+          }
+        },
+        {
+          "id": "full_mm",
+          "type": "text",
+          "value": "",
+          "label": {
+            "en": "Sensor to full level (mm)"
+          },
+          "hint": {
+            "en": "Enter a whole number from 100 to 2000. A blank field leaves the device unchanged. Homey checks the device before and after saving."
+          }
+        }
+      ]
     },
     {
       "id": "temperature_probe_owon_ths317",
@@ -15022,6 +15511,66 @@
       "energy": {
         "batteries": [
           "OTHER"
+        ]
+      }
+    },
+    {
+      "id": "temphumid_th09z",
+      "name": {
+        "en": "TH09Z Outdoor Temperature & Humidity Sensor",
+        "sv": "TH09Z temperatur- och luftfuktighetssensor för utomhusbruk"
+      },
+      "class": "sensor",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "measure_temperature",
+        "measure_humidity",
+        "measure_battery"
+      ],
+      "images": {
+        "large": "/drivers/temphumid_th09z/assets/images/large.png",
+        "small": "/drivers/temphumid_th09z/assets/images/small.png"
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZ3000_yupc0pb7"
+        ],
+        "productId": [
+          "TS0201"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              1,
+              3,
+              1026,
+              1029
+            ],
+            "bindings": [
+              1,
+              1026,
+              1029
+            ]
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/temphumid_th09z/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the device instructions to enable Zigbee pairing mode.",
+            "sv": "Följ sensorns instruktioner för att aktivera Zigbee-parningsläget."
+          }
+        }
+      },
+      "energy": {
+        "batteries": [
+          "AAA",
+          "AAA"
         ]
       }
     },
@@ -16605,6 +17154,61 @@
           }
         }
       ]
+    },
+    {
+      "id": "temphumidsensor_zth11",
+      "name": {
+        "en": "ZTH11 Temperature & Humidity Sensor",
+        "sv": "ZTH11 temperatur- och fuktighetssensor"
+      },
+      "class": "sensor",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "capabilities": [
+        "measure_temperature",
+        "measure_humidity",
+        "alarm_battery"
+      ],
+      "images": {
+        "large": "/drivers/temphumidsensor_zth11/assets/images/large.png",
+        "small": "/drivers/temphumidsensor_zth11/assets/images/small.png"
+      },
+      "energy": {
+        "batteries": [
+          "OTHER"
+        ]
+      },
+      "zigbee": {
+        "manufacturerName": [
+          "_TZE284_1wnh8bqp"
+        ],
+        "productId": [
+          "TS0601"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              4,
+              5,
+              61184,
+              60672
+            ],
+            "bindings": []
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/temphumidsensor_zth11/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the device instructions to enable Zigbee pairing mode.",
+            "sv": "Följ enhetens instruktioner för att aktivera Zigbee-parningsläge."
+          }
+        }
+      }
     },
     {
       "name": {
@@ -19038,7 +19642,8 @@
           "_TZE200_di3tfv5b",
           "_TZE200_mexisfik",
           "_TZE204_6wi2mope",
-          "_TZE204_iik0pquw"
+          "_TZE204_iik0pquw",
+          "_TZE284_shkxsgis"
         ],
         "productId": [
           "TS0601"
@@ -19258,7 +19863,8 @@
       "zigbee": {
         "manufacturerName": [
           "_TZE200_r731zlxk",
-          "_TZE200_9mahtqtg"
+          "_TZE200_9mahtqtg",
+          "_TZE284_r731zlxk"
         ],
         "productId": [
           "TS0601"
@@ -19364,6 +19970,63 @@
       "settings": []
     },
     {
+      "id": "wall_switch_moes_star_2",
+      "name": {
+        "en": "MOES Star Two-Gang Switch"
+      },
+      "class": "socket",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "images": {
+        "small": "/drivers/wall_switch_moes_star_2/assets/images/small.png",
+        "large": "/drivers/wall_switch_moes_star_2/assets/images/large.png",
+        "xlarge": "/drivers/wall_switch_moes_star_2/assets/images/xlarge.png"
+      },
+      "capabilities": [
+        "onoff"
+      ],
+      "zigbee": {
+        "manufacturerName": [
+          "_TZE200_uenof8jd"
+        ],
+        "productId": [
+          "TS0601"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              4,
+              5,
+              61184,
+              0
+            ],
+            "bindings": []
+          }
+        },
+        "devices": {
+          "secondGang": {
+            "class": "socket",
+            "capabilities": [
+              "onoff"
+            ],
+            "name": {
+              "en": "MOES Star - Channel 2"
+            }
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/wall_switch_moes_star_2/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the switch instructions to enter pairing mode. Homey creates one tile per channel."
+          }
+        }
+      }
+    },
+    {
       "id": "wall_switch_moes_star_3",
       "name": {
         "en": "MOES Star EU Three-Gang Switch"
@@ -19423,6 +20086,147 @@
         },
         "learnmode": {
           "image": "/drivers/wall_switch_moes_star_3/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the switch instructions to enter pairing mode. Homey creates one tile per channel."
+          }
+        }
+      }
+    },
+    {
+      "id": "wall_switch_moes_star_4",
+      "name": {
+        "en": "MOES Star Four-Gang Switch"
+      },
+      "class": "socket",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "images": {
+        "small": "/drivers/wall_switch_moes_star_4/assets/images/small.png",
+        "large": "/drivers/wall_switch_moes_star_4/assets/images/large.png",
+        "xlarge": "/drivers/wall_switch_moes_star_4/assets/images/xlarge.png"
+      },
+      "capabilities": [
+        "onoff"
+      ],
+      "zigbee": {
+        "manufacturerName": [
+          "_TZE200_dq8bu0pt"
+        ],
+        "productId": [
+          "TS0601"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              4,
+              5,
+              61184,
+              0
+            ],
+            "bindings": []
+          }
+        },
+        "devices": {
+          "secondGang": {
+            "class": "socket",
+            "capabilities": [
+              "onoff"
+            ],
+            "name": {
+              "en": "MOES Star - Channel 2"
+            }
+          },
+          "thirdGang": {
+            "class": "socket",
+            "capabilities": [
+              "onoff"
+            ],
+            "name": {
+              "en": "MOES Star - Channel 3"
+            }
+          },
+          "fourthGang": {
+            "class": "socket",
+            "capabilities": [
+              "onoff"
+            ],
+            "name": {
+              "en": "MOES Star - Channel 4"
+            }
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/wall_switch_moes_star_4/assets/icon.svg",
+          "instruction": {
+            "en": "Follow the switch instructions to enter pairing mode. Homey creates one tile per channel."
+          }
+        }
+      }
+    },
+    {
+      "id": "wall_switch_novadigital_tpz3",
+      "name": {
+        "en": "NovaDigital TPZ-3 Three-Gang Switch"
+      },
+      "class": "socket",
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "zigbee"
+      ],
+      "images": {
+        "small": "/drivers/wall_switch_novadigital_tpz3/assets/images/small.png",
+        "large": "/drivers/wall_switch_novadigital_tpz3/assets/images/large.png",
+        "xlarge": "/drivers/wall_switch_novadigital_tpz3/assets/images/xlarge.png"
+      },
+      "capabilities": [
+        "onoff"
+      ],
+      "zigbee": {
+        "manufacturerName": [
+          "_TZE200_rd8cdssd"
+        ],
+        "productId": [
+          "TS0601"
+        ],
+        "endpoints": {
+          "1": {
+            "clusters": [
+              0,
+              4,
+              5,
+              61184
+            ],
+            "bindings": []
+          }
+        },
+        "devices": {
+          "secondGang": {
+            "class": "socket",
+            "capabilities": [
+              "onoff"
+            ],
+            "name": {
+              "en": "NovaDigital TPZ-3 - Channel 2"
+            }
+          },
+          "thirdGang": {
+            "class": "socket",
+            "capabilities": [
+              "onoff"
+            ],
+            "name": {
+              "en": "NovaDigital TPZ-3 - Channel 3"
+            }
+          }
+        },
+        "learnmode": {
+          "image": "/drivers/wall_switch_novadigital_tpz3/assets/icon.svg",
           "instruction": {
             "en": "Follow the switch instructions to enter pairing mode. Homey creates one tile per channel."
           }

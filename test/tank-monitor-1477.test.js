@@ -43,7 +43,8 @@ test('one TLC2206-ZB profile exposes read-only state, depth in centimetres and p
   for (const cap of matches[0].capabilities) assert.equal(app.capabilities[cap].setable, false);
   assert.equal(app.capabilities.liquid_level.units.en, 'cm');
   assert.equal(app.capabilities.liquid_level_fill.units.en, '%');
-  assert.equal(matches[0].settings, undefined);
+  assert.deepEqual(matches[0].settings.map(s => s.id), ['low_limit', 'high_limit', 'height_mm', 'full_mm']);
+  assert.ok(matches[0].settings.every(s => s.type === 'text' && s.value === ''));
 });
 
 test('bundled reports retain units and boundaries and ignore configuration DPs and malformed data', async () => {
@@ -92,4 +93,72 @@ test('the next report retries a failed Homey update', async () => {
   await flush();
   assert.equal(writes.length, 2);
   assert.equal(values.get('liquid_level_fill'), 25);
+});
+
+function mockConfig(tuya) {
+  const values = new Map([[7, 80], [8, 20], [19, 1000], [21, 200]]);
+  const sent = [];
+  tuya.dataQuery = async () => {
+    sent.push('query');
+    for (const [dp, value] of values) {
+      const data = Buffer.alloc(4);
+      data.writeUInt32BE(value);
+      tuya.emit('response', { status: 0, dp, datatype: 2, length: 4, data });
+    }
+  };
+  tuya.datapoint = async ({ dp, datatype, length, data }) => {
+    assert.equal(datatype, 2);
+    assert.equal(length, 4);
+    const value = data.readUInt32BE();
+    sent.push([dp, value]);
+    values.set(dp, value);
+  };
+  return { values, sent };
+}
+
+const save = (unit, fields) => unit.onSettings({ newSettings: fields, changedKeys: Object.keys(fields) });
+
+test('tank configuration uses only edited values, respects zero, orders pairs and verifies millimetres', async () => {
+  const { unit, tuya, writes } = await start();
+  const { sent } = mockConfig(tuya);
+  await save(unit, { low_limit: '' });
+  assert.deepEqual(sent, []);
+  await save(unit, { low_limit: '0' });
+  assert.deepEqual(sent, ['query', [8,0], 'query']);
+  sent.length = 0;
+  await save(unit, { low_limit: '90', high_limit: '99', height_mm: '190', full_mm: '110' });
+  assert.deepEqual(sent, ['query', [7,99], [8,90], [21,110], [19,190], 'query']);
+  assert.deepEqual(writes, []);
+});
+
+test('reject invalid, unverified and mismatched settings without speculative retries', async () => {
+  const { unit, tuya } = await start();
+  const { sent } = mockConfig(tuya);
+  for (const fields of [{ height_mm: '3001' }, { full_mm: '90' }, { high_limit: '101' },
+    { low_limit: '-1' }, { low_limit: '2.5' }, { low_limit: ' ' }]) {
+    await assert.rejects(save(unit, fields), RangeError);
+  }
+  assert.deepEqual(sent, []);
+  await assert.rejects(save(unit, { high_limit: '20' }), /Low alarm/);
+  await assert.rejects(save(unit, { height_mm: '200' }), /Full distance/);
+  assert.deepEqual(sent, ['query', 'query']);
+  tuya.datapoint = async () => sent.push('ignored');
+  await assert.rejects(save(unit, { height_mm: '1300' }), /partially applied.*DP19/);
+  assert.deepEqual(sent.slice(-3), ['query', 'ignored', 'query']);
+  tuya.dataQuery = async () => { throw new Error('no reply'); };
+  await assert.rejects(save(unit, { low_limit: '0' }), /no reply/);
+  assert.equal(sent.filter(s => s === 'ignored').length, 1);
+});
+
+test('pending tank read is exclusive and is cancelled on reinitialization', async () => {
+  const { unit, tuya } = await start();
+  tuya.dataQuery = async () => {};
+  const request = save(unit, { full_mm: '300' });
+  await flush();
+  await assert.rejects(save(unit, { low_limit: '25' }), /already|running/);
+  await unit.onNodeInit({ zclNode: { endpoints: { 1: { clusters: { tuya } } } } });
+  await assert.rejects(request, /disconnected/);
+  assert.equal(tuya.listenerCount('response'), 1);
+  unit.onDeleted();
+  assert.equal(tuya.listenerCount('response'), 0);
 });

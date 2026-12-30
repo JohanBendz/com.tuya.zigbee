@@ -60,6 +60,7 @@ async function setup({ failTrigger = false, existingBattery = true, failMigratio
   const factory = vm.runInNewContext('(function(require, module) {' + source + '\n})', { Buffer });
   factory(name => {
     if (name === 'homey-zigbeedriver') return { ZigBeeDevice: DeviceStub };
+    if (name === '../../lib/tuyaButtonFrame') return require('../lib/tuyaButtonFrame');
     if (name === 'zigbee-clusters') return {};
     if (name === '../../lib/updateReportedValue') return updateReportedValue;
     throw new Error('Unexpected dependency: ' + name);
@@ -215,4 +216,18 @@ test('failed battery migration cannot disable verified gesture handling', async 
   assert.equal(u.power.listenerCount('attr.batteryPercentageRemaining'), 0);
   await u.node.handleFrame(1, 6, Buffer.from([0x11, 1, 0xfd, 0]));
   assert.deepEqual(u.events, ['oneClick']);
+});
+
+test('#1026: repeated identical frames are consumed but distinct gestures and TSNs survive', async () => {
+  const { node, events, forwarded, device, zclNode } = await setup();
+  const click = Buffer.from([0x11, 42, 0xfd, 0]);
+  await node.handleFrame(1, 6, click);
+  await node.handleFrame(1, 6, click.toJSON());
+  await node.handleFrame(1, 6, click);
+  await node.handleFrame(1, 6, Buffer.from([0x11, 42, 0xfd, 1]));
+  await node.handleFrame(1, 6, Buffer.from([0x11, 43, 0xfd, 1]));
+  await device.onNodeInit({ zclNode });
+  await node.handleFrame(1, 6, Buffer.from([0x11, 43, 0xfd, 1]));
+  assert.deepEqual(events, ['oneClick', 'twoClicks', 'twoClicks', 'twoClicks']);
+  assert.equal(forwarded.length, 0);
 });

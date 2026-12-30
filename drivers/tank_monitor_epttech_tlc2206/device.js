@@ -1,12 +1,33 @@
 'use strict';
 
-const TuyaReadOnlySensor = require('../../lib/TuyaReadOnlySensor');
+const TuyaSharedEndpointDevice = require('../../lib/TuyaSharedEndpointDevice');
+const reportedDatapoints = require('../../lib/tuyaReportedDatapoints');
+const TankConfiguration = require('./configuration');
 const states = ['normal', 'low', 'high'];
 
-class EpttechTankMonitor extends TuyaReadOnlySensor {
+class EpttechTankMonitor extends TuyaSharedEndpointDevice {
   async onNodeInit(args) {
+    this.configSession?.close();
+    this.configSession = new TankConfiguration(args.zclNode.endpoints[1].clusters.tuya);
     this.pending = new Map();
-    await super.onNodeInit(args);
+    const session = this.configSession;
+    this.listenForReports(args.zclNode.endpoints[1].clusters.tuya, frame => {
+      if (session.closed || (frame.status != null && frame.status !== 0)) return;
+      for (const { dp, datatype, data } of reportedDatapoints(frame)) {
+        if (datatype === 4 && data.length === 1) this.onEnumReport(dp, data[0]);
+        if (datatype === 2 && data.length === 4) this.onValueReport(dp, data.readInt32BE());
+      }
+    });
+  }
+
+  onSettings(changes) {
+    if (!this.configSession) throw new Error('Wait for the tank monitor to connect');
+    return this.configSession.save(changes);
+  }
+
+  onDeleted() {
+    this.configSession?.close();
+    return super.onDeleted();
   }
 
   onEnumReport(dp, raw) {
@@ -14,6 +35,7 @@ class EpttechTankMonitor extends TuyaReadOnlySensor {
   }
 
   onValueReport(dp, raw) {
+    this.configSession.report(dp, raw);
     if (dp === 2 && raw >= 0 && raw <= 400) this.updateReading('liquid_level', raw);
     if (dp === 22 && raw >= 0 && raw <= 100) this.updateReading('liquid_level_fill', raw);
   }

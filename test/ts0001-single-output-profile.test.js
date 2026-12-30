@@ -9,7 +9,7 @@ const app = require('../app.json');
 const profile = require('../drivers/switch_1_gang_ts0001/driver.compose.json');
 
 const id = 'switch_1_gang_ts0001';
-const physical = [
+const identities = [
   ['_TZ3000_0t4zjtia', 1366],
   ['_TZ3000_p26flek3', 1172],
   ['_TZ3000_hyarhbyx', 1395],
@@ -18,11 +18,16 @@ const physical = [
   ['_TZ3000_bzzgvet0', 1265],
   ['Zbeacon', 1394],
   ['_TZ3000_gbshwgag', 1527],
+  ['_TZ3000_ovyaisip', 1492],
+  ['_TZ3000_pk8tgtdb', 1492],
+  ['_TZ3000_5ng23zjs', 1621],
+  ['_TZ3000_v7gnj3ad', 1621],
+  ['_TZ3000_qsp2pwtf', 1621],
 ];
 
-test('physically interviewed single-output TS0001 identifiers have unique exact pairing', () => {
+test('single-output TS0001 identifiers have unique exact pairing', () => {
   assert.equal(profile.id, id);
-  assert.deepEqual(profile.zigbee.manufacturerName, physical.map(x => x[0]));
+  assert.deepEqual(profile.zigbee.manufacturerName, identities.map(x => x[0]));
   assert.deepEqual(profile.zigbee.productId, ['TS0001']);
   assert.deepEqual(profile.capabilities, ['onoff']);
   assert.deepEqual(profile.zigbee.endpoints, {
@@ -35,7 +40,7 @@ test('physically interviewed single-output TS0001 identifiers have unique exact 
   assert.deepEqual(generated.zigbee.manufacturerName, profile.zigbee.manufacturerName);
   assert.deepEqual(generated.zigbee.productId, ['TS0001']);
   assert.equal(generated.settings, undefined, 'No unverified momentary/power-on settings');
-  for (const [manufacturer, issue] of physical) {
+  for (const [manufacturer, issue] of identities) {
     const matching = app.drivers.filter(d =>
       [].concat(d.zigbee?.manufacturerName || []).includes(manufacturer)
       && [].concat(d.zigbee?.productId || []).includes('TS0001'));
@@ -43,7 +48,7 @@ test('physically interviewed single-output TS0001 identifiers have unique exact 
   }
 });
 
-test('metered, un-interviewed and separate BSEED TS0001 identities are excluded', () => {
+test('metered, unresolved and separate BSEED TS0001 identities are excluded', () => {
   for (const excluded of [
     'zbeacon',
     '_TZ3000_mvvw8wnx',

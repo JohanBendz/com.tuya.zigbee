@@ -1,0 +1,86 @@
+{
+  "triggers": [
+    {
+      "id": "hobeian_zg101zs_button",
+      "title": {
+        "en": "Button was pressed",
+        "sv": "Knapp trycktes"
+      },
+      "titleFormatted": {
+        "en": "[[button]] was pressed [[action]]",
+        "sv": "[[button]] trycktes [[action]]"
+      },
+      "args": [
+        {
+          "name": "button",
+          "type": "dropdown",
+          "title": {
+            "en": "Button",
+            "sv": "Knapp"
+          },
+          "values": [
+            {
+              "id": "button1",
+              "label": {
+                "en": "Button 1",
+                "sv": "Knapp 1"
+              }
+            },
+            {
+              "id": "button2",
+              "label": {
+                "en": "Button 2",
+                "sv": "Knapp 2"
+              }
+            },
+            {
+              "id": "button3",
+              "label": {
+                "en": "Button 3",
+                "sv": "Knapp 3"
+              }
+            },
+            {
+              "id": "button4",
+              "label": {
+                "en": "Button 4",
+                "sv": "Knapp 4"
+              }
+            }
+          ]
+        },
+        {
+          "name": "action",
+          "type": "dropdown",
+          "title": {
+            "en": "Action",
+            "sv": "Åtgärd"
+          },
+          "values": [
+            {
+              "id": "single",
+              "label": {
+                "en": "once",
+                "sv": "en gång"
+              }
+            },
+            {
+              "id": "double",
+              "label": {
+                "en": "twice",
+                "sv": "två gånger"
+              }
+            },
+            {
+              "id": "long",
+              "label": {
+                "en": "and held",
+                "sv": "och hölls ned"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

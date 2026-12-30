@@ -15,20 +15,20 @@ const read = file => fs.readFileSync(path.resolve(__dirname, '..', file), 'utf8'
 const matrixStart = '<!-- BEGIN EXACT-IDENTITY ACCEPTANCE MATRIX -->';
 const matrixEnd = '<!-- END EXACT-IDENTITY ACCEPTANCE MATRIX -->';
 
-test('0.4.4 development version agrees across source, lockfile and generated manifest', () => {
+test('0.4.5 development version agrees across source, lockfile and generated manifest', () => {
   for (const [source, value] of Object.entries({
     package: pkg.version,
     lockfile: lock.version,
     lockfileRoot: lock.packages[''].version,
     compose: compose.version,
     generatedManifest: app.version,
-  })) assert.equal(value, '0.4.4', source + ' drifted from release candidate');
+  })) assert.equal(value, '0.4.5', source + ' drifted from release candidate');
   assert.match(changelog['0.4.2']?.en || '', /pairing profiles/i,
     'Homey App Store notes must describe the user-visible additions');
   assert.doesNotMatch(changelog['0.4.2']?.en || '', /\b(?:Test|Live|beta) (?:release|version|candidate)\b/i,
     'release-channel status belongs in maintainer documentation');
-  assert.ok(changelog['0.4.4']?.en?.trim(), 'current version needs user-facing notes');
-  assert.doesNotMatch(changelog['0.4.4'].en, /\b(?:Test|Live|beta) (?:release|version|candidate)\b/i);
+  assert.ok(changelog['0.4.5']?.en?.trim(), 'current version needs user-facing notes');
+  assert.doesNotMatch(changelog['0.4.5'].en, /\b(?:Test|Live|beta) (?:release|version|candidate)\b/i);
   assert.equal(app.compatibility, '>=5.0.0',
     'New devices must not silently increase the legacy Homey firmware floor');
   assert.equal(compose.compatibility, app.compatibility);
@@ -54,6 +54,14 @@ test('inherited 0.4.0 release instructions enumerate the actual 19 additions and
     'dimmer_skydance_wz1',
     'air_monitor_dellx_5in1',
     'dimmer_bseed_tze284',
+    'temphumidsensor_zth11',
+    'hobeian_zg101zs',
+    'motion_hysyiot_hs208z',
+    'rain_sensor_u9mio4qb',
+    'wall_switch_novadigital_tpz3',
+    'wall_switch_moes_star_2',
+    'dimmer_moes_3_channel',
+    'presence_linptech_es1',
     'rain_lux_hobeian_zg223z',
     'rain_lux_tuya_u6x1zyv2',
     'radiator_nedis_zbhtr20wt',
@@ -64,10 +72,12 @@ test('inherited 0.4.0 release instructions enumerate the actual 19 additions and
     'temphumidsensor_avatto_eink',
     'dimmer_aipin_mc101z',
     'wall_switch_moes_star_3',
+    'wall_switch_moes_star_4',
     'sensor_zt01_probe',
     'sensor_bed_pressure',
     'tank_monitor_epttech_tlc2206',
     'temphumid_th01',
+    'temphumid_th09z',
     'socket_moes_ts011f_dual',
     'switch_1_gang_ts000f',
     'switch_1_gang_ts0011',
@@ -113,12 +123,14 @@ test('current release policy distinguishes Live, published Test and frozen candi
   assert.match(branchPolicy, /130854f4c6d1b5a3537e956d941eb2e3caec9a9a/);
   assert.match(branchPolicy, /21b60ce07d91421aeba08357960c8fc910d87593/);
   assert.match(branchPolicy, /\| `main` \| Live 0\.4\.1 \|/);
-  assert.match(branchPolicy, /\| `dev` \| Test 0\.4\.2 \| `6a720be663d4abc2750d682a9b57b93cbe5b2637`/);
-  assert.match(branchPolicy, /\| `develop-0\.4\.3` \| Frozen candidate for Test 0\.4\.3 \|/);
-  assert.match(maintaining, /main = 0\.4\.1 Live and dev = 0\.4\.2 Test/);
-  assert.match(maintaining, /develop-0\.4\.3` is feature-frozen for Test/);
-  assert.match(branchPolicy, /\| `develop-0\.4\.4` \| Active development \|/);
+  assert.match(branchPolicy, /\| `dev` \| Test 0\.4\.4 \| `d0268e7eeff9b863b57a7bad8b1da0540db444af`/);
+  assert.match(branchPolicy, /\| `develop-0\.4\.3` \| Frozen published Test 0\.4\.3 \| `66cdb242a905fefaefcb8312db9784bc27dc84e7`/);
+  assert.match(maintaining, /main = 0\.4\.1 Live and dev = 0\.4\.4 Test/);
+  assert.match(maintaining, /develop-0\.4\.3` is frozen at published Test 0\.4\.3/);
+  assert.match(branchPolicy, /\| `develop-0\.4\.4` \| Frozen published Test 0\.4\.4 \|/);
+  assert.match(branchPolicy, /\| `develop-0\.4\.5` \| Feature-frozen candidate \|/);
   assert.match(read('.github/workflows/validate.yml'), /develop-0\.4\.3/);
   assert.match(read('.github/workflows/validate.yml'), /develop-0\.4\.4/);
+  assert.match(read('.github/workflows/validate.yml'), /develop-0\.4\.5/);
   assert.match(maintaining, /Physical checks take place through the published 0\.4 Test version/);
 });

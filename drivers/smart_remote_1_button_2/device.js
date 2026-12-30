@@ -5,21 +5,7 @@ const updateReportedValue = require('../../lib/updateReportedValue');
 
 const actions = ['oneClick', 'twoClicks', 'longPress'];
 
-function getButtonAction(frame) {
-  const data = Buffer.isBuffer(frame)
-    ? frame
-    : frame?.type === 'Buffer' && Array.isArray(frame.data) ? frame.data : null;
-
-  // #1026 captures contain a standard three-byte ZCL header and one action
-  // byte. The following OnOff command is a separate frame, not another gesture.
-  if (!data || data.length !== 4) return null;
-  for (let i = 0; i < data.length; i++) {
-    if (!Number.isInteger(data[i]) || data[i] < 0 || data[i] > 255) return null;
-  }
-  // Cluster-specific, no manufacturer header, Tuya action command 0xFD.
-  if ((data[0] & 0x07) !== 0x01 || data[2] !== 0xfd) return null;
-  return actions[data[3]] || null;
-}
+const { gestureBytes, createReplayCheck } = require('../../lib/tuyaButtonFrame');
 
 class smart_remote_1b_2 extends ZigBeeDevice {
   async onNodeInit({ zclNode }) {
@@ -27,6 +13,7 @@ class smart_remote_1b_2 extends ZigBeeDevice {
     this._restoreFrameHandler();
     const originalHandleFrame = node.handleFrame;
 
+    this._repeated = createReplayCheck();
     this._frameNode = node;
     this._originalHandleFrame = originalHandleFrame;
     this._frameHandler = (endpointId, clusterId, frame, meta) => {
@@ -82,10 +69,16 @@ class smart_remote_1b_2 extends ZigBeeDevice {
   }
 
   buttonCommandParser(frame) {
-    const action = getButtonAction(frame);
-    if (action === null) return null;
+    const data = gestureBytes(frame);
+    if (!data) return null;
+    const action = actions[data[3]];
+    if (this._repeated(1, data)) {
+      this.log(`Repeated 0xFD action=${action} tsn=${data[1]}`);
+      return;
+    }
+    const tsn = data[1];
     return this.driver.buttonTrigger.trigger(this, {}, { action })
-      .then(() => this.log(`Triggered 1 button Smart Remote, action=${action}`))
+      .then(() => this.log(`Triggered 1 button Smart Remote, action=${action} tsn=${tsn}`))
       .catch(err => this.error('Error triggering 1 button Smart Remote', err));
   }
 

@@ -1,0 +1,65 @@
+{
+  "id": "motion_hysyiot_hs208z",
+  "name": {
+    "en": "HS208Z Motion and Climate Sensor"
+  },
+  "class": "sensor",
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "zigbee"
+  ],
+  "capabilities": [
+    "alarm_motion",
+    "measure_temperature",
+    "measure_humidity",
+    "measure_luminance",
+    "measure_battery"
+  ],
+  "energy": {
+    "batteries": [
+      "OTHER"
+    ]
+  },
+  "images": {
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "small": "{{driverAssetsPath}}/images/small.png"
+  },
+  "zigbee": {
+    "manufacturerName": [
+      "_TZD200_sjjp9bti"
+    ],
+    "productId": [
+      "TS0202"
+    ],
+    "endpoints": {
+      "1": {
+        "clusters": [
+          0,
+          3,
+          1,
+          1280,
+          1026,
+          1029,
+          1024,
+          57346,
+          61184
+        ],
+        "bindings": [
+          1,
+          1280,
+          1026,
+          1029,
+          1024
+        ]
+      }
+    },
+    "learnmode": {
+      "image": "{{driverAssetsPath}}/icon.svg",
+      "instruction": {
+        "en": "Follow the sensor's instructions to enter Zigbee pairing mode."
+      }
+    }
+  }
+}

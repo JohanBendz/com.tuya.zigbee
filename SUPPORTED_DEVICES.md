@@ -50,10 +50,10 @@ This section is generated from the Homey manifest. It is the easiest place to ch
 | 4 Gang Wall Remote (`wall_remote_4_gang`) | `TS0044` | `_TZ3000_a4xycprs`<br>`_TZ3000_ee8nrt2l`<br>`_TZ3000_ufhtxr59`<br>`_TZ3000_vp6clf9d` |
 | 4 Gang Wall Remote (`wall_remote_4_gang_2`) | `TS004F` | `_TZ3000_0ht8dnxj`<br>`_TZ3000_11pg3ima`<br>`_TZ3000_b3mgfu0d`<br>`_TZ3000_czuyt8lz`<br>`_TZ3000_et7afzxz`<br>`_TZ3000_nuombroo`<br>`_TZ3000_xabckq1v` |
 | 4 Gang Wall Remote (`wall_remote_4_gang_3`) | `TS0044` | `_TZ3000_jcspr0tp`<br>`_TZ3000_kfu8zapd`<br>`_TZ3000_uaa99arv`<br>`_TZ3000_wkai4ga5`<br>`_TZ3000_zgyzgdua` |
-| 4 Gang Wall Switch (`wall_switch_4_gang_tuya`) | `TS0601` | `_TZE200_aqnazj70`<br>`_TZE200_di3tfv5b`<br>`_TZE200_mexisfik`<br>`_TZE200_shkxsgis`<br>`_TZE204_6wi2mope`<br>`_TZE204_aagrxlbd`<br>`_TZE204_iik0pquw` |
+| 4 Gang Wall Switch (`wall_switch_4_gang_tuya`) | `TS0601` | `_TZE200_aqnazj70`<br>`_TZE200_di3tfv5b`<br>`_TZE200_mexisfik`<br>`_TZE200_shkxsgis`<br>`_TZE204_6wi2mope`<br>`_TZE204_aagrxlbd`<br>`_TZE204_iik0pquw`<br>`_TZE284_shkxsgis` |
 | 5 Gang Wall Switch (`wall_switch_5_gang_tuya`) | `TS0601` | `_TZE200_jwsjbxjs` |
 | 6 Gang Wall Remote (`wall_remote_6_gang`) | `TS0046` | `_TZ3000_iszegwpd` |
-| 6 Gang Wall Switch (`wall_switch_6_gang_tuya`) | `TS0601` | `_TZE200_9mahtqtg`<br>`_TZE200_r731zlxk` |
+| 6 Gang Wall Switch (`wall_switch_6_gang_tuya`) | `TS0601` | `_TZE200_9mahtqtg`<br>`_TZE200_r731zlxk`<br>`_TZE284_r731zlxk` |
 | Aipin MC101Z PWM Dimmer (`dimmer_aipin_mc101z`) | `TS0601` | `_TZE28C1000000_sinxpbrl` |
 | Aubess Standard Zigbee Temperature & Humidity (`temphumidsensor_aubess_qoy0ekbd`) | `TS0601` | `_TZE200_qoy0ekbd` |
 | AVATTO E-ink Temperature and Humidity Sensor (`temphumidsensor_avatto_eink`) | `TS0601` | `_TZE204_s139roas` |
@@ -97,16 +97,22 @@ This section is generated from the Homey manifest. It is the easiest place to ch
 | HOBEIAN Motion & Illuminance Sensor (`motion_lux_hobeian_zg204zl`) | `ZG-204ZL` | `HOBEIAN` |
 | HOBEIAN Temperature & Humidity Sensor (`temphumidsensor_hobeian`) | `ZG-227Z` | `HOBEIAN` |
 | HOBEIAN Water Leak Sensor (`hobeian_water_leak`) | `ZG-222Z` | `HOBEIAN` |
+| HOBEIAN ZG-101ZS 4 Button Remote (`hobeian_zg101zs`) | `TS0044` | `_TZ3000_bgtzm4ny` |
 | HOBEIAN ZG-223Z Rain and Light Sensor (`rain_lux_hobeian_zg223z`) | `ZG-223Z` | `HOBEIAN` |
+| HS208Z Motion and Climate Sensor (`motion_hysyiot_hs208z`) | `TS0202` | `_TZD200_sjjp9bti` |
 | Illuminance Sensor (`illuminance_sensor`) | `TS0222` | `_TZ3000_8uxxzz4b`<br>`_TZ3000_do6txrcw`<br>`_TZ3000_hy6ncvmw` |
 | LCD Temperature & Humidity Sensor (`lcdtemphumidsensor`) | `TS0201`<br>`TY0201` | `_TYZB01_a476raq2`<br>`_TYZB01_hjsgdkfl`<br>`_TYZB01_iuepbmpv`<br>`_TZ2000_a476raq2`<br>`_TZ2000_avdnvykf`<br>`_TZ2000_hjsgdkfl`<br>`_TZ2000_xogb73am`<br>`_TZ3000_bjawzodf`<br>`_TZ3000_itnrsufe`<br>`_TZ3000_rusu2vzb`<br>`_TZ3000_yd2e749y`<br>`_TZ3000_ywagc4rj`<br>`_TZ3210_ncw88jfq` |
 | LCD Temperature & Humidity Sensor (`lcdtemphumidsensor_2`) | `SM0201` | `_TYZB01_cbiezpds` |
 | LCD Temperature & Humidity Sensor (`lcdtemphumidsensor_3`) | `TS0601` | `_TZE200_44af8vyi`<br>`_TZE200_bjawzodf`<br>`_TZE200_bq5c8xfe`<br>`_TZE200_locansqn`<br>`_TZE200_qyflbnbj`<br>`_TZE200_vs0skpuc`<br>`_TZE200_zl1kmjqx` |
 | LCD Temperature, Humidity and Luminance Sensor (`lcdtemphumidluxsensor`) | `TS0201`<br>`TS0222` | `_TYZB01_ftdkanlj`<br>`_TYZB01_kvwjujy9`<br>`_TZ3000_qaaysllp`<br>`_TZ3210_huzkzqyk` |
+| Linptech / MOES TS0225 Presence Sensor (`presence_linptech_es1`) | `TS0225` | `_TZ3218_awarhusb`<br>`_TZ3218_t9ynfz4x` |
 | Livarno Lux Atmosphere Floor LED Light (`rgb_floor_led_light`) | `TS0502A` | `_TZ3000_8uaoilu9` |
 | Livarno Lux Smart LED Wall Light (`rgb_wall_led_light`) | `TS0505A` | `_TZ3000_5bsf8vaj`<br>`_TZ3000_utagpnzs` |
 | MOES Dual Output Plug - Output 1 (`socket_moes_ts011f_dual`) | `TS011F` | `_TZ3000_2xlvlnez` |
 | MOES Star EU Three-Gang Switch (`wall_switch_moes_star_3`) | `TS0601` | `_TZE200_zo0cfekv` |
+| MOES Star Four-Gang Switch (`wall_switch_moes_star_4`) | `TS0601` | `_TZE200_dq8bu0pt` |
+| MOES Star Two-Gang Switch (`wall_switch_moes_star_2`) | `TS0601` | `_TZE200_uenof8jd` |
+| MOES Three-Channel Dimmer (`dimmer_moes_3_channel`) | `TS0601` | `_TZE204_1v1dxkck` |
 | Motion Sensor (`motion_sensor`) | `RH3040` | `TUYATEC-bd5faf9p`<br>`TUYATEC-zw6hxafz` |
 | Motion Sensor (`motion_sensor_2`) | `TS0601` | `_TZE200_1ibpyhdc`<br>`_TZE200_3towulqd`<br>`_TZE200_bh3n6gk8`<br>`_TZE200_ttcovulf` |
 | Motion Sensor (`motion_sensor_3`) | `TS0601` | `_TZE200_mgxy2d9f` |
@@ -115,6 +121,7 @@ This section is generated from the Homey manifest. It is the easiest place to ch
 | MTG075 Presence Sensor with Relay (`mtg075_radar_sensor`) | `TS0601` | `_TZE204_mtoaryre` |
 | Nedis ZBHTR20WT Radiator Valve (`radiator_nedis_zbhtr20wt`) | `TS0601` | `_TZE284_ne4pikwm` |
 | NEO NAS-PS09B2 Presence Sensor (`presence_neo_nas_ps09b2`) | `TS0601` | `_TZE204_kyhbrfyl` |
+| NovaDigital TPZ-3 Three-Gang Switch (`wall_switch_novadigital_tpz3`) | `TS0601` | `_TZE200_rd8cdssd` |
 | Outdoor Plug without metering (`outdoor_plug`) | `TS0101` | `_TZ3000_br3laukf`<br>`_TZ3000_pnzfdr9y` |
 | Outdoor Smart Socket (`outdoor_2_socket`) | `TS011F` | `_TZ3000_uwkja6z1` |
 | OWON THS317-ET Temperature Probe (`temperature_probe_owon_ths317`) | `THS317-ET` | `OWON` |
@@ -137,7 +144,7 @@ This section is generated from the Homey manifest. It is the easiest place to ch
 | RGB Mood Light (`rgb_mood_light`) | `TS0505A`<br>`TS0505B` | `_TZ3000_9cpuaca6`<br>`_TZ3210_r0xgkft5` |
 | RGB Spot Garden light (`rgb_spot_GardenLight`) | `TS0505A` | `_TZ3000_h1jnz6l8` |
 | RGB Spot GU10 (`rgb_spot_GU10`) | `TS0505A` | `_TZ3000_kdpxju99` |
-| Siren (`siren`) | `TS0601` | `_TZE200_t1blo2bj`<br>`_TZE204_t1blo2bj` |
+| Siren (`siren`) | `TS0601` | `_TZE200_t1blo2bj`<br>`_TZE204_q76rtoa9`<br>`_TZE204_t1blo2bj` |
 | Siren, Temperature & Humidity Sensor (`sirentemphumidsensor`) | `TS0601` | `_TYST11_d0yu2xgi`<br>`_TZE200_d0yu2xgi` |
 | Skydance WZ1 LED Controller (DIM) (`dimmer_skydance_wz1`) | `TS0501B` | `_TZB210_rkgngb5o` |
 | Slim motion sensor (`slim_motion_sensor`) | `TS0202` | `_TZ3000_lf56vpxj` |
@@ -170,16 +177,18 @@ This section is generated from the Homey manifest. It is the easiest place to ch
 | Temperature & Humidity Sensor (`temphumidsensor5`) | `TS0601` | `_TZE200_9yapgbuv` |
 | Temperature & Humidity Sensor (TH05Z) (`temphumidsensor_vvmbj46n`) | `TS0601` | `_TZE200_vvmbj46n` |
 | TH01 Temperature & Humidity Sensor (`temphumid_th01`) | `TH01` | `Zbeacon`<br>`zbeacon` |
+| TH09Z Outdoor Temperature & Humidity Sensor (`temphumid_th09z`) | `TS0201` | `_TZ3000_yupc0pb7` |
 | Thermostatic Radiator Valve (`thermostatic_radiator_valve`) | `TS0601` | `_TZE200_7yoranx2`<br>`_TZE200_e9ba97vf`<br>`_TZE200_hue3yfsn`<br>`_TZE200_husqqvux`<br>`_TZE200_kds0pmmv`<br>`_TZE200_kly8gjlz`<br>`_TZE200_lllliz3p`<br>`_TZE200_lnbfnyxd`<br>`_TZE200_mudxchsu`<br>`_TZE200_py4cm3he`<br>`_TZE200_sur6q7ko` |
 | TRV602Z Radiator Valve (`radiator_trv602z`) | `TS0601` | `_TZE204_ltwbm23f` |
-| TS0001 Single-Channel On/Off Switch (`switch_1_gang_ts0001`) | `TS0001` | `Zbeacon`<br>`_TZ3000_0t4zjtia`<br>`_TZ3000_bzzgvet0`<br>`_TZ3000_gbshwgag`<br>`_TZ3000_hyarhbyx`<br>`_TZ3000_p26flek3`<br>`_TZ3000_skueekg3`<br>`_TZ3000_y4che4dc` |
-| TS0002 Two-Channel On/Off Switch (`switch_2_gang_ts0002`) | `TS0002` | `_TZ3000_i9w5mehz`<br>`_TZ3000_l9brjwau`<br>`_TZ3000_lugaswf8`<br>`_TZ3000_pgcclddi`<br>`_TZ3000_ptjcjise`<br>`_TZ3000_rmiew70n`<br>`_TZ3000_zxrfobzw` |
-| TS0003 Three-Channel Wall Switch (`switch_3_gang_ts0003`) | `TS0003` | `_TZ3000_iol4bl2y`<br>`_TZ3000_lmcp6b0a`<br>`_TZ3000_qkixdnon`<br>`_TZ3000_v4l4b0lp` |
-| TS0004 Four-Channel On/Off Switch (`switch_4_gang_ts0004`) | `TS0004` | `_TZ3000_enmfaave`<br>`_TZ3000_s6ma1nh4` |
+| TS0001 Single-Channel On/Off Switch (`switch_1_gang_ts0001`) | `TS0001` | `Zbeacon`<br>`_TZ3000_0t4zjtia`<br>`_TZ3000_5ng23zjs`<br>`_TZ3000_bzzgvet0`<br>`_TZ3000_gbshwgag`<br>`_TZ3000_hyarhbyx`<br>`_TZ3000_ovyaisip`<br>`_TZ3000_p26flek3`<br>`_TZ3000_pk8tgtdb`<br>`_TZ3000_qsp2pwtf`<br>`_TZ3000_skueekg3`<br>`_TZ3000_v7gnj3ad`<br>`_TZ3000_y4che4dc` |
+| TS0002 Two-Channel On/Off Switch (`switch_2_gang_ts0002`) | `TS0002` | `_TZ3000_hznzbl0x`<br>`_TZ3000_i9w5mehz`<br>`_TZ3000_jjdkhueq`<br>`_TZ3000_kgxej1dv`<br>`_TZ3000_l9brjwau`<br>`_TZ3000_lugaswf8`<br>`_TZ3000_pgcclddi`<br>`_TZ3000_ptjcjise`<br>`_TZ3000_rmiew70n`<br>`_TZ3000_zxrfobzw` |
+| TS0003 Three-Channel Wall Switch (`switch_3_gang_ts0003`) | `TS0003` | `_TZ3000_eqsair32`<br>`_TZ3000_f09j9qjb`<br>`_TZ3000_fawk5xjv`<br>`_TZ3000_iol4bl2y`<br>`_TZ3000_lmcp6b0a`<br>`_TZ3000_ok0ggpk7`<br>`_TZ3000_qkixdnon`<br>`_TZ3000_qxcnwv26`<br>`_TZ3000_v4l4b0lp`<br>`_TZ3000_vjhcenzo`<br>`_TZ3000_yervjnlj` |
+| TS0004 Four-Channel On/Off Switch (`switch_4_gang_ts0004`) | `TS0004` | `_TZ3000_enmfaave`<br>`_TZ3000_lwthnp7j`<br>`_TZ3000_s6ma1nh4` |
 | TS000F Single-Channel Switch (`switch_1_gang_ts000f`) | `TS000F` | `_TZ3000_hdc8bbha`<br>`_TZ3000_skueekg3` |
 | TS0011 Single-Channel Switch (`switch_1_gang_ts0011`) | `TS0011` | `_TYZB01_gr6rozze`<br>`_TZ3000_5ftkaulg`<br>`_TZ3000_aetquff4`<br>`_TZ3000_prd023wy` |
 | TS0201 Standard Temperature & Humidity (`temphumidsensor_tsgqxdb4`) | `TS0201` | `_TZ3000_tsgqxdb4` |
 | TS0201 Temperature Sensor (E002) (`temperature_ts0201_e002`) | `TS0201` | `_TZ3000_1o6x1bl0` |
+| TS0207 Rain Sensor (`rain_sensor_u9mio4qb`) | `TS0207` | `_TZ3000_u9mio4qb` |
 | TS0601 Contact & Illuminance Sensor (`contact_lux_pay2byax`) | `TS0601` | `_TZE200_pay2byax` |
 | TS0601 Standard Door & Window Sensor (`contact_sensor_n8dljorx`) | `TS0601` | `_TZE200_n8dljorx` |
 | Tunable Bulb E14 (`tunable_bulb_E14`) | `TS0502A` | `_TZ3000_oborybow` |
@@ -199,6 +208,7 @@ This section is generated from the Homey manifest. It is the easiest place to ch
 | ZG-223Z Rain and Light Sensor (TS0601) (`rain_lux_tuya_u6x1zyv2`) | `TS0601` | `_TZE200_u6x1zyv2` |
 | Zigbee Repeater (`zigbee_repeater`) | `TS0207` | `_TZ3000_5k5vh43t`<br>`_TZ3000_gszjt2xx`<br>`_TZ3000_m0vaazab`<br>`_TZ3000_misw04hq`<br>`_TZ3000_nkkl7uzv`<br>`_TZ3000_nlsszmzl`<br>`_TZ3000_ufttklsz`<br>`_TZ3000_wlquqiiz` |
 | ZT01 Temperature and Humidity Sensor with Probe (`sensor_zt01_probe`) | `TS0601` | `_TZE284_8se38w3c` |
+| ZTH11 Temperature & Humidity Sensor (`temphumidsensor_zth11`) | `TS0601` | `_TZE284_1wnh8bqp` |
 <!-- END GENERATED DEVICE INDEX -->
 
 ## White-label brands seen in supported devices

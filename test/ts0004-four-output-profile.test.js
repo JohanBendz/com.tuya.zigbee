@@ -7,7 +7,10 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const id = 'switch_4_gang_ts0004';
-const manufacturers = ['_TZ3000_s6ma1nh4', '_TZ3000_enmfaave'];
+const manufacturers = [
+  '_TZ3000_s6ma1nh4', '_TZ3000_enmfaave',
+  '_TZ3000_lwthnp7j',
+];
 const profile = require('../drivers/switch_4_gang_ts0004/driver.compose.json');
 const manifest = require('../app.json');
 
@@ -38,7 +41,7 @@ test('TS0004 exact non-metering family has four independent Homey tiles and no v
   }
 });
 
-test('generated manifest matches only two physical TS0004 identities, not TS0726 or metering #722', () => {
+test('generated manifest matches exact TS0004 identities, not TS0726 or metering #722', () => {
   const found = manifest.drivers.find(d => d.id === id);
   assert.ok(found);
   assert.deepEqual(found.zigbee.manufacturerName, manufacturers);
