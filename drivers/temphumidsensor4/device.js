@@ -60,7 +60,7 @@ class temphumidsensor4 extends TuyaSpecificClusterDevice {
 
 		// Homey provides the Zigbee interview identity on the node. A live Basic
 		// read can time out for sleepy sensors, so do not depend on it for DP4.
-		let manufacturerName = node?.manufacturerName;
+		let manufacturerName = node?.manufacturerName || this.getSetting('zb_manufacturer_name');
 		if (!manufacturerName) {
 			try {
 				({ manufacturerName } = await zclNode.endpoints[1].clusters.basic.readAttributes(['manufacturerName']));
@@ -72,6 +72,14 @@ class temphumidsensor4 extends TuyaSpecificClusterDevice {
 		// TH05Z / _TZE200_vvmbj46n reports battery percentage on DP4.
 		// Keep this runtime branch for devices paired before the profile split.
 		this.isVvmbj46n = manufacturerName === '_TZE200_vvmbj46n';
+		this.detachTh05zClock();
+		// Both the legacy and dedicated driver pair TS0601 only. Reject a conflicting interview.
+		if (this.isVvmbj46n && (node?.productId || this.getSetting('zb_product_id') || 'TS0601') === 'TS0601') {
+			const tuya = zclNode.endpoints[1].clusters.tuya;
+			const reply = () => this.replyToTh05zClock(tuya);
+			tuya.on('timeSync', reply);
+			this._th05zClock = { tuya, reply };
+		}
 
 		zclNode.endpoints[1].clusters.tuya.on("response", async value => {
       try {
@@ -97,6 +105,39 @@ class temphumidsensor4 extends TuyaSpecificClusterDevice {
       }
     });
 
+	}
+
+	detachTh05zClock() {
+		if (!this._th05zClock) return;
+		const { tuya, reply } = this._th05zClock;
+		tuya.removeListener('timeSync', reply);
+		this._th05zClock = null;
+	}
+
+	async replyToTh05zClock(tuya) {
+		// #1680: answer EF00/0x24 only while the sensor is awake and asking.
+		if (this._clockReplyPending) return;
+		this._clockReplyPending = true;
+		try {
+			const now = new Date();
+			const formatter = new Intl.DateTimeFormat('en-GB', {
+				timeZone: this.homey.clock.getTimezone(), hourCycle: 'h23',
+				year: 'numeric', month: '2-digit', day: '2-digit',
+				hour: '2-digit', minute: '2-digit', second: '2-digit',
+			});
+			const parts = Object.fromEntries(formatter.formatToParts(now).map(p => [p.type, p.value]));
+			// Two Unix seconds fields. Encode local wall time independently of the host zone.
+			const local = Date.UTC(parts.year, parts.month - 1, parts.day,
+				parts.hour, parts.minute, parts.second);
+			const payload = Buffer.alloc(8);
+			payload.writeUInt32BE(Math.floor(now.getTime() / 1000), 0);
+			payload.writeUInt32BE(local / 1000, 4);
+			await tuya.timeSync({ payloadSize: payload.length, payload }, { waitForResponse: false });
+		} catch (err) {
+			this.error('Failed to answer TH05Z clock request', err);
+		} finally {
+			this._clockReplyPending = false;
+		}
 	}
 
 	async processResponse(data) { // Based on the syren driver
@@ -187,6 +228,7 @@ class temphumidsensor4 extends TuyaSpecificClusterDevice {
 	}
 
 	onDeleted() {
+		this.detachTh05zClock();
 		this.log("sensortemphumidsensor removed");
 	}
 
